@@ -19,21 +19,21 @@
 **Approche** : Feature-Driven Development (FDD)
 
 ### Workflow par feature
-1. **Expression du besoin** : Tu décris la feature souhaitée
-2. **Analyse & Conception** : Je propose l'architecture/design, on valide ensemble
+1. **Expression du besoin** : L'utilisateur décrit la feature souhaitée
+2. **Analyse & Conception** : Proposer l'architecture/design, puis valider ensemble
 3. **Implémentation** : Développement incrémental avec validation continue
 4. **Tests** : Tests unitaires + intégration après implémentation
 5. **Review** : Code review + ajustements si nécessaire
 
 ### Principes de travail
 - **Itérations courtes** : features découpées en petits blocs (<1h de dev)
-- **Validation continue** : te montrer/expliquer avant de coder des trucs complexes
+- **Validation continue** : montrer/expliquer à l'utilisateur avant de coder des trucs complexes
 - **Contexte explicite** : utiliser @fichier plutôt que copier du code
 - **Commits atomiques** : une feature logique = un commit
 
 ## 🔄 ROUTINE DE FIN DE TÂCHE
 
-**À CHAQUE FIN DE TÂCHE**, je dois systématiquement te proposer les options suivantes :
+**À CHAQUE FIN DE TÂCHE**, systématiquement proposer les options suivantes :
 
 ### Options disponibles
 
