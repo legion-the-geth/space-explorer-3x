@@ -1,0 +1,133 @@
+# Architecture — Space Explorer 3X
+
+## Vue d'ensemble
+
+L'application suit une architecture en 3 couches séparées par domaine de responsabilité :
+
+```
+src/
+├── core/     → Moteur : caméra, input, gestion des vues (PixiJS)
+├── game/     → Logique métier : modèles, génération procédurale
+├── ui/       → Composants de rendu : grille, HUD, panneaux
+└── main.ts   → Point d'entrée, orchestration globale
+```
+
+---
+
+## Couches
+
+### `core/` — Moteur
+
+| Fichier | Rôle |
+|---|---|
+| `Camera.ts` | Viewport avec pan/zoom et interpolation smooth (lerp) |
+| `InputManager.ts` | Souris (pan, zoom molette, clic) + clavier (ESC, espace) |
+| `ViewManager.ts` | Bascule entre la vue Galaxie et la vue Système |
+
+**Pattern ViewManager** : deux `Container` PixiJS séparés (`galaxy`, `system`) dont seul l'actif est visible. Le ViewManager expose ces containers pour que les systèmes de rendu y attachent leurs graphiques.
+
+```typescript
+// Exemple d'utilisation
+viewManager.showSystemView(systemId); // cache galaxy, affiche system
+viewManager.showGalaxyView();         // retour à la carte
+```
+
+---
+
+### `game/` — Logique métier
+
+| Fichier | Rôle |
+|---|---|
+| `StarSystem.ts` | Type/modèle d'un système stellaire (id, nom, position, étoile) |
+| `generation/constants.ts` | Paramètres de génération (espacement grille, jitter, probabilités) |
+| `generation/SeededRandom.ts` | RNG déterministe — méthodes : `random()`, `range()`, `gaussian()`, `weightedChoice()` |
+| `generation/StarGenerator.ts` | Génère les propriétés d'une étoile (type spectral, T°, masse, couleur) |
+| `generation/UniverseGenerator.ts` | Génère les systèmes dans une région, placement, nommage |
+
+#### Pipeline de génération
+
+```
+universeSeed
+  └── getSystemSeed(x, y)         → seed déterministe par coordonnée
+        └── new SeededRandom(seed) → RNG local isolé
+              ├── rng.random()     → test spawn (80%)
+              ├── rng.range()      → jitter de position
+              └── StarGenerator.generate(seed)
+                    └── generateSystemName() → "SEC-A7-M142"
+```
+
+#### Placement grille + jitter
+
+1. Grille régulière de pas `STAR_GRID_SPACING`
+2. Chaque cellule : probabilité 80% de spawn (`STAR_SPAWN_PROBABILITY`)
+3. Si spawn : décalage aléatoire dans la cellule (`STAR_JITTER`) pour éviter l'aspect artificiel
+
+---
+
+### `ui/` — Rendu
+
+| Fichier | Rôle |
+|---|---|
+| `Grid.ts` | Grille infinie adaptative avec 4 niveaux de détail selon le zoom |
+| `HUD.ts` | Overlay HTML : coordonnées caméra, niveau de zoom, infos du système actif |
+| `SystemDetailView.ts` | Panneau de détails dans la vue système (propriétés de l'étoile) |
+
+---
+
+## Conventions spatiales
+
+| Concept | Valeur |
+|---|---|
+| Échelle | 1 unité = 0,1 année-lumière |
+| Taille d'un secteur | 3 000 unités = 300 AL |
+| Identifiant de secteur | Base-26 + numéro : `A0`, `B5`, `AA12`… |
+| Nom affiché du système | `SEC-[SectorId]-[StarType][LocalId]` — ex: `SEC-A7-M142` |
+| ID interne du système | `sys_x_y` — clé dans le state, jamais affiché |
+
+---
+
+## State Management (Zustand)
+
+Un store par domaine métier. Architecture cible :
+
+| Store | Domaine |
+|---|---|
+| `usePlayerStore` | Position joueur, ressources, inventaire |
+| `useUniverseStore` | Systèmes connus, connexions (lignes de saut) |
+| `useDiscoveryStore` | États de découverte : `UNKNOWN → VISIBLE → REACHABLE → VISITED → SCANNED` |
+| `useUIStore` | Mode vue actif, système sélectionné, panneau ouvert |
+
+---
+
+## Sauvegarde — stratégie "Seed + Delta"
+
+- **Seed** : recrée l'univers entier de façon déterministe
+- **Deltas** : seuls les changements sont persistés (systèmes découverts, ressources, position)
+- **Taille estimée** : < 100 KB pour 1 000+ systèmes découverts
+- **Storage** : IndexedDB (principal) + Export/Import JSON (backup manuel)
+
+---
+
+## API PixiJS v8
+
+> Décision [DEC-006] dans `CLAUDE.md`.
+
+Le style de stroke est passé directement à `.stroke()`, non défini en amont :
+
+```typescript
+// ✅ v8
+graphics
+  .moveTo(x, y)
+  .lineTo(x2, y2)
+  .stroke({ width: 1, color: 0xffffff, alpha: 0.5 });
+
+// ❌ v7 (deprecated — à ne pas utiliser)
+graphics.lineStyle({ width: 1, color: 0xffffff });
+graphics.moveTo(x, y);
+graphics.lineTo(x2, y2);
+graphics.stroke();
+```
+
+---
+
+*Dernière mise à jour : 2026-04-18*

@@ -2,142 +2,94 @@
 
 Un jeu d'exploration spatiale contemplative et sans combat, axé sur la découverte scientifique et la construction d'un réseau de connexions interstellaires.
 
-> **Inspiré par** : No Man's Sky (exploration) + Stellaris (gestion) - Combat = Space Explorer 3X
+> **Inspiré par** : No Man's Sky (exploration) + Stellaris (gestion) − Combat = Space Explorer 3X
 
 ## ✨ Concept
 
 Explorez l'univers, cataloguez ses merveilles, et construisez un réseau de lignes de saut entre les systèmes stellaires. Pas de combat, pas de stress, juste la contemplation et la découverte.
 
-## 🛠️ Stack Technique
-
-### Core
-- **Runtime** : Web (navigateur)
-- **Langage** : TypeScript
-- **Bundler** : Vite
-- **Rendering** : PixiJS (2D)
-
-### State & Data
-- **State Management** : Zustand
-- **Storage** : IndexedDB (via `idb`) + Export/Import JSON
-- **Génération Procédurale** : Seed-based avec lib de noise
-
-### Dev Tools
-- **Tests** : Vitest
-- **Linting** : ESLint + Prettier
-- **Type Checking** : TypeScript strict mode
-
-## 🎮 Mécaniques Principales
-
-### Exploration
-- **Scan de systèmes** : Découverte des corps célestes et lignes de saut
-- **Scan planétaire** : Analyse détaillée (composition, atmosphère, ressources)
-- **Catalogage** : Documentation de la faune, flore et minéraux
-
-### Progression
-- **Lignes de saut** : Activation avec ressources pour débloquer nouveaux systèmes
-- **Collecte de ressources** : Exploitation planétaire pour alimenter l'expansion
-- **Réseau spatial** : Construction progressive d'un réseau de connexions
-
-### Interface
-- **Navigation 2D** : Plan infini avec pan/zoom fluide (façon Figma)
-- **Carte galactique** : Vue d'ensemble des systèmes découverts
-- **Zoom contextuel** : Détails planétaires par zoom sur un système
-
-## 🚀 Installation et Setup
+## 🚀 Démarrage rapide
 
 ### Prérequis
-- Node.js 18+
-- npm ou pnpm
+
+- **Node.js** 18+
+- **npm** (ou pnpm)
 
 ### Installation
+
 ```bash
+git clone <repo>
+cd space-explorer-3x
 npm install
 ```
 
-### Développement
+### Lancer le jeu en développement
+
 ```bash
 npm run dev
 ```
+
 Ouvre [http://localhost:5173](http://localhost:5173) dans ton navigateur.
 
-### Build
-```bash
-npm run build
-```
+## 🛠️ Commandes disponibles
 
-### Tests
-```bash
-npm test
-```
+| Commande | Description |
+|---|---|
+| `npm run dev` | Serveur de développement (HMR) sur port 5173 |
+| `npm run build` | Build de production (`tsc` + `vite build`) |
+| `npm run preview` | Prévisualise le build de production |
+| `npm test` | Lance la suite de tests (Vitest) |
+| `npm run lint` | ESLint sur tous les fichiers TypeScript |
+| `npm run format` | Prettier sur `src/**/*.{ts,tsx,json,css}` |
 
-### Lint
-```bash
-npm run lint
-```
+## 🛠️ Stack technique
 
-## 📁 Structure du Projet
+| Domaine | Outil |
+|---|---|
+| Langage | TypeScript (strict mode) |
+| Bundler | Vite 6 |
+| Rendering | PixiJS 8 (WebGL/Canvas 2D) |
+| State | Zustand 5 |
+| Storage | IndexedDB via `idb` + Export/Import JSON |
+| Génération | `seedrandom` (RNG déterministe) |
+| Tests | Vitest |
+| Lint/Format | ESLint + Prettier |
+
+## 📁 Structure du projet
 
 ```
-space_explorer_3x/
+space-explorer-3x/
 ├── src/
-│   ├── core/           # Systèmes de base (rendering, input, storage)
-│   ├── game/           # Logique métier (génération, gameplay)
-│   ├── ui/             # Interface utilisateur
-│   ├── utils/          # Utilitaires génériques
-│   └── main.ts         # Point d'entrée
-├── public/             # Assets statiques
-├── doc_templates/      # Templates de documentation
-├── SPECS/
-│   ├── SPEC.md         # Spécifications du jeu
-│   └── FEAT_001.md     # Spécifications détaillées d'une feature
-├── CLAUDE.md           # Instructions pour Claude Code
-├── TODO.md             # Backlog de tâches
-├── CHANGELOG.md        # Historique des versions
-└── README.md           # Ce fichier
+│   ├── core/                  # Moteur : caméra, input, gestion des vues
+│   ├── game/
+│   │   ├── generation/        # Génération procédurale (seed-based)
+│   │   └── StarSystem.ts      # Modèle de système stellaire
+│   ├── ui/                    # Composants de rendu (grille, HUD, panels)
+│   └── main.ts                # Point d'entrée
+├── docs/
+│   ├── specs/
+│   │   ├── SPEC.md            # Spécifications du jeu (vision, mécaniques)
+│   │   └── FEAT_001.md        # Spec de la feature système de découverte
+│   ├── ARCHITECTURE.md        # Architecture technique détaillée
+│   └── CONVENTIONS.md         # Conventions de code du projet
+├── AGENTS.md                  # Inventaire de la documentation (pour les IA)
+├── CLAUDE.md                  # Instructions & décisions pour Claude Code
+├── TODO.md                    # Backlog de tâches priorisé
+├── CHANGELOG.md               # Historique des versions
+└── README.md                  # Ce fichier
 ```
-
-## 🎨 Direction Artistique
-
-- **Style** : 2D minimaliste et lisible
-- **Palette** : Tons sombres (espace) avec accents colorés (planètes, UI)
-- **Typographie** : Monospace pour l'aspect "computer terminal"
-- **Animations** : Fluides et contemplatives, pas de rush
-
-## 🧩 Architecture Technique
-
-### Génération Procédurale
-- **Seed-based** : Tout l'univers généré à partir d'une seed
-- **Déterministe** : Même seed = même univers
-- **Lazy generation** : Systèmes générés uniquement à la visite
-
-### Sauvegarde
-- **Stratégie "Seed + Delta"** :
-  - Seed de l'univers
-  - Deltas uniquement (systèmes découverts, ressources collectées, etc.)
-  - Sauvegarde légère (<100 KB pour 1000+ systèmes)
-- **Storage** :
-  - Principal : IndexedDB (plusieurs MB disponibles)
-  - Backup : Export/Import JSON manuel
-  - Auto-save toutes les 30s + sur actions importantes
-
-### State Management
-- **Zustand** pour l'état global du jeu
-- Stores par domaine : player, universe, ui, catalog
-
-## 🎯 Principes de Design
-
-1. **Chill & Contemplatif** : Pas de pression temporelle, pas de combat
-2. **Découverte Récompensante** : Chaque système doit offrir quelque chose d'intéressant
-3. **Progression Naturelle** : Gameplay émergent, pas de tutoriel lourd
-4. **Réalisme Scientifique** : Bases astronomiques respectées tout en restant fun
-5. **Accessibilité** : Interface claire, apprentissage progressif
 
 ## 📚 Documentation
 
-- **SPEC.md** : Vision complète du projet, mécaniques, features
-- **CLAUDE.md** : Méthodologie de développement, décisions d'architecture
-- **TODO.md** : Backlog priorisé et suivi des tâches
-- **CHANGELOG.md** : Historique des versions et changements
+| Fichier | Contenu |
+|---|---|
+| [docs/ARCHITECTURE.md](./docs/ARCHITECTURE.md) | Architecture technique, modules, patterns |
+| [docs/CONVENTIONS.md](./docs/CONVENTIONS.md) | Conventions de code du projet |
+| [docs/specs/SPEC.md](./docs/specs/SPEC.md) | Vision, mécaniques, features prévues |
+| [docs/specs/FEAT_001.md](./docs/specs/FEAT_001.md) | Spec détaillée : système de découverte |
+| [TODO.md](./TODO.md) | Backlog FDD priorisé |
+| [CHANGELOG.md](./CHANGELOG.md) | Historique des changements |
+| [CLAUDE.md](./CLAUDE.md) | Décisions d'architecture, méthodologie |
 
 ## 🤝 Contribution
 
@@ -149,6 +101,6 @@ TBD
 
 ---
 
-**Status** : 🟡 Phase de setup
-**Version** : 0.0.0 (pre-alpha)
-**Dernière mise à jour** : 2026-01-14
+**Status** : 🟡 En développement (pre-alpha)
+**Version** : 0.0.0
+**Dernière mise à jour** : 2026-04-18
