@@ -9,7 +9,7 @@ Tous les changements notables de ce projet sont documentés dans ce fichier.
 ### Cadrage du 13 décembre 2026
 
 - Illustration D retenue comme référence de départ pour First Light, avec les nuages cotonneux de la géante et la croûte de glace facettée de sa lune. Le [curseur de stylisation](docs/PROJECT.md#direction-artistique) situe SE3X juste après Everspace 2, en direction de No Man’s Sky.
-- Étude de la loupe procédurale sur le monde océanique de First Light. La variante D sert de référence pour la loupe faible. La variante E explore un relief nuageux plus marqué.
+- Deux références retenues pour la loupe procédurale sur le monde océanique de First Light. Les nuages effilés de D illustrent la loupe faible et le relief accentué de la variante E, la loupe intense.
 - Deux pistes pour la suite concernent la vie détectable au scan et les vestiges d’une civilisation disparue.
 - Choix pour l’essai First Light de WebGPURenderer et TSL avec repli WebGL2. Direction Odyssée et Cartographe, indices de matière en lumière visible et observation depuis le vaisseau.
 - Socle documentaire, [vision](docs/PROJECT.md), [jalons](docs/ROADMAP.md), [décision sur la simulation](docs/adr/001-simulation-independante.md) et [spec First Light](docs/specs/1_BACKLOG/feat-003-first-light.md).
