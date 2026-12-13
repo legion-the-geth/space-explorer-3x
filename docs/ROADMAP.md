@@ -8,11 +8,11 @@ En décembre 2026, `dev` repart du prototype PixiJS de `main`. Les travaux de ja
 
 | Jalon | Expérience visée | Question décisive |
 |---|---|---|
-| [First Light](specs/1_BACKLOG/feat-003-first-light.md) | Explorer du regard un système de référence après l’anomalie | Le rendu est-il lisible, évocateur et fluide sur le poste mesuré ? |
+| [First Light](specs/1_BACKLOG/feat-003-first-light.md) | Observer les matières et la lumière d’un système de référence après l’anomalie | Le rendu est-il lisible, évocateur et fluide sur le poste mesuré ? |
 | Stellar Cartography | Parcourir une carte puis retrouver les mêmes astres et routes à chaque visite | Le monde reste-t-il cohérent quel que soit l’ordre des découvertes ? |
 | First Expedition | Scanner, prélever, raffiner, choisir un saut, affronter un incident et reprendre une sauvegarde | Peut-on repartir après une mauvaise décision, sans annuler ses conséquences ? |
 | Deep Space | Équiper le vaisseau, spécialiser une expédition et stabiliser son réseau | Les instruments et la logistique changent-ils les destinations accessibles ? |
-| Astronomica | Classer, comparer et réexaminer les observations de son atlas | Une nouvelle mesure donne-t-elle envie de revenir ? |
+| Astronomica | Comparer les vues instrumentales et réexaminer les observations de son atlas | Une nouvelle mesure donne-t-elle envie de revenir ? |
 | Strange Worlds | Explorer des systèmes multiples, des objets compacts et des régions atypiques | Le joueur peut-il interpréter les anomalies grâce à ses connaissances ? |
 | Origins | Enquêter sur l’habitabilité et les biosignatures | Les indices permettent-ils de distinguer hypothèse et découverte ? |
 

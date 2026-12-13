@@ -28,12 +28,12 @@ Après une anomalie gravitationnelle, un scientifique humain reprend ses observa
 | Domaine | Limite de la démonstration |
 |---|---|
 | Scène | Une étoile de type solaire, une rocheuse chaude, un monde océanique, une géante annelée, une lune glacée de cette géante et une ceinture d’astéroïdes |
-| Observation | Vue orbitale inclinée, gros plan des cinq corps, panneau scientifique, ambiance sonore fournie, activation facultative |
+| Observation | Vue orbitale inclinée, gros plan des cinq corps, panneau scientifique, ambiance sonore originale à générer localement, activation facultative |
 | Support | Firefox et Chromium de bureau (versions consignées à la recette), souris et clavier, exécution locale sans service distant |
 
 ### Out of Scope
 
-Carte galactique, génération statistique, navigation interstellaire, scan progressif, extraction, avaries, sauvegarde de partie et résolution de l’anomalie. La ceinture sert de repère visuel. Ses fragments ne sont pas sélectionnables.
+Carte galactique, génération statistique, navigation interstellaire, scan progressif, extraction, avaries, sauvegarde de partie et résolution de l’anomalie. Les modes instrumentaux et les sondes viendront plus tard. Le scientifique et le vaisseau forment une seule entité jouable. La caméra d’observation reste en orbite, sans atterrissage, sortie extravéhiculaire ni déplacement à pied. La ceinture sert de repère visuel. Ses fragments ne sont pas sélectionnables.
 
 ## 3. Décisions de design
 
@@ -49,7 +49,7 @@ Valeurs de la maquette, à conserver dans une seule fixture. Les phases initiale
 | rock | star | 0,65 | 0,88 | 0,35 UA | 25° |
 | ocean | star | 1,6 | 1,2 | 1,08 UA | 145° |
 | giant | star | 95 | 9,4 | 5,2 UA | 285° |
-| ice | giant | 0,025 | 0,32 | 600 000 km | 40° |
+| ice | giant | 0,025 | 0,32 | 600 000 km | 340° |
 
 La ceinture occupe l’intervalle de 2,1 à 3,2 UA. Sa densité visuelle est ajustable selon le budget GPU. Elle ne possède aucune fiche.
 
@@ -59,7 +59,28 @@ En vue orbitale, rayons et distances sont compressés avec la mention « Vue sch
 
 ### D3 — Essai réversible du rendu
 
-La démonstration utilise Three.js avec WebGL2 pour la scène et Svelte 5 pour l’interface. Leur adoption à long terme dépend de l’essai. Un point d’entrée dédié `/first-light.html` préserve le prototype sur `/`. Une décision d’architecture documentera le résultat de l’essai. L’animation ne modifie aucune donnée scientifique.
+La démonstration utilise Three.js `WebGPURenderer`, des matériaux et effets nodaux TSL et Svelte 5. WebGPU est prioritaire. Le même rendu doit fonctionner sur le backend WebGL2 de ce moteur. Aucun shader de calcul réservé à WebGPU ne conditionne l’observation. Le choix définitif dépend des mesures et de la revue visuelle. Un point d’entrée dédié `/first-light.html` préserve le prototype sur `/`. L’animation ne modifie aucune donnée scientifique.
+
+### D4 — Odyssée pour les astres, Cartographe pour les instruments
+
+La première composition réunit la géante annelée et sa lune. Un croissant de glace net se détache devant les bandes ocre et la courbe inclinée des anneaux. Le noir de l’espace ménage une place pour la fiche. Le premier gros plan de la géante propose ce cadrage, puis la caméra reste libre. Depuis la géante, l’étoile est à 105° et la lune à 340°. Une caméra lointaine proche de l’axe géante → lune voit ainsi environ 21 % du disque lunaire éclairé (angle de phase proche de 125°). Un léger décalage place le croissant près du bord éclairé de la géante. La lumière reste commune aux deux corps.
+
+| Dimension | Direction | Limite |
+|---|---|---|
+| Volume | Ombres cohérentes, reflet orienté, lumière rasante et terminateur lisible | Pas de contour dessiné ni d’aplats de lumière en paliers |
+| Matière | Grandes masses lisibles de loin, transitions de teinte légèrement peintes, détails fins concentrés dans les fractures et les tourbillons | La touche suit le relief et tourne avec le corps. Aucun grain uniforme collé à l’écran |
+| Couleur | Une dominante par scène, un accent coloré local, ombres nuancées et fond calme | Éviter la saturation globale, le halo qui efface les reliefs et les nébuleuses systématiques |
+| Interface | Texte blanc cassé, traits fins, cyan de navigation, ambre d’alerte, unités explicites | Les libellés restent distincts des matières. L’astre reste lisible sans légende |
+
+**Référence de ton** — Everspace 2 pour l’équilibre entre relief crédible et couleur expressive. Dans SE3X, le contraste maximal appartient au sujet observé. La composition et les textures sont originales.
+
+### D5 — Reconnaître un milieu, garder le doute sur le gisement
+
+Le modèle fournit le matériau exposé et sa répartition. Le rendu en déduit une influence locale sur la réflectance, la rugosité et la teinte avant éclairage. Un même milieu peut accueillir plusieurs ressources. Le minerai enfoui, sa quantité et sa rareté ne pilotent jamais directement la palette.
+
+Pour la démonstration, une bande d’affleurements sombres sur `rock` prend un éclat d’étain sous un angle rasant. La graine du corps fixe son emplacement. Ce motif de prospection est une convention artistique. Il peut, dans le jeu futur, inciter à chercher des métaux du groupe du platine. Aucune signature optique spécifique à l’iridium n’est postulée.
+
+Trois variantes de recette partagent terrain, graine, lumière, rotation et caméra. A est la scène normale avec affleurements. B neutralise seulement la contribution du matériau exposé. C conserve A et change uniquement une donnée de test enfouie, absente des entrées du rendu. B et C sont réservées aux tests. Aucun inventaire ni système de gisements n’est requis.
 
 ## 4. Phases d’implémentation
 
@@ -72,10 +93,12 @@ La démonstration utilise Three.js avec WebGL2 pour la scène et Svelte 5 pour l
 - [ ] Définir les cinq corps, leurs identifiants, leurs parents, les paramètres de la ceinture et les unités. Utiliser masses et rayons solaires pour l’étoile, terrestres pour les autres corps, distances en UA autour de l’étoile et en km autour de la géante.
 - [ ] Dériver la gravité de surface et la période orbitale circulaire des corps en orbite à partir de leur masse, de leur rayon, de leur distance et de la masse du parent. Documenter les constantes et les approximations.
 - [ ] Exposer en TypeScript pur les données et les graines de surface, sans import de moteur graphique, d’interface ou d’API navigateur.
+- [ ] Décrire dans la fixture le matériau exposé de `rock` et la graine de son masque. Séparer ces paramètres observables des données cachées de recette.
 
 **TU prévus**
 
 - [ ] Vérifier sous Node les références Terre/Soleil (9,81 m/s² et 365,25 jours à 1 % près), la conversion km/UA, le parent de la lune et la stabilité des graines après permutation des corps.
+- [ ] Vérifier que A et C produisent les mêmes entrées visuelles, et que B ne modifie ni géométrie ni graine de relief.
 
 **Bilan de complétion** — À renseigner après réalisation.
 
@@ -87,16 +110,19 @@ En vue orbitale, glisser avec le bouton du milieu ou Espace + bouton gauche dép
 
 **Livrables**
 
-- [ ] Ajouter le point d’entrée au serveur Vite et au build multipage, avec écran de diagnostic si WebGL2 manque.
+- [ ] Ajouter le point d’entrée au serveur Vite et au build multipage, avec initialisation asynchrone du moteur. Consigner le backend actif. Signaler le repli sur WebGL2 et afficher un diagnostic si aucun backend ne démarre.
+- [ ] Éprouver en premier la géante et la lune avec bandes, vortex, anneaux translucides, ombres réciproques géante/anneaux et fractures éclairées de biais.
+- [ ] Séparer les couches utiles par corps. Combiner surface et nuages mobiles sur l’océan, atmosphère en lumière rasante, photosphère et couronne sur l’étoile. Moduler les matériaux visibles à partir de la fixture selon D5.
+- [ ] Réserver les effets coûteux au gros plan. Conserver les grands motifs en vue orbitale. Composer en HDR, limiter le halo aux fortes luminances puis appliquer une courbe de rendu des tons. Figer l’exposition et le temps pour les comparaisons.
 - [ ] Afficher le journal d’arrivée en français. Aucune correspondance fiable avec les cartes de la Voie lactée. Localisation indéterminée.
 - [ ] Dessiner les orbites, les corps et la ceinture. Proposer pan, zoom à la molette, sélection au clic ou au clavier via la liste, retour par Échap ou bouton avec restauration du cadrage.
 - [ ] Afficher nom provisoire, nature, rayon, masse et, pour les satellites et planètes, parent, distance, période et gravité avec unités. Identifier les valeurs calculées.
 - [ ] Donner à chaque corps une signature visible en gros plan. Granulation et couronne pour l’étoile, relief minéral pour la rocheuse, reflets et nuages pour l’océan, bandes et anneaux inclinés pour la géante, fractures pour la lune.
-- [ ] Ajouter une ambiance locale désactivée au départ, avec activation et coupure accessibles. Signaler un échec audio dans l’interface en laissant la visite accessible. Respecter la préférence de mouvement réduit en supprimant les travellings et animations non essentielles.
+- [ ] Synthétiser une ambiance légère avec Web Audio, désactivée au départ, avec activation et coupure accessibles. Signaler un échec audio dans l’interface en laissant la visite accessible. Respecter la préférence de mouvement réduit en supprimant les travellings et animations non essentielles.
 
 **TU et intégration prévus**
 
-- [ ] Tester la sélection, la restauration du cadrage et le format des mesures. Vérifier les deux points d’entrée sur le build servi localement.
+- [ ] Tester la sélection, la restauration du cadrage, le format des mesures et le croissant de la lune au cadrage initial de la géante (moins de la moitié du disque éclairée). Vérifier les deux points d’entrée sur le build servi localement.
 
 **Bilan de complétion** — À renseigner après réalisation.
 
@@ -109,20 +135,24 @@ Les captures de la seule surface du jeu et les mesures sont jointes au ticket ch
 **Livrables**
 
 - [ ] Conserver des captures de la vue d’ensemble et des cinq gros plans à phase identique. Faire évaluer à Matthieu la lisibilité et la diversité des mondes.
-- [ ] Mesurer sur un poste documenté (GPU, navigateur, résolution réelle du tampon, qualité) à 1920 × 1080 après 10 s de chauffe, pendant 30 s pour la vue système et pour chaque gros plan. Consigner FPS médians et 95e percentile du temps de trame. Cible indicative de 60 FPS médians par vue.
-- [ ] Comparer un mode allégé réduisant le coût des effets si la cible est manquée. Consigner les limites et la décision motivée de conserver, adapter ou écarter le moteur dans un ADR.
+- [ ] Capturer la géante et la lune avec et sans interface. Comparer les variantes A/B/C de la rocheuse à temps et exposition figés, sous le même éclairage rasant, puis vérifier que le reflet évolue avec l’angle et que le motif reste fixé au sol.
+- [ ] Tester Firefox et Chromium sous Linux en sélection automatique, puis avec `forceWebGL: true`. Vérifier le backend obtenu, comparer les repères, la transparence et les mesures. Consigner chaque combinaison indisponible. Un repli ne valide aucune exécution WebGPU.
+- [ ] Mesurer sur un poste documenté (GPU, navigateur, backend actif, résolution réelle du tampon, qualité) à 1920 × 1080 après 10 s de chauffe, pendant 30 s pour la vue système et pour chaque gros plan. Consigner FPS médians et 95e percentile du temps de trame. Cible indicative de 60 FPS médians par vue.
+- [ ] Comparer un mode allégé réduisant le coût des effets si la cible est manquée. Distinguer les résultats de chaque backend effectivement mesuré. Consigner les limites et la décision motivée de conserver, adapter ou écarter le moteur dans un ADR.
 
 **TU et intégration prévus**
 
-- [ ] Rejouer dix cycles de sélection et retour, vérifier que les nombres de géométries et textures allouées au retour en vue orbitale ne dépassent plus ceux du premier cycle complet de chauffe sur les cinq corps, les erreurs console et la coupure du son.
+- [ ] Rejouer dix cycles de sélection et retour, vérifier que les nombres de géométries et textures allouées au retour en vue orbitale ne dépassent plus ceux du premier cycle complet de chauffe sur les cinq corps. Vérifier l’absence d’erreur console inattendue et le silence après coupure, y compris au retour en vue orbitale.
 
 **Bilan de complétion** — À renseigner après réalisation.
 
 ## 5. Critères d’acceptation
 
-- [ ] Depuis le build local, les deux adresses répondent et la démonstration fonctionne sans téléchargement externe. En l’absence de WebGL2, un message explique la limite.
+- [ ] Depuis le build local, les deux adresses répondent et la démonstration fonctionne sans téléchargement externe. La démonstration indique un repli éventuel. Si les deux backends échouent, un message explique la limite.
 - [ ] À l’arrivée, le journal laisse ouverte la localisation du vaisseau. Les cinq corps sont accessibles à la souris et au clavier.
 - [ ] Chaque gros plan montre les caractères de surface prévus en phase 2 et les corps non lumineux présentent un côté éclairé cohérent avec la position de l’étoile.
+- [ ] En WebGPU et en WebGL2 forcé, la géante, son anneau et sa lune gardent les mêmes traits distinctifs, les mêmes mesures et une occultation cohérente. Ce critère reste ouvert tant que les deux backends n’ont pas été observés au moins une fois chacun.
+- [ ] À cadrage fixe, la différence entre A et B se limite aux affleurements. A et C sont indiscernables. L’indice reste lisible en niveaux de gris grâce au contraste de matière et aucune fiche ne révèle de gisement.
 - [ ] La lune indique la géante comme parent. Zoomer ou recharger conserve les mesures et les repères de surface. Le retour rétablit le cadrage précédent.
 - [ ] Le son reste muet avant activation et peut être coupé. En mouvement réduit, le passage au détail est immédiat.
 - [ ] Les performances par vue et la décision sur le moteur sont consultables avec les captures de référence, y compris si l’essai est négatif.
@@ -135,15 +165,20 @@ Les captures de la seule surface du jeu et les mesures sont jointes au ticket ch
 | 1 | Un joli rendu masque des distances trompeuses | Étiquette de schéma et unités physiques indépendantes |
 | 2 | Les effets occultent les corps ou le texte | Contraste, liste de sélection et revue des captures |
 | 3 | Les résultats dépendent du GPU | Protocole reproductible et qualité documentée |
+| 4 | La stylisation rend toutes les planètes semblables | Signatures par couche, revue sans légende et comparaison en niveaux de gris |
+| 5 | Le rendu divulgue des données réservées aux instruments | Paramètres visibles uniquement et contrôle A/C |
 
 ## 7. Évolutions futures
 
-Génération par secteurs, instruments, carte et premiers sauts. La question du retour vers la Terre reste ouverte.
+Les [instruments](https://github.com/legion-the-geth/space-explorer-3x/issues/5) pourront révéler des informations absentes du visible. Une anomalie thermique peut apparaître en infrarouge, un composé donner une signature spectrale et une sonde affiner le diagnostic. Chaque mode interroge le même monde, avec sa résolution, son incertitude et sa légende. Une représentation en fausses couleurs est identifiée comme telle.
+
+Génération par secteurs, carte et premiers sauts. La question du retour vers la Terre reste ouverte.
 
 ## 8. Références
 
 - [Ticket chapeau #1 et preuves de recette](https://github.com/legion-the-geth/space-explorer-3x/issues/1)
 - [ADR-001 — Séparation de la simulation](../../adr/001-simulation-independante.md)
+- [Skill Three.js du projet](../../../.claude/skills/threejs/SKILL.md)
 - [Vision du jeu](../../PROJECT.md)
 - [Trajectoire](../../ROADMAP.md)
 - [Architecture du prototype](../../ARCHITECTURE.md)
