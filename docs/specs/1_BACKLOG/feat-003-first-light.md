@@ -63,7 +63,7 @@ La démonstration utilise Three.js `WebGPURenderer`, des matériaux et effets no
 
 ### D4 — Odyssée pour les astres, Cartographe pour les instruments
 
-Matthieu a validé l’intention de cadrage le 13 décembre 2026. La première illustration et la revue des rendus restent à faire.
+Le 13 décembre 2026, Matthieu a apprécié le cadrage et le style de la première illustration. Il souhaite essayer une stylisation légèrement plus marquée. La géométrie des anneaux est incohérente sur l’illustration. Leur continuité et leurs occultations restent à vérifier dans le moteur, lors de la revue des rendus.
 
 La première composition réunit la géante annelée et sa lune. Un croissant de glace net se détache devant les bandes ocre et la courbe inclinée des anneaux. Les bandes crème et caramel présentent quelques nuances bleu pétrole. La lumière rasante révèle des fractures turquoise discrètes dans la glace. Une vaste plage de noir ponctuée d’étoiles suggère l’isolement et ménage une place pour la fiche à droite. Le premier gros plan de la géante propose ce cadrage, puis la caméra reste libre. Depuis la géante, l’étoile est à 105° et la lune à 340°. Une caméra lointaine proche de l’axe géante → lune voit ainsi environ 21 % du disque lunaire éclairé (angle de phase proche de 125°). Un léger décalage place le croissant près du bord éclairé de la géante. La lumière reste commune aux deux corps.
 
@@ -74,7 +74,7 @@ La première composition réunit la géante annelée et sa lune. Un croissant de
 | Couleur | Une dominante par scène, un accent coloré local, ombres nuancées et fond calme | Éviter la saturation globale, le halo qui efface les reliefs et les nébuleuses systématiques |
 | Interface | Texte blanc cassé, traits fins, cyan de navigation, ambre d’alerte, unités explicites | Les libellés restent distincts des matières. L’astre reste lisible sans légende |
 
-**Référence de ton** — Everspace 2 pour l’équilibre entre relief crédible et couleur expressive. Dans SE3X, le contraste maximal appartient au sujet observé. La composition et les textures sont originales.
+**Référence de ton** — Suivre le [curseur de stylisation de SE3X](../../PROJECT.md#direction-artistique) pour les teintes et la touche peinte des matières. Dans SE3X, le contraste maximal appartient au sujet observé. La composition et les textures sont originales.
 
 ### D5 — Reconnaître un milieu, garder le doute sur le gisement
 

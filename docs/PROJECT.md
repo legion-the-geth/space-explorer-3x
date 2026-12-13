@@ -22,7 +22,18 @@ Les trois X relient trois gestes. Explorer pour choisir où aller, exploiter pou
 
 ## Direction artistique
 
-**Odyssée pour les astres.** Une 3D crédible, des teintes légèrement intensifiées et une touche peinte discrète dans les textures. Everspace 2 sert de repère pour cet équilibre. Les grands volumes se lisent de loin. De près, le regard s’attarde sur les nuances d’une bande nuageuse ou sur les stries de la glace. De vastes zones sombres, quelques étoiles et de rares accents colorés donnent la mesure des distances et de la solitude du scientifique.
+**Odyssée pour les astres.** Sur le curseur de stylisation, SE3X se place juste après *Everspace 2*, un petit pas vers *No Man’s Sky*.
+
+```text
+Photoréalisme                              Stylisation forte
+     │                                              │
+SpaceEngine     Everspace 2      No Man’s Sky    Outer Wilds
+     ●───────────────●────────────────●─────────────●
+                        ▲
+                      SE3X
+```
+
+La lumière et les volumes restent crédibles. De loin, les grandes formes se lisent d’un coup d’œil. De près, les couleurs et la touche peinte invitent à s’attarder sur le bleu pétrole d’un tourbillon ou les stries de la glace. De vastes zones sombres, quelques étoiles et de rares accents colorés donnent la mesure des distances et de la solitude du scientifique.
 
 **Cartographe pour l’interface.** Noir profond, texte blanc cassé, cyan pour la navigation, ambre pour les alertes, unités lisibles et grilles discrètes. La couleur appartient d’abord aux astres. La carte se parcourt en deux dimensions, le système prend du relief, le gros plan révèle un monde éclairé par son étoile. Sons d’instruments et ambiance musicale accompagnent l’observation à la demande.
 
