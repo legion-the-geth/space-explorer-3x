@@ -63,7 +63,9 @@ La démonstration utilise Three.js `WebGPURenderer`, des matériaux et effets no
 
 ### D4 — Odyssée pour les astres, Cartographe pour les instruments
 
-La première composition réunit la géante annelée et sa lune. Un croissant de glace net se détache devant les bandes ocre et la courbe inclinée des anneaux. Le noir de l’espace ménage une place pour la fiche. Le premier gros plan de la géante propose ce cadrage, puis la caméra reste libre. Depuis la géante, l’étoile est à 105° et la lune à 340°. Une caméra lointaine proche de l’axe géante → lune voit ainsi environ 21 % du disque lunaire éclairé (angle de phase proche de 125°). Un léger décalage place le croissant près du bord éclairé de la géante. La lumière reste commune aux deux corps.
+Matthieu a validé l’intention de cadrage le 13 décembre 2026. La première illustration et la revue des rendus restent à faire.
+
+La première composition réunit la géante annelée et sa lune. Un croissant de glace net se détache devant les bandes ocre et la courbe inclinée des anneaux. Les bandes crème et caramel présentent quelques nuances bleu pétrole. La lumière rasante révèle des fractures turquoise discrètes dans la glace. Une vaste plage de noir ponctuée d’étoiles suggère l’isolement et ménage une place pour la fiche à droite. Le premier gros plan de la géante propose ce cadrage, puis la caméra reste libre. Depuis la géante, l’étoile est à 105° et la lune à 340°. Une caméra lointaine proche de l’axe géante → lune voit ainsi environ 21 % du disque lunaire éclairé (angle de phase proche de 125°). Un léger décalage place le croissant près du bord éclairé de la géante. La lumière reste commune aux deux corps.
 
 | Dimension | Direction | Limite |
 |---|---|---|

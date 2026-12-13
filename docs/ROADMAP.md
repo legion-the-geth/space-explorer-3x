@@ -14,8 +14,10 @@ En décembre 2026, `dev` repart du prototype PixiJS de `main`. Les travaux de ja
 | Deep Space | Équiper le vaisseau, spécialiser une expédition et stabiliser son réseau | Les instruments et la logistique changent-ils les destinations accessibles ? |
 | Astronomica | Comparer les vues instrumentales et réexaminer les observations de son atlas | Une nouvelle mesure donne-t-elle envie de revenir ? |
 | Strange Worlds | Explorer des systèmes multiples, des objets compacts et des régions atypiques | Le joueur peut-il interpréter les anomalies grâce à ses connaissances ? |
-| Origins | Enquêter sur l’habitabilité et les biosignatures | Les indices permettent-ils de distinguer hypothèse et découverte ? |
+| Origins | Étudier les rares indices de vie par scan et envisager des prélèvements biologiques par sonde | Les indices permettent-ils de distinguer hypothèse et découverte ? |
 
 ## Horizon
+
+Une [piste narrative](PROJECT.md#vie-et-traces-dintelligence) reste sans jalon fixé. Des vestiges répartis dans la galaxie pourraient donner lieu à une enquête sur une civilisation disparue et à des découvertes technologiques. La première démonstration reste centrée sur l’observation des astres.
 
 Une expédition complète, équilibrée, accessible et sauvegardable constitue le repère pour une première version stable. Les questions du retour et d’une éventuelle fin restent indépendantes de ce jalon. Le partage de coordonnées, la coopération et les extensions restent exploratoires.
