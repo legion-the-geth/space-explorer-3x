@@ -142,6 +142,7 @@ Génération par secteurs, instruments, carte et premiers sauts. La question du 
 
 ## 8. Références
 
+- [Ticket chapeau #1 et preuves de recette](https://github.com/legion-the-geth/space-explorer-3x/issues/1)
 - [ADR-001 — Séparation de la simulation](../../adr/001-simulation-independante.md)
 - [Vision du jeu](../../PROJECT.md)
 - [Trajectoire](../../ROADMAP.md)

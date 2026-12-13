@@ -9,7 +9,7 @@ Tous les changements notables de ce projet sont documentés dans ce fichier.
 ### Cadrage du 13 décembre 2026
 
 - Socle documentaire, [vision](docs/PROJECT.md), [jalons](docs/ROADMAP.md), [décision sur la simulation](docs/adr/001-simulation-independante.md) et [spec First Light](docs/specs/1_BACKLOG/feat-003-first-light.md).
-- [Archives de janvier](docs/specs/9_ARCHIVE/) et suivi dans les [issues](https://github.com/legion-the-geth/space-explorer-3x/issues).
+- [Archives de janvier](docs/specs/9_ARCHIVE/) et transfert du backlog local vers les [issues](https://github.com/legion-the-geth/space-explorer-3x/issues).
 - Skill Three.js pour le futur essai graphique. Le code du prototype et ses dépendances restent inchangés.
 
 ### Added
