@@ -24,6 +24,12 @@ Les trois X relient trois gestes. Explorer pour choisir où aller, exploiter pou
 
 La carte est un plan 2D infini que l’on parcourt par déplacement et zoom. Même au recul maximal, la fenêtre montre une région, jamais la galaxie entière. Aucun bord du monde ni centre global ne se révèle en dézoomant. Une fenêtre d’environ 1 000 étoiles, voire davantage, donne un ordre de grandeur pour les essais de lisibilité. Le plafond reste à déterminer.
 
+**Deux lectures de la même carte.** Le mode Exploration privilégie les étoiles et les routes. Le mode Cartographe ajoute les relevés, les annotations et la limite des observations. La bascule conserve le cadrage, le zoom et les informations acquises. Elle ne déclenche aucun scan.
+
+**Piste à tester — les poches d’observation.** Le générateur délimiterait des régions de taille variable. En entrant dans une poche, le vaisseau détecterait automatiquement toutes ses étoiles, sans révéler les détails des systèmes ni les lignes de saut. À la sortie, seuls les systèmes déjà visités resteraient visibles dans la poche quittée. Les autres redeviendraient visibles au retour.
+
+Un scan longue portée facultatif pourrait signaler quelques systèmes remarquables sans révéler la nature de la découverte ni le chemin à suivre. Dans les études régionales D et E, Nacre est visible depuis Sélène. Le relevé indique « Signal atypique », mais aucune route connue ne mène à Nacre. Reste à décider quelle trace le journal conserve d’un tel relevé hors de la poche.
+
 **Profondeur du ciel.** Une légère parallaxe des couches de fond accompagne le déplacement de la carte. De petites galaxies voisines peuvent se distinguer au loin. Les étoiles navigables et les lignes de saut gardent leurs coordonnées sur le plan.
 
 **Milieu interstellaire.** Pour la première refonte, les amas, nébuleuses et nuages de poussière donnent leur identité visuelle aux régions. Une évolution ultérieure pourra faire intervenir le milieu dans les observations. Il faudra alors retrouver les teintes locales depuis les systèmes concernés et préciser les effets sur les capteurs et les autres équipements du vaisseau.
