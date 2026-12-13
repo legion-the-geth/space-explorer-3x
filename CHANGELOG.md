@@ -11,8 +11,8 @@ Tous les changements notables de ce projet sont documentés dans ce fichier.
 ### First Light — 13 décembre 2026
 
 - [#1](https://github.com/legion-the-geth/space-explorer-3x/issues/1) — Premier gros plan interactif sur `/first-light.html` avec Three.js r187, TSL et Svelte 5. Géante annelée et lune glacée, fiches scientifiques, choix de cible, rotation et zoom. Le prototype PixiJS reste sur `/`.
-
 - Première [simulation en TypeScript](src/simulation/firstLight.ts) des cinq astres et de la ceinture. Les tests sous Node vérifient les gravités, les périodes, la stabilité des graines et la séparation entre affleurements visibles et données enfouies ([#1](https://github.com/legion-the-geth/space-explorer-3x/issues/1)).
+- Première revue en jeu du couple géante–lune. Le [rendu par couches](docs/RENDU_ASTRAL.md) et les [essais de surface proposés](docs/specs/2_IN_PROGRESS/feat-003-first-light.md#revue-du-premier-rendu) sont documentés.
 
 ### Cadrage du 13 décembre 2026
 

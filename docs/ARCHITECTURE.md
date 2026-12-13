@@ -11,6 +11,8 @@ Vite construit deux entrées indépendantes. [first-light.html](../first-light.h
 - [Matériaux](../src/firstLight/materials.ts) — Les nœuds TSL sont communs aux deux backends du WebGPURenderer de Three.js r187. L’intersection avec le plan des anneaux projette leur ombre sur la géante. La distance du rayon lumineux au centre de la géante masque la lumière sur les anneaux.
 - La scène se redessine sur interaction ou redimensionnement. Le démontage libère les contrôles, le worker, les textures, les géométries, les matériaux et le moteur.
 
+**Limites du premier rendu (`ee5386f`).** Les deux corps utilisent une sphère lisse et des textures rectangulaires fixes en coordonnées UV. Les motifs de la glace sont calculés dans le plan de la texture. La convergence des méridiens déforme les détails aux pôles. Les contrastes des plaques sont inscrits dans la couleur. Les matériaux TSL calculent la lumière avec la normale de la sphère, sans normales de détail ni rugosité locale. Le halo de la géante dépend de l’angle de vue. Les [couches envisagées](RENDU_ASTRAL.md) décrivent la suite.
+
 ## Vue d'ensemble du prototype
 
 L'application suit une architecture en 3 couches séparées par domaine de responsabilité :

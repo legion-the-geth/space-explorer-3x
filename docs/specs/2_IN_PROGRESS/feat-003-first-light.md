@@ -87,6 +87,8 @@ Parmi les six [références visuelles](../../PROJECT.md#direction-artistique), q
 
 **Référence de ton** — Suivre le [curseur de stylisation de SE3X](../../PROJECT.md#direction-artistique) pour les teintes et la touche peinte des matières. Dans SE3X, le contraste maximal appartient au sujet observé. La composition et les textures sont originales.
 
+Le principe de [rendu des astres par couches](../../RENDU_ASTRAL.md) est retenu pour les planètes et les étoiles. Les techniques avancées et les seuils de détail y restent exploratoires. Les livrables de First Light sont ceux du § 4.
+
 ### D5 — Reconnaître un milieu, garder le doute sur le gisement
 
 Le modèle fournit le matériau exposé et sa répartition. Le rendu en déduit une influence locale sur la réflectance, la rugosité et la teinte avant éclairage. Un même milieu peut accueillir plusieurs ressources. Le minerai enfoui, sa quantité et sa rareté ne pilotent jamais directement la palette.
@@ -151,6 +153,21 @@ En vue orbitale, glisser avec le bouton du milieu ou Espace + bouton gauche dép
 | Firefox 162.0 sans affichage | Aucun backend accessible, diagnostic visible en mode automatique et forcé. Rendu à revoir sur poste graphique. |
 
 La tentative WebGPU avec le compositeur par défaut de Chromium a perdu le périphérique à la présentation. Le contrôle WebGPU réussi utilise `--enable-unsafe-webgpu --use-vulkan=swiftshader --use-angle=vulkan --enable-features=Vulkan --disable-vulkan-surface` dans le navigateur de test isolé. Aucune mesure de performance sur GPU physique à ce stade.
+
+#### Revue du premier rendu
+
+Le 13 décembre 2026, Matthieu a manipulé la scène de `ee5386f`. Il retrouve l’esprit des planches conceptuelles et apprécie la fiche scientifique. Avec un peu plus de recul, le halo de la géante et la petite taille de la lune se lisent mieux. Le cadrage d’ouverture reste à choisir. Cette première revue porte sur deux corps. La recette des cinq astres et la décision sur le moteur restent ouvertes.
+
+**Constats** — Les textures s’étirent aux pôles. Le relief de la glace repose encore sur la couleur. Les [matériaux actuels](../../ARCHITECTURE.md#essai-first-light) utilisent les normales des sphères lisses, sans variation locale de rugosité. La géante et sa lune partagent déjà la même lumière. Les bandes et le vortex sont fixes.
+
+**Reprise proposée le 14 décembre 2026** — Commencer par la projection, puis éprouver la glace avant de généraliser la méthode. Ces essais guident l’itération visuelle. Le choix technique et le zoom par défaut restent à valider sur captures.
+
+- [ ] **Pôles.** Comparer les deux pôles, l’équateur et la couture à graine et caméra fixes sur les deux corps. Essayer de calculer les motifs à partir des directions XYZ locales sur la sphère, avec bruit 3D pour les turbulences et distances sphériques ou 3D pour les cellules de glace. Conserver les bandes liées à la latitude. Vérifier la continuité et la taille des motifs lors de la rotation et après rechargement. Comparer le coût de génération dans le worker. La projection triplanaire ou les faces d’un cube restent des alternatives.
+- [ ] **Lune.** Utiliser les mêmes frontières de plaques pour dériver hauteurs, normales et rugosité. Comparer sous lumière rasante les arêtes, les creux et le reflet de la glace polie ou givrée. Préserver la faible émission turquoise et l’ombre indigo. Évaluer le déplacement des sommets seulement si la silhouette le justifie.
+- [ ] **Géante.** Essayer plusieurs altitudes de nuages et leurs ombres, puis des vitesses différentielles et des filaments autour du vortex. Garder les anneaux fins et les ombres réciproques. Vérifier une image figée et le mouvement réduit.
+- [ ] **Cadrage et lumière.** Comparer le cadrage initial à une vue légèrement reculée, avec et sans fiche. Préserver le croissant, le halo, l’espace sombre et la lisibilité de la lune. Vérifier le retour au cadrage retenu et la cohérence entre WebGPU et WebGL 2.
+
+Pour reprendre sur `feat-003-first-light`, voir le [démarrage rapide](../../../README.md#-démarrage-rapide). Les captures de travail de `ee5386f` sont locales et hors Git dans `captures.local/` (`first-light.png`, `first-light-clean.png`, `first-light-ice.png`, `webgl-clean.png`). Elles servent de point de comparaison avec le rendu suivant. Les illustrations de référence restent séparées dans `concepts.local/`.
 
 **Bilan de complétion** — À renseigner après réalisation.
 

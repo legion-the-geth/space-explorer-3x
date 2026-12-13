@@ -66,6 +66,8 @@ SpaceEngine     Everspace 2      No Man’s Sky    Outer Wilds
 
 Le degré de stylisation varie selon la matière. Les fluides et les atmosphères gardent des formes organiques jusque dans les fines turbulences. Sur la glace et la roche, des facettes plus franches font ressortir les cassures du relief. Une même lumière donne du volume à l’ensemble.
 
+**Matières par couches.** Le principe retenu pour les planètes et les étoiles est de composer chaque astre selon son milieu. Une fissure dans la glace peut accrocher la lumière, se prolonger dans l’ombre et, un jour, révéler une anomalie thermique au même endroit. Le [rendu des astres par couches](RENDU_ASTRAL.md) détaille les surfaces, océans, nuages, atmosphères, anneaux et phénomènes stellaires envisagés.
+
 **Loupe procédurale.** Selon le monde et la matière, le rendu peut accentuer légèrement la taille apparente ou le relief de certains motifs. Sur un monde océanique, quelques bancs de nuages peuvent ainsi prendre du volume tout en laissant visibles les courants de surface. Certains mondes gardent des proportions naturelles. Le réglage reste stable d’une visite à l’autre, indépendamment du zoom de la caméra. Les dimensions et les mesures scientifiques restent inchangées.
 
 De loin, les grandes formes se lisent d’un coup d’œil. De près, la touche peinte invite à s’attarder sur le bleu pétrole d’un tourbillon ou les stries de la glace. De vastes zones sombres, quelques étoiles et de rares accents colorés donnent la mesure des distances et de la solitude du scientifique.
