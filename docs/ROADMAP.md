@@ -9,7 +9,7 @@ En décembre 2026, `dev` repart du prototype PixiJS de `main`. Les travaux de ja
 | Jalon | Expérience visée | Question décisive |
 |---|---|---|
 | [First Light](specs/1_BACKLOG/feat-003-first-light.md) | Observer les matières et la lumière d’un système de référence après l’anomalie | Le rendu est-il lisible, évocateur et fluide sur le poste mesuré ? |
-| Stellar Cartography | Parcourir une carte puis retrouver les mêmes astres et routes à chaque visite | Le monde reste-t-il cohérent quel que soit l’ordre des découvertes ? |
+| Stellar Cartography | Parcourir la [carte régionale sans bord](PROJECT.md#carte-de-la-région-galactique) et retrouver les mêmes astres et routes à chaque visite | Le monde reste-t-il cohérent quel que soit l’ordre des découvertes ? |
 | First Expedition | Scanner, prélever, raffiner, choisir un saut, affronter un incident et reprendre une sauvegarde | Peut-on repartir après une mauvaise décision, sans annuler ses conséquences ? |
 | Deep Space | Équiper le vaisseau, spécialiser une expédition et stabiliser son réseau | Les instruments et la logistique changent-ils les destinations accessibles ? |
 | Astronomica | Comparer les vues instrumentales et réexaminer les observations de son atlas | Une nouvelle mesure donne-t-elle envie de revenir ? |

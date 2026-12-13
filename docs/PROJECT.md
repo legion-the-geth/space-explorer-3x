@@ -20,6 +20,12 @@ Les trois X relient trois gestes. Explorer pour choisir où aller, exploiter pou
 - **Laisser le temps de contempler.** Lire une fiche, admirer une éclipse ou laisser le jeu ouvert ne consomme rien et ne déclenche aucun incident. L’horloge de simulation reste sous le contrôle du joueur.
 - **Faire de la carte un souvenir de voyage.** Du plan galactique à l’orbite puis à la surface, conserver des repères stables. Des lignes de saut détectées, cartographiées puis stabilisées dessinent le réseau de chaque expédition.
 
+## Carte de la région galactique
+
+La carte est un plan 2D infini que l’on parcourt par déplacement et zoom. Même au recul maximal, la fenêtre montre une région, jamais la galaxie entière. Aucun bord du monde ni centre global ne se révèle en dézoomant. Une fenêtre d’environ 1 000 étoiles, voire davantage, donne un ordre de grandeur pour les essais de lisibilité. Le plafond reste à déterminer.
+
+**Question ouverte — le centre galactique.** Une carte sans bord pourrait-elle abriter un centre physique que le joueur découvrirait par ses observations ? Son existence, sa nature et son rôle dans l’exploration restent à discuter. L’origine des coordonnées de navigation ne préjuge pas de sa position.
+
 ## Direction artistique
 
 **Odyssée pour les astres.** Sur le curseur de stylisation, SE3X se place juste après *Everspace 2*, un petit pas vers *No Man’s Sky*.
