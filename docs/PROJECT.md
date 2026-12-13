@@ -41,6 +41,23 @@ De loin, les grandes formes se lisent d’un coup d’œil. De près, la touche 
 
 **Cartographe pour l’interface.** Noir profond, texte blanc cassé, cyan pour la navigation, ambre pour les alertes, unités lisibles et grilles discrètes. La couleur appartient d’abord aux astres. La carte se parcourt en deux dimensions, le système prend du relief, le gros plan révèle un monde éclairé par son étoile. Sons d’instruments et ambiance musicale accompagnent l’observation à la demande.
 
+## Signaux inexpliqués
+
+Après First Light, une fois les astres majeurs du système scannés, un compteur discret en haut à droite indique les signaux encore inexpliqués, sans les localiser. Il disparaît quand il n’en reste aucun. Pour deux signaux, il affiche « 2 signaux inexpliqués subsistent ».
+
+Une ceinture d’astéroïdes pourrait augmenter la probabilité de signaux dans le système. Leur emplacement reste à déterminer séparément. Même dans un système doté d’une ceinture, un signal peut provenir d’ailleurs.
+
+Dans une vue détaillée de la ceinture, le joueur pourrait balayer les débris avec un instrument spécialisé. Le signal se renforce à proximité d’une anomalie. La détection demande un temps d’observation suffisant pour qu’un survol éclair ne révèle pas tout. L’instrument mémorise les secteurs examinés pour permettre une reprise ultérieure.
+
+**Hypothèse d’équilibrage.** À la génération du système, trois tirages indépendants donnent chacun au plus un signal. La probabilité par tirage serait de `p` sans ceinture et de `3p` avec une ceinture. Pour une probabilité par tirage `q`, la chance d’obtenir au moins un signal vaut `1 − (1 − q)³` et celle d’en obtenir trois vaut `q³`. Le taux de base et le multiplicateur restent à tester.
+
+| Base | Ceinture | Par tirage | Au moins un signal | Trois signaux |
+|---|---|---|---|---|
+| 8 % | Non | 8 % | 22,13 % | 0,0512 % |
+| 8 % | Oui | 24 % | 56,10 % | 1,3824 % |
+| 10 % | Non | 10 % | 27,10 % | 0,1 % |
+| 10 % | Oui | 30 % | 65,70 % | 2,7 % |
+
 ## Vie et traces d’intelligence
 
 Deux pistes à explorer après First Light. Elles peuvent exister indépendamment.

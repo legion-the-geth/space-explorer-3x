@@ -72,7 +72,11 @@ La géométrie des anneaux de l’illustration reste approximative. La revue sur
 
 En gros plan sur la géante, un croissant de glace net se détache devant les bandes ocre et la courbe inclinée des anneaux. Les bandes crème et caramel présentent quelques nuances bleu pétrole. Une vaste plage de noir ponctuée d’étoiles suggère l’isolement et ménage une place pour la fiche à droite. Après ce cadrage initial, la caméra reste libre. Depuis la géante, l’étoile est à 105° et la lune à 340°. Une caméra lointaine proche de l’axe géante → lune voit ainsi environ 21 % du disque lunaire éclairé (angle de phase proche de 125°). Un léger décalage place le croissant près du bord éclairé de la géante. La lumière reste commune aux deux corps.
 
+**Vue Système** — Matthieu a retenu la variante E. La vue inclinée conserve de l’espace entre les astres. La géante hors anneaux donne le diamètre maximal des planètes. La ceinture garde toute sa largeur. De rares fragments accrochent la lumière et projettent des ombres sur un bandeau de poussière fine. Un trait de 1 px relie chaque étiquette à son astre pour distinguer notamment la géante de sa lune.
+
 **Monde océanique** — Matthieu a retenu les deux références océaniques. En loupe faible (D), des nuages effilés laissent voir les volutes de différents bleus dans l’eau. En loupe intense (E), le relief de certains bancs s’accentue et les courants restent visibles entre eux. La lumière dorée sur les crêtes dépend de l’orientation de l’étoile. Ces deux études illustrent le principe de [loupe procédurale](../../PROJECT.md#direction-artistique). La génération de ce réglage par monde reste un sujet pour la suite.
+
+La galerie locale `concepts.local/references.html` réunit les quatre illustrations retenues (`system-E.png`, `first-light-D.png`, `ocean-D.png`, `ocean-E.png`) et leurs prompts. Ces fichiers restent hors Git. La recette s’appuie sur les captures du jeu.
 
 | Dimension | Direction | Limite |
 |---|---|---|
