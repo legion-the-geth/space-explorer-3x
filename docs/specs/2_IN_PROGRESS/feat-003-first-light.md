@@ -1,6 +1,6 @@
 ---
 title: First Light — observer le système d’arrivée
-status: BACKLOG
+status: IN_PROGRESS
 priority: must-have
 complexity: high
 branch: feat-003-first-light
@@ -103,17 +103,21 @@ Trois variantes de recette partagent terrain, graine, lumière, rotation et cam�
 
 **Livrables**
 
-- [ ] Définir les cinq corps, leurs identifiants, leurs parents, les paramètres de la ceinture et les unités. Utiliser masses et rayons solaires pour l’étoile, terrestres pour les autres corps, distances en UA autour de l’étoile et en km autour de la géante.
-- [ ] Dériver la gravité de surface et la période orbitale circulaire des corps en orbite à partir de leur masse, de leur rayon, de leur distance et de la masse du parent. Documenter les constantes et les approximations.
-- [ ] Exposer en TypeScript pur les données et les graines de surface, sans import de moteur graphique, d’interface ou d’API navigateur.
-- [ ] Décrire dans la fixture le matériau exposé de `rock` et la graine de son masque. Séparer ces paramètres observables des données cachées de recette.
+- [x] Définir les cinq corps, leurs identifiants, leurs parents, les paramètres de la ceinture et les unités. Utiliser masses et rayons solaires pour l’étoile, terrestres pour les autres corps, distances en UA autour de l’étoile et en km autour de la géante.
+- [x] Dériver la gravité de surface et la période orbitale circulaire des corps en orbite à partir de leur masse, de leur rayon, de leur distance et de la masse du parent. Documenter les constantes et les approximations.
+- [x] Exposer en TypeScript pur les données et les graines de surface, sans import de moteur graphique, d’interface ou d’API navigateur.
+- [x] Décrire dans la fixture le matériau exposé de `rock` et la graine de son masque. Séparer ces paramètres observables des données cachées de recette.
 
 **TU prévus**
 
-- [ ] Vérifier sous Node les références Terre/Soleil (9,81 m/s² et 365,25 jours à 1 % près), la conversion km/UA, le parent de la lune et la stabilité des graines après permutation des corps.
-- [ ] Vérifier que A et C produisent les mêmes entrées visuelles, et que B ne modifie ni géométrie ni graine de relief.
+- [x] Vérifier sous Node les références Terre/Soleil (9,81 m/s² et 365,25 jours à 1 % près), la conversion km/UA, le parent de la lune et la stabilité des graines après permutation des corps.
+- [x] Vérifier que A et C produisent les mêmes entrées visuelles, et que B ne modifie ni géométrie ni graine de relief.
 
-**Bilan de complétion** — À renseigner après réalisation.
+**Bilan de complétion du 13 décembre 2026** — Les [10 tests sous Node](../../../src/simulation/firstLight.test.ts) passent. La [fixture](../../../src/simulation/firstLight.ts) utilise les identifiants comme clés. La lune tourne autour de la géante en 5,492 jours. Les variantes A et C produisent les mêmes entrées de surface. B neutralise uniquement les affleurements. La comparaison des images reste en phase 3.
+
+Les [calculs](../../../src/simulation/orbitalPhysics.ts) utilisent les [paramètres gravitationnels du JPL](https://ssd.jpl.nasa.gov/astro_par.html) et le [rayon moyen terrestre](https://ssd.jpl.nasa.gov/planets/phys_par.html). La gravité vaut `GM / r²` au rayon de référence, en supposant une sphère et en négligeant la rotation. La période vaut `2π √(d³ / (GM_parent + GM_corps))` pour une orbite circulaire à deux corps, avec la distance entre centres. Les autres interactions sont négligées.
+
+Les [contrôles ciblés](../../CONVENTIONS.md#développement) passent. Les échecs du prototype relevés avant développement restent suivis dans [#14](https://github.com/legion-the-geth/space-explorer-3x/issues/14).
 
 ### Phase 2 — Observer et revenir
 

@@ -40,7 +40,7 @@
 
 ## Points d’entrée de la refonte
 
-- [First Light](docs/specs/1_BACKLOG/feat-003-first-light.md) — premier système observable
+- [First Light](docs/specs/2_IN_PROGRESS/feat-003-first-light.md) — premier système observable
 - [ADR-001](docs/adr/001-simulation-independante.md) — indépendance de la simulation
 - [Skill Three.js](.claude/skills/threejs/SKILL.md) — versions, moteurs, shaders et mesures GPU
 - [Vision initiale](docs/specs/9_ARCHIVE/SPEC.md), [découverte](docs/specs/9_ARCHIVE/FEAT_001.md) et [orbites](docs/specs/9_ARCHIVE/FEAT_002.md) — archives du prototype

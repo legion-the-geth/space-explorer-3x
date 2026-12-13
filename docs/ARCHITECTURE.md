@@ -1,6 +1,6 @@
 # Architecture — Space Explorer 3X
 
-Ce document décrit le prototype PixiJS sur `dev`. [ADR-001](adr/001-simulation-independante.md) fixe la séparation des responsabilités pour la refonte. [First Light](specs/1_BACKLOG/feat-003-first-light.md) encadre l’essai de Three.js et Svelte.
+Ce document décrit le prototype PixiJS sur `dev`. [ADR-001](adr/001-simulation-independante.md) fixe la séparation des responsabilités pour la refonte. [First Light](specs/2_IN_PROGRESS/feat-003-first-light.md) encadre l’essai de Three.js et Svelte.
 
 ## Vue d'ensemble
 

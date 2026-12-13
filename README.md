@@ -12,7 +12,7 @@ Une anomalie gravitationnelle vous a transporté dans un système inconnu. Vos o
 
 ## État du projet
 
-Le prototype de `dev` permet de parcourir la carte et d’observer une étoile. Les [essais de janvier](https://github.com/legion-the-geth/space-explorer-3x/tree/9b1a4409109489e71742c8c0f1eb731b739f7c12) contiennent aussi le scan, les sauts et les orbites. Le cadrage de [First Light](docs/specs/1_BACKLOG/feat-003-first-light.md) et les [références visuelles](docs/PROJECT.md#direction-artistique) sont validés. La première étape de développement sera de modéliser le système de référence en TypeScript pur.
+Le prototype de `dev` permet de parcourir la carte et d’observer une étoile. Les [essais de janvier](https://github.com/legion-the-geth/space-explorer-3x/tree/9b1a4409109489e71742c8c0f1eb731b739f7c12) contiennent aussi le scan, les sauts et les orbites. Le [système de référence](src/simulation/firstLight.ts) de [First Light](docs/specs/2_IN_PROGRESS/feat-003-first-light.md) se teste sous Node avec `npm test -- --run`. Le premier essai visuel portera sur la géante annelée et sa lune glacée, à partir des [références retenues](docs/PROJECT.md#direction-artistique).
 
 ## 🚀 Démarrage rapide
 
@@ -37,7 +37,7 @@ Les [conventions](docs/CONVENTIONS.md) détaillent le build, le formatage et les
 | État | Zustand 5 disponible, sans store actif sur `dev` |
 | Persistance | `idb` installé, sauvegarde et transfert JSON prévus |
 | Génération | `seedrandom` (RNG déterministe) |
-| Tests | Vitest installé, suite à construire |
+| Tests | Vitest sous Node pour la simulation de First Light |
 | Lint/Format | ESLint + Prettier |
 
 ## 📚 S’orienter

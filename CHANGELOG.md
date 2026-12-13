@@ -6,6 +6,10 @@ Tous les changements notables de ce projet sont documentés dans ce fichier.
 
 ## [Unreleased]
 
+### First Light — 13 décembre 2026
+
+- Première [simulation en TypeScript](src/simulation/firstLight.ts) des cinq astres et de la ceinture. Les tests sous Node vérifient les gravités, les périodes, la stabilité des graines et la séparation entre affleurements visibles et données enfouies ([#1](https://github.com/legion-the-geth/space-explorer-3x/issues/1)).
+
 ### Cadrage du 13 décembre 2026
 
 - Illustration D retenue comme référence de départ pour First Light, avec les nuages cotonneux de la géante et la croûte de glace facettée de sa lune. Le [curseur de stylisation](docs/PROJECT.md#direction-artistique) situe SE3X juste après Everspace 2, en direction de No Man’s Sky.
@@ -14,7 +18,7 @@ Tous les changements notables de ce projet sont documentés dans ce fichier.
 - Vue Système E retenue pour First Light. Quelques fragments projettent leur ombre sur la poussière de la ceinture. Les [signaux inexpliqués](docs/PROJECT.md#signaux-inexpliqués) restent une piste pour les futurs instruments.
 - Deux pistes pour la suite concernent la vie détectable au scan et les vestiges d’une civilisation disparue.
 - Choix pour l’essai First Light de WebGPURenderer et TSL avec repli WebGL2. Direction Odyssée et Cartographe, indices de matière en lumière visible et observation depuis le vaisseau.
-- Socle documentaire, [vision](docs/PROJECT.md), [jalons](docs/ROADMAP.md), [décision sur la simulation](docs/adr/001-simulation-independante.md) et [spec First Light](docs/specs/1_BACKLOG/feat-003-first-light.md).
+- Socle documentaire, [vision](docs/PROJECT.md), [jalons](docs/ROADMAP.md), [décision sur la simulation](docs/adr/001-simulation-independante.md) et [spec First Light](docs/specs/2_IN_PROGRESS/feat-003-first-light.md).
 - [Archives de janvier](docs/specs/9_ARCHIVE/) et transfert du backlog local vers les [issues](https://github.com/legion-the-geth/space-explorer-3x/issues).
 - Skill Three.js pour le futur essai graphique. Le code du prototype et ses dépendances restent inchangés.
 

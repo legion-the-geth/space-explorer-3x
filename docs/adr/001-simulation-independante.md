@@ -46,7 +46,7 @@ Les unités, conversions, projections visibles et limites de sérialisation doiv
 
 ### Impacts
 
-Cette décision concerne la refonte. Le code PixiJS existant reste inchangé. Le choix définitif du rendu dépend de [First Light](../specs/1_BACKLOG/feat-003-first-light.md). Le format futur de sauvegarde associera graine, versions, état des événements et changements de la partie.
+Cette décision concerne la refonte. Le code PixiJS existant reste inchangé. Le choix définitif du rendu dépend de [First Light](../specs/2_IN_PROGRESS/feat-003-first-light.md). Le format futur de sauvegarde associera graine, versions, état des événements et changements de la partie.
 
 ## Notes
 

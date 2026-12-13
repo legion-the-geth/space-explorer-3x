@@ -13,7 +13,7 @@ description: Concevoir, migrer et diagnostiquer une scène Three.js de Space Exp
 
 ## Filière de First Light
 
-- Pour la [spec 003](../../../docs/specs/1_BACKLOG/feat-003-first-light.md), importer le moteur et les matériaux nodaux depuis `three/webgpu`, les fonctions TSL depuis `three/tsl`. Attendre l’initialisation du moteur avant les opérations GPU. Utiliser une chaîne de post-traitement nodale compatible avec la révision retenue.
+- Pour la [spec 003](../../../docs/specs/2_IN_PROGRESS/feat-003-first-light.md), importer le moteur et les matériaux nodaux depuis `three/webgpu`, les fonctions TSL depuis `three/tsl`. Attendre l’initialisation du moteur avant les opérations GPU. Utiliser une chaîne de post-traitement nodale compatible avec la révision retenue.
 - Tester la sélection automatique puis `forceWebGL: true` sur le même `WebGPURenderer`. Relever le backend après initialisation. La disponibilité de `navigator.gpu` ne prouve pas que le moteur l’utilise. Signaler le repli, les erreurs et les combinaisons non testées. Conserver un chemin commun aux deux backends pour tous les effets essentiels.
 - Le repli WebGL2 conserve les matériaux nodaux. `ShaderMaterial`, `onBeforeCompile` et les passes d’EffectComposer nécessitent un portage spécifique. Voir le [guide des moteurs](https://threejs.org/manual/pages/webgpurenderer).
 - Pour les indices de matière, échantillonner le masque en coordonnées locales du corps. Moduler la réflectance et la rugosité avant éclairage. Comparer les variantes A/B/C de la spec à exposition et temps figés. Les gisements cachés ne sont jamais des entrées du shader.
