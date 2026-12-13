@@ -38,11 +38,11 @@ export class SeededRandom {
    * @returns Selected key based on weighted probability
    */
   public weightedChoice<T extends string>(weights: Record<T, number>): T {
-    const total = Object.values(weights).reduce((sum, w) => sum + (w as number), 0);
+    const total = Object.values<number>(weights).reduce((sum, w) => sum + w, 0);
     let random = this.random() * total;
 
-    for (const [key, weight] of Object.entries(weights)) {
-      random -= weight as number;
+    for (const [key, weight] of Object.entries<number>(weights)) {
+      random -= weight;
       if (random <= 0) {
         return key as T;
       }

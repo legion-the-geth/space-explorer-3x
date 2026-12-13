@@ -11,11 +11,11 @@ import { StarData, StarType } from '../StarSystem';
 /**
  * Generates stars with realistic astronomical properties
  */
-export class StarGenerator {
+export const StarGenerator = {
   /**
    * Generate a star based on seed
    */
-  public static generate(seed: string): StarData {
+  generate(seed: string): StarData {
     const rng = new SeededRandom(seed);
 
     // Choose spectral class based on distribution
@@ -46,7 +46,7 @@ export class StarGenerator {
       temperature: Math.round(temperature),
       color,
     };
-  }
+  },
 
   /**
    * Future evolution ideas (to implement later):
@@ -66,4 +66,4 @@ export class StarGenerator {
    * - generateVariableStar(seed: string): VariableStarData
    *   Pulsating stars, eclipsing binaries, etc.
    */
-}
+};

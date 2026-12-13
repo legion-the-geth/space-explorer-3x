@@ -1,7 +1,7 @@
 # Conventions — Space Explorer 3X
 
 > Ce fichier documente les conventions propres à ce projet.
-> Les règles de style générales (indentation, quotes, etc.) sont gérées par ESLint + Prettier — voir `.eslintrc.json` et `.prettierrc.json`.
+> Les règles de style générales (indentation, quotes, etc.) sont gérées par ESLint + Prettier — voir `eslint.config.js` et `.prettierrc.json`.
 
 ---
 
@@ -15,23 +15,14 @@ Le projet conserve npm et `package-lock.json`. Depuis la racine :
 |---|---|
 | `npm ci` | Installation locale verrouillée |
 | `npm run dev` | Serveur Vite |
-| `npm run lint` | ESLint 9, configuration à migrer ([#14](https://github.com/legion-the-geth/space-explorer-3x/issues/14)) |
+| `npm run lint` | ESLint 9, configuration plate et règles TypeScript strictes |
 | `npm exec --offline -- prettier --check src` | Vérification du formatage après installation |
 | `npm run format` | Réécriture volontaire des sources |
-| `npm test -- --run` | Vitest en un passage sous Node, simulation de First Light |
+| `npm test -- --run` | Vitest en un passage sous Node, génération du prototype et simulation de First Light |
 | `npm run build` | TypeScript puis Vite vers `dist/` |
 | `npm run preview` | Recette du build local |
 
-Le relevé initial sur `eb2c6f5` et les écarts du prototype sont suivis dans [#14](https://github.com/legion-the-geth/space-explorer-3x/issues/14). Les 13 erreurs TypeScript bloquent le build avant Vite. Pour contrôler la simulation séparément avec les dépendances du lockfile sous Linux, lancer ces commandes depuis la racine.
-
-```bash
-npm test -- --run --environment node
-npm exec --offline -- tsc --strict --noUncheckedIndexedAccess --noUnusedLocals --noUnusedParameters --noEmit --allowImportingTsExtensions --target ES2022 --module ESNext --moduleResolution bundler --lib ES2022 --types node --skipLibCheck src/simulation/*.ts
-ESLINT_USE_FLAT_CONFIG=false npm exec --offline -- eslint src/simulation --ext .ts --max-warnings 0
-npm exec --offline -- prettier --check src/simulation
-```
-
-La commande ESLint ciblée active temporairement le format historique. Pour la refonte, tester le domaine sous Node et les parcours du rendu dans le navigateur. Les paramètres du monde, des incidents et des effets visuels ont des flux aléatoires séparés, voir [ADR-001](adr/001-simulation-independante.md).
+Les contrôles du prototype passent depuis la correction de [#14](https://github.com/legion-the-geth/space-explorer-3x/issues/14). Pour la refonte, tester le domaine sous Node et les parcours du rendu dans le navigateur. Les paramètres du monde, des incidents et des effets visuels ont des flux aléatoires séparés, voir [ADR-001](adr/001-simulation-independante.md).
 
 ## Nommage des fichiers
 

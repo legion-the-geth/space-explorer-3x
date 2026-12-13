@@ -17,8 +17,6 @@ export class SystemDetailView {
   private screenHeight: number;
   private onBackToGalaxy: () => void;
 
-  private starGraphic?: Graphics;
-  private infoPanel?: Container;
   private currentSystem?: StarSystem;
 
   constructor(config: SystemDetailViewConfig) {
@@ -41,8 +39,6 @@ export class SystemDetailView {
 
   private clear(): void {
     this.container.removeChildren();
-    this.starGraphic = undefined;
-    this.infoPanel = undefined;
   }
 
   private renderStar(): void {
@@ -65,7 +61,6 @@ export class SystemDetailView {
     starContainer.position.set(this.screenWidth / 2 - 200, this.screenHeight / 2);
 
     this.container.addChild(starContainer);
-    this.starGraphic = star;
   }
 
   private renderInfoPanel(): void {
@@ -107,7 +102,10 @@ export class SystemDetailView {
       { label: 'Temperature', value: `${star.temperature} K` },
       { label: 'Mass', value: `${star.mass.toFixed(2)} M☉` },
       { label: 'Radius', value: `${star.radius.toFixed(2)} R☉` },
-      { label: 'Position', value: `(${this.currentSystem.position.x}, ${this.currentSystem.position.y})` },
+      {
+        label: 'Position',
+        value: `(${this.currentSystem.position.x}, ${this.currentSystem.position.y})`,
+      },
     ];
 
     let yOffset = 80;
@@ -139,7 +137,6 @@ export class SystemDetailView {
 
     panel.position.set(this.screenWidth / 2 + 100, this.screenHeight / 2 - 200);
     this.container.addChild(panel);
-    this.infoPanel = panel;
   }
 
   private renderBackButton(): void {

@@ -1,5 +1,5 @@
 import './style.css';
-import { Application, Graphics, Container } from 'pixi.js';
+import { Application, Graphics, Container, VERSION } from 'pixi.js';
 import { Camera } from '@core/Camera';
 import { InputManager } from '@core/InputManager';
 import { ViewManager, ViewMode } from '@core/ViewManager';
@@ -174,7 +174,7 @@ async function init() {
   });
 
   console.log('🌌 Space Explorer 3X initialized');
-  console.log('📦 PixiJS version:', app.version);
+  console.log('📦 PixiJS version:', VERSION);
   console.log('🎮 Controls:');
   console.log('  - Mouse Wheel: Zoom in/out (Galaxy view)');
   console.log('  - Middle Mouse / Space + Drag: Pan (Galaxy view)');

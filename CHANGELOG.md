@@ -6,6 +6,8 @@ Tous les changements notables de ce projet sont documentés dans ce fichier.
 
 ## [Unreleased]
 
+- [#14](https://github.com/legion-the-geth/space-explorer-3x/issues/14) — Migration de la configuration ESLint 9, correction des erreurs TypeScript et test de reproductibilité des étoiles du prototype.
+
 ### First Light — 13 décembre 2026
 
 - Première [simulation en TypeScript](src/simulation/firstLight.ts) des cinq astres et de la ceinture. Les tests sous Node vérifient les gravités, les périodes, la stabilité des graines et la séparation entre affleurements visibles et données enfouies ([#1](https://github.com/legion-the-geth/space-explorer-3x/issues/1)).
