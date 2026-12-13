@@ -6,8 +6,14 @@ Tous les changements notables de ce projet sont documentés dans ce fichier.
 
 ## [Unreleased]
 
+### Cadrage du 13 décembre 2026
+
+- Socle documentaire, [vision](docs/PROJECT.md), [jalons](docs/ROADMAP.md), [décision sur la simulation](docs/adr/001-simulation-independante.md) et [spec First Light](docs/specs/1_BACKLOG/feat-003-first-light.md).
+- [Archives de janvier](docs/specs/9_ARCHIVE/) et suivi dans les [issues](https://github.com/legion-the-geth/space-explorer-3x/issues).
+- Skill Three.js pour le futur essai graphique. Le code du prototype et ses dépendances restent inchangés.
+
 ### Added
-- Documentation initiale du projet (SPEC.md, README.md, CLAUDE.md, TODO.md, CHANGELOG.md)
+- Documentation initiale du projet et de son backlog
 - **FEAT_001.md** : Spécification complète du système de découverte et d'exploration
 - Définition de la stack technique (Vite + TypeScript + PixiJS v8 + Zustand + seedrandom)
 - Architecture de sauvegarde "Seed + Delta"
@@ -59,4 +65,4 @@ Ce projet suit le Semantic Versioning (MAJOR.MINOR.PATCH) :
 
 ---
 
-**Note** : Le projet est actuellement en phase de setup initial (version 0.0.0).
+**État** — Prototype 0.0.0 en cours de recadrage.

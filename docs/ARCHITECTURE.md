@@ -1,5 +1,7 @@
 # Architecture — Space Explorer 3X
 
+Ce document décrit le prototype PixiJS sur `dev`. [ADR-001](adr/001-simulation-independante.md) fixe la séparation des responsabilités pour la refonte. [First Light](specs/1_BACKLOG/feat-003-first-light.md) encadre l’essai de Three.js et Svelte.
+
 ## Vue d'ensemble
 
 L'application suit une architecture en 3 couches séparées par domaine de responsabilité :
@@ -88,7 +90,7 @@ universeSeed
 
 ## State Management (Zustand)
 
-Un store par domaine métier. Architecture cible :
+Options de janvier, non implémentées sur `dev`. Le [prototype de découverte](https://github.com/legion-the-geth/space-explorer-3x/blob/9b1a4409109489e71742c8c0f1eb731b739f7c12/src/stores/useDiscoveryStore.ts) existe sur la branche expérimentale.
 
 | Store | Domaine |
 |---|---|
@@ -99,7 +101,7 @@ Un store par domaine métier. Architecture cible :
 
 ---
 
-## Sauvegarde — stratégie "Seed + Delta"
+## Sauvegarde prévue — stratégie "Seed + Delta"
 
 - **Seed** : recrée l'univers entier de façon déterministe
 - **Deltas** : seuls les changements sont persistés (systèmes découverts, ressources, position)
@@ -110,7 +112,7 @@ Un store par domaine métier. Architecture cible :
 
 ## API PixiJS v8
 
-> Décision [DEC-006] dans `CLAUDE.md`.
+> Décision [DEC-006] dans [AGENTS.md](../AGENTS.md).
 
 Le style de stroke est passé directement à `.stroke()`, non défini en amont :
 
@@ -130,4 +132,4 @@ graphics.stroke();
 
 ---
 
-*Dernière mise à jour : 2026-04-18*
+*Dernière mise à jour : 2026-12-13*

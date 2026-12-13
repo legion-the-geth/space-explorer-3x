@@ -6,101 +6,45 @@ Un jeu d'exploration spatiale contemplative et sans combat, axé sur la découve
 
 ## ✨ Concept
 
-Explorez l'univers, cataloguez ses merveilles, et construisez un réseau de lignes de saut entre les systèmes stellaires. Pas de combat, pas de stress, juste la contemplation et la découverte.
+Une anomalie gravitationnelle vous a transporté dans un système inconnu. Vos observations ne correspondent à aucune région connue de la Voie lactée. Avez-vous changé de galaxie ?
+
+À bord d’un vaisseau scientifique, vous cartographiez les étoiles, cherchez de quoi vous ravitailler et choisissez les risques à prendre pour mieux comprendre ces mondes.
+
+## État du projet
+
+Le prototype de `dev` permet de parcourir la carte et d’observer une étoile. Les [essais de janvier](https://github.com/legion-the-geth/space-explorer-3x/tree/9b1a4409109489e71742c8c0f1eb731b739f7c12) contiennent aussi le scan, les sauts et les orbites. La refonte commence par le cadrage de [First Light](docs/specs/1_BACKLOG/feat-003-first-light.md).
 
 ## 🚀 Démarrage rapide
 
-### Prérequis
-
-- **Node.js** 18+
-- **npm** (ou pnpm)
-
-### Installation
+Avec Node.js et npm, depuis la racine du dépôt sur `dev` :
 
 ```bash
-git clone <repo>
-cd space-explorer-3x
-npm install
-```
-
-### Lancer le jeu en développement
-
-```bash
+npm ci
 npm run dev
 ```
 
-Ouvre [http://localhost:5173](http://localhost:5173) dans ton navigateur.
+Ouvrir http://localhost:5173. Utiliser la molette pour zoomer, le bouton milieu ou Espace + glisser pour se déplacer, le clic gauche pour examiner une étoile et Échap pour revenir.
 
-## 🛠️ Commandes disponibles
+Les [conventions](docs/CONVENTIONS.md) détaillent le build, le formatage et les limites des contrôles actuels.
 
-| Commande | Description |
-|---|---|
-| `npm run dev` | Serveur de développement (HMR) sur port 5173 |
-| `npm run build` | Build de production (`tsc` + `vite build`) |
-| `npm run preview` | Prévisualise le build de production |
-| `npm test` | Lance la suite de tests (Vitest) |
-| `npm run lint` | ESLint sur tous les fichiers TypeScript |
-| `npm run format` | Prettier sur `src/**/*.{ts,tsx,json,css}` |
-
-## 🛠️ Stack technique
+## 🛠️ Prototype actuel
 
 | Domaine | Outil |
 |---|---|
 | Langage | TypeScript (strict mode) |
 | Bundler | Vite 6 |
-| Rendering | PixiJS 8 (WebGL/Canvas 2D) |
-| State | Zustand 5 |
-| Storage | IndexedDB via `idb` + Export/Import JSON |
+| Rendering | PixiJS 8 |
+| État | Zustand 5 disponible, sans store actif sur `dev` |
+| Persistance | `idb` installé, sauvegarde et transfert JSON prévus |
 | Génération | `seedrandom` (RNG déterministe) |
-| Tests | Vitest |
+| Tests | Vitest installé, suite à construire |
 | Lint/Format | ESLint + Prettier |
 
-## 📁 Structure du projet
+## 📚 S’orienter
 
-```
-space-explorer-3x/
-├── src/
-│   ├── core/                  # Moteur : caméra, input, gestion des vues
-│   ├── game/
-│   │   ├── generation/        # Génération procédurale (seed-based)
-│   │   └── StarSystem.ts      # Modèle de système stellaire
-│   ├── ui/                    # Composants de rendu (grille, HUD, panels)
-│   └── main.ts                # Point d'entrée
-├── docs/
-│   ├── specs/
-│   │   ├── SPEC.md            # Spécifications du jeu (vision, mécaniques)
-│   │   └── FEAT_001.md        # Spec de la feature système de découverte
-│   ├── ARCHITECTURE.md        # Architecture technique détaillée
-│   └── CONVENTIONS.md         # Conventions de code du projet
-├── AGENTS.md                  # Inventaire de la documentation (pour les IA)
-├── CLAUDE.md                  # Instructions & décisions pour Claude Code
-├── TODO.md                    # Backlog de tâches priorisé
-├── CHANGELOG.md               # Historique des versions
-└── README.md                  # Ce fichier
-```
+- [Vision du jeu](docs/PROJECT.md) et [jalons de la refonte](docs/ROADMAP.md)
+- [Index documentaire](DOC_INDEX.md) et [historique](CHANGELOG.md)
+- [GitHub Issues](https://github.com/legion-the-geth/space-explorer-3x/issues) pour le suivi des travaux
+- [Instructions de contribution](AGENTS.md)
 
-## 📚 Documentation
-
-| Fichier | Contenu |
-|---|---|
-| [docs/ARCHITECTURE.md](./docs/ARCHITECTURE.md) | Architecture technique, modules, patterns |
-| [docs/CONVENTIONS.md](./docs/CONVENTIONS.md) | Conventions de code du projet |
-| [docs/specs/SPEC.md](./docs/specs/SPEC.md) | Vision, mécaniques, features prévues |
-| [docs/specs/FEAT_001.md](./docs/specs/FEAT_001.md) | Spec détaillée : système de découverte |
-| [TODO.md](./TODO.md) | Backlog FDD priorisé |
-| [CHANGELOG.md](./CHANGELOG.md) | Historique des changements |
-| [CLAUDE.md](./CLAUDE.md) | Décisions d'architecture, méthodologie |
-
-## 🤝 Contribution
-
-Projet solo développé en pair programming avec IA (Claude).
-
-## 📝 License
-
-TBD
-
----
-
-**Status** : 🟡 En développement (pre-alpha)
-**Version** : 0.0.0
-**Dernière mise à jour** : 2026-04-18
+Projet solo en pré-alpha (0.0.0). Licence à définir.

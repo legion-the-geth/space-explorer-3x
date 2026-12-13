@@ -1,3 +1,11 @@
+---
+title: Vision de janvier
+status: ARCHIVE
+updated: 2026-12-13
+---
+
+> Archive de janvier 2026. La [nouvelle vision](../../PROJECT.md) remplace ce cadrage. Les statuts et cases ci-dessous décrivent le prototype historique, y compris les essais restés sur [feat-002](https://github.com/legion-the-geth/space-explorer-3x/tree/9b1a4409109489e71742c8c0f1eb731b739f7c12). Le [backlog](https://github.com/legion-the-geth/space-explorer-3x/issues) suit la reprise des fonctionnalités.
+
 # Space Explorer 3X
 
 ## 🌌 Vision du Projet

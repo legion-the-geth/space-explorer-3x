@@ -3,30 +3,13 @@
 > Ce fichier est destiné aux agents IA (Claude Code, Codex…) : instructions communes et référence de l'ensemble des documents du projet.
 > Pour une vue humaine, voir [README.md](./README.md).
 
-## 📚 Documentation
+## 📚 Repères
 
-### Documents de référence
-
-| Fichier | Ce qu'il documente |
-|---|---|
-| [README.md](./README.md) | Présentation générale, installation, commandes, structure du projet |
-| [TODO.md](./TODO.md) | Backlog FDD priorisé : tâches en cours, MVP, post-MVP, tâches terminées |
-| [CHANGELOG.md](./CHANGELOG.md) | Historique des changements par version |
-| [AGENTS.md](./AGENTS.md) | Ce fichier — instructions communes, méthodologie, décisions d'architecture ([DEC-XXX]), patterns PixiJS v8, rappels spécifiques et inventaire de la documentation |
-
-### Documentation technique
-
-| Fichier | Ce qu'il documente |
-|---|---|
-| [docs/ARCHITECTURE.md](./docs/ARCHITECTURE.md) | Architecture 3 couches (core/game/ui), pipeline de génération, conventions spatiales, state management, sauvegarde, API PixiJS v8 |
-| [docs/CONVENTIONS.md](./docs/CONVENTIONS.md) | Nommage des fichiers, TypeScript strict, conventions de nommage des systèmes stellaires, règles sur les seeds |
-
-### Spécifications
-
-| Fichier | Ce qu'il documente |
-|---|---|
-| [docs/specs/SPEC.md](./docs/specs/SPEC.md) | Vision du jeu, mécaniques de gameplay, stack technique, features MVP et post-MVP, principes de design |
-| [docs/specs/FEAT_001.md](./docs/specs/FEAT_001.md) | Spécification complète : système de découverte et fog of war (états UNKNOWN→SCANNED, store Zustand, génération dynamique) |
+- [Index documentaire](DOC_INDEX.md), [vision du jeu](docs/PROJECT.md) et [jalons](docs/ROADMAP.md).
+- [GitHub Issues](https://github.com/legion-the-geth/space-explorer-3x/issues) porte le backlog. Les [specs](docs/specs/) cadrent les chantiers et les [ADR](docs/adr/) les décisions transverses.
+- [Architecture du prototype](docs/ARCHITECTURE.md), [conventions](docs/CONVENTIONS.md) et [publication](docs/RELEASE.md).
+- La refonte part de `dev`. Les branches historiques servent de référence. Les DEC de janvier ci-dessous décrivent les choix du prototype. Pour la refonte, suivre [ADR-001](docs/adr/001-simulation-independante.md) et la spec du chantier.
+- Pour toute intervention sur le rendu Three.js, consulter le [skill du projet](.claude/skills/threejs/SKILL.md).
 
 ## 🎯 Méthodologie de développement
 
@@ -52,7 +35,7 @@
 ### Options disponibles
 
 1. **🎯 Continuer avec la tâche suivante**
-   - Si le TODO.md contient des tâches prioritaires et logiquement liées
+   - Si le backlog GitHub contient des tâches prioritaires et logiquement liées
    - Proposer explicitement quelle(s) tâche(s) seraient pertinentes
 
 2. **🧪 Tests / Debug / Qualité**
@@ -75,7 +58,7 @@
 5. **📝 Fin de session**
    - Mise à jour README.md si changements significatifs
    - Mise à jour AGENTS.md si nouveaux patterns/décisions
-   - Mise à jour TODO.md (cocher fait, ajouter découvertes)
+   - Synchroniser les issues, les cases des specs et le journal des changements
    - Gestion Git :
      * Si feature complète : commit + push + proposer merge/PR
      * Si en cours : commit + push sur branche feature
@@ -106,15 +89,15 @@ Phrases-clés à reconnaître et exécuter automatiquement :
 
 - **"Fin de session"** → Exécuter automatiquement l'option 5 (mise à jour complète)
 - **"Tests"** ou **"Check qualité"** → Exécuter l'option 2
-- **"Suite"** ou **"Tâche suivante"** → Proposer/démarrer tâche logique du TODO
+- **"Suite"** ou **"Tâche suivante"** → Proposer/démarrer tâche logique du backlog GitHub
 - **"Refacto"** → Focus sur optimisations techniques (option 4)
 - **"Quick commit"** → Commit + push rapide sans fin de session complète
 
 ## 📂 Fichiers à maintenir
 
 - **README.md** : Présentation générale, documentation utilisateur, setup, commandes essentielles, conventions
-- **SPEC.md** : Spécifications du jeu (vision, mécaniques, features)
-- **TODO.md** : Backlog de tâches, priorisé et daté
+- **docs/PROJECT.md**, **docs/ROADMAP.md** et **docs/specs/** — vision, jalons et chantiers
+- **GitHub Issues** — backlog priorisé
 - **AGENTS.md** : Ce fichier, à enrichir avec nouvelles décisions d'archi
 - **CHANGELOG.md** : Historique des releases
 
@@ -219,14 +202,14 @@ graphics
 
 - **Pas de combat** : Le jeu est centré sur l'exploration et la découverte, pas la conquête
 - **Génération procédurale réaliste** : Respecter les bases de l'astronomie
-- **Interface 2D type "plan infini"** : Navigation façon Figma (zoom/pan)
+- **Carte galactique 2D type "plan infini"** : Navigation façon Figma (zoom/pan)
 - **Planètes type-Terre ultra-rares** : La découverte doit rester exceptionnelle
 - **Approche contemplative** : Pas de pression temporelle, ambiance chill
-- **PixiJS v8** : Utiliser la nouvelle API Graphics (`.stroke()` au lieu de `.lineStyle()`)
+- **Prototype PixiJS v8** : Utiliser la nouvelle API Graphics (`.stroke()` au lieu de `.lineStyle()`)
 
 ## 🔧 Commandes projet utiles
 
-**Setup** : `npm install`
+**Setup** : `npm ci`
 **Dev** : `npm run dev` (lance Vite sur http://localhost:5173)
 **Build** : `npm run build`
 **Test** : `npm test`

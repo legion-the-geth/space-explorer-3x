@@ -1,0 +1,21 @@
+# Trajectoire de Space Explorer 3X
+
+Le [cap du jeu](PROJECT.md) guide ces jalons. Les priorités et les tâches vivent dans les [issues](https://github.com/legion-the-geth/space-explorer-3x/issues). Les noms de jalons ne promettent ni date ni numéro de version.
+
+## Point de départ
+
+En décembre 2026, `dev` repart du prototype PixiJS de `main`. Les travaux de janvier sur la découverte, les sauts et les orbites restent consultables sur [feat-002](https://github.com/legion-the-geth/space-explorer-3x/tree/9b1a4409109489e71742c8c0f1eb731b739f7c12). Le premier chantier de refonte est au backlog.
+
+| Jalon | Expérience visée | Question décisive |
+|---|---|---|
+| [First Light](specs/1_BACKLOG/feat-003-first-light.md) | Explorer du regard un système de référence après l’anomalie | Le rendu est-il lisible, évocateur et fluide sur le poste mesuré ? |
+| Stellar Cartography | Parcourir une carte puis retrouver les mêmes astres et routes à chaque visite | Le monde reste-t-il cohérent quel que soit l’ordre des découvertes ? |
+| First Expedition | Scanner, prélever, raffiner, choisir un saut, affronter un incident et reprendre une sauvegarde | Peut-on repartir après une mauvaise décision, sans annuler ses conséquences ? |
+| Deep Space | Équiper le vaisseau, spécialiser une expédition et stabiliser son réseau | Les instruments et la logistique changent-ils les destinations accessibles ? |
+| Astronomica | Classer, comparer et réexaminer les observations de son atlas | Une nouvelle mesure donne-t-elle envie de revenir ? |
+| Strange Worlds | Explorer des systèmes multiples, des objets compacts et des régions atypiques | Le joueur peut-il interpréter les anomalies grâce à ses connaissances ? |
+| Origins | Enquêter sur l’habitabilité et les biosignatures | Les indices permettent-ils de distinguer hypothèse et découverte ? |
+
+## Horizon
+
+Une expédition complète, équilibrée, accessible et sauvegardable constitue le repère pour une première version stable. Les questions du retour et d’une éventuelle fin restent indépendantes de ce jalon. Le partage de coordonnées, la coopération et les extensions restent exploratoires.

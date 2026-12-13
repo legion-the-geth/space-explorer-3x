@@ -1,9 +1,28 @@
 # Conventions — Space Explorer 3X
 
 > Ce fichier documente les conventions propres à ce projet.
-> Les règles de style générales (indentation, quotes, etc.) sont gérées par ESLint + Prettier — voir `eslint.config.js` et `.prettierrc`.
+> Les règles de style générales (indentation, quotes, etc.) sont gérées par ESLint + Prettier — voir `.eslintrc.json` et `.prettierrc.json`.
 
 ---
+
+## Développement
+
+La base de travail est `dev`. Une branche dédiée par chantier, `main` réservé aux releases. Les [issues](https://github.com/legion-the-geth/space-explorer-3x/issues) portent les priorités. Le numéro des specs est global aux quatre dossiers, avec 001 et 002 réservés aux essais de janvier.
+
+Le projet conserve npm et `package-lock.json`. Depuis la racine :
+
+| Commande | Usage |
+|---|---|
+| `npm ci` | Installation locale verrouillée |
+| `npm run dev` | Serveur Vite |
+| `npm run lint` | ESLint, configuration historique à vérifier avec ESLint 9 |
+| `npm exec --offline -- prettier --check src` | Vérification du formatage après installation |
+| `npm run format` | Réécriture volontaire des sources |
+| `npm test -- --run` | Vitest en un passage, aucun test encore versionné |
+| `npm run build` | TypeScript puis Vite vers `dist/` |
+| `npm run preview` | Recette du build local |
+
+Une suite absente ne valide pas un candidat. Pour la refonte, tester le domaine sous Node et les parcours du rendu dans le navigateur. Les paramètres du monde, des incidents et des effets visuels ont des flux aléatoires séparés, voir [ADR-001](adr/001-simulation-independante.md).
 
 ## Nommage des fichiers
 
@@ -35,7 +54,7 @@
 - La seed d'un système est dérivée : `${universeSeed}_${x}_${y}`
 - Toujours utiliser `SeededRandom` (jamais `Math.random()`) pour la génération procédurale, afin de garantir le déterminisme
 
-### États de découverte (à implémenter — FEAT-001)
+### États de découverte (prototype historique — FEAT-001)
 
 ```
 UNKNOWN → VISIBLE → REACHABLE → VISITED → SCANNED
@@ -43,4 +62,4 @@ UNKNOWN → VISIBLE → REACHABLE → VISITED → SCANNED
 
 ---
 
-*Dernière mise à jour : 2026-04-18*
+*Dernière mise à jour : 2026-12-13*
