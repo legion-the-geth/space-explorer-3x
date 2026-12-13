@@ -24,7 +24,11 @@ Les trois X relient trois gestes. Explorer pour choisir où aller, exploiter pou
 
 La carte est un plan 2D infini que l’on parcourt par déplacement et zoom. Même au recul maximal, la fenêtre montre une région, jamais la galaxie entière. Aucun bord du monde ni centre global ne se révèle en dézoomant. Une fenêtre d’environ 1 000 étoiles, voire davantage, donne un ordre de grandeur pour les essais de lisibilité. Le plafond reste à déterminer.
 
-**Question ouverte — le centre galactique.** Une carte sans bord pourrait-elle abriter un centre physique que le joueur découvrirait par ses observations ? Son existence, sa nature et son rôle dans l’exploration restent à discuter. L’origine des coordonnées de navigation ne préjuge pas de sa position.
+**Profondeur du ciel.** Une légère parallaxe des couches de fond accompagne le déplacement de la carte. De petites galaxies voisines peuvent se distinguer au loin. Les étoiles navigables et les lignes de saut gardent leurs coordonnées sur le plan.
+
+**Milieu interstellaire.** Pour la première refonte, les amas, nébuleuses et nuages de poussière donnent leur identité visuelle aux régions. Une évolution ultérieure pourra faire intervenir le milieu dans les observations. Il faudra alors retrouver les teintes locales depuis les systèmes concernés et préciser les effets sur les capteurs et les autres équipements du vaisseau.
+
+**Piste de quête — trouver le cap du centre galactique.** Une des premières quêtes pourrait proposer de réunir les composants d’un module d’orientation. Le scientifique resterait libre d’ignorer cet objectif. Une fois installé, le module indiquerait sur la carte un secteur angulaire vers le centre, de quoi estimer si le prochain saut pourrait en rapprocher le vaisseau. Les améliorations resserreraient l’angle d’incertitude puis donneraient une estimation de la distance. La nature du centre, les composants nécessaires et la progression restent à définir. L’origine des coordonnées de navigation ne préjuge pas de la position du centre.
 
 ## Direction artistique
 
