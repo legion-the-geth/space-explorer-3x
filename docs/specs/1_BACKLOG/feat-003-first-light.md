@@ -63,7 +63,7 @@ La démonstration utilise Three.js `WebGPURenderer`, des matériaux et effets no
 
 ### D4 — Odyssée pour les astres, Cartographe pour les instruments
 
-Le 13 décembre 2026, Matthieu a retenu **l’illustration D** comme référence de départ pour les matières. Le rendu pourra évoluer lors des essais dans le moteur.
+Le 13 décembre 2026, Matthieu a retenu **la variante D de la géante et de sa lune** comme référence de départ pour leurs matières. Le rendu pourra évoluer lors des essais dans le moteur.
 
 - **Géante** — Les crêtes crème du vortex ont un aspect cotonneux. Leurs volumes doux se défont en fins filaments dans les bandes nuageuses. Les anneaux restent fins et translucides, dans des tons bronze et ardoise.
 - **Lune** — Des plaques de glace irrégulières forment des facettes lisibles jusque dans l’ombre indigo. Au bord du croissant, les fractures donnent l’impression qu’une faible lueur turquoise filtre sous la croûte.
@@ -71,6 +71,8 @@ Le 13 décembre 2026, Matthieu a retenu **l’illustration D** comme référence
 La géométrie des anneaux de l’illustration reste approximative. La revue sur les captures du jeu vérifiera leur continuité et leurs occultations.
 
 En gros plan sur la géante, un croissant de glace net se détache devant les bandes ocre et la courbe inclinée des anneaux. Les bandes crème et caramel présentent quelques nuances bleu pétrole. Une vaste plage de noir ponctuée d’étoiles suggère l’isolement et ménage une place pour la fiche à droite. Après ce cadrage initial, la caméra reste libre. Depuis la géante, l’étoile est à 105° et la lune à 340°. Une caméra lointaine proche de l’axe géante → lune voit ainsi environ 21 % du disque lunaire éclairé (angle de phase proche de 125°). Un léger décalage place le croissant près du bord éclairé de la géante. La lumière reste commune aux deux corps.
+
+**Monde océanique** — La variante D de l’océan sert de référence pour la loupe faible. Des nuages effilés laissent voir les volutes de différents bleus dans l’eau. La variante E, à évaluer pour la loupe intense, accentue le relief de certains bancs en gardant des intervalles dégagés. La lumière dorée sur les crêtes dépend de l’orientation de l’étoile. Ces deux études illustrent le principe de [loupe procédurale](../../PROJECT.md#direction-artistique). La génération de ce réglage par monde reste un sujet pour la suite.
 
 | Dimension | Direction | Limite |
 |---|---|---|
