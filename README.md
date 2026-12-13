@@ -12,7 +12,7 @@ Une anomalie gravitationnelle vous a transporté dans un système inconnu. Vos o
 
 ## État du projet
 
-Le prototype de `dev` permet de parcourir la carte et d’observer une étoile. Les [essais de janvier](https://github.com/legion-the-geth/space-explorer-3x/tree/9b1a4409109489e71742c8c0f1eb731b739f7c12) contiennent aussi le scan, les sauts et les orbites. La refonte commence par le cadrage de [First Light](docs/specs/1_BACKLOG/feat-003-first-light.md).
+Le prototype de `dev` permet de parcourir la carte et d’observer une étoile. Les [essais de janvier](https://github.com/legion-the-geth/space-explorer-3x/tree/9b1a4409109489e71742c8c0f1eb731b739f7c12) contiennent aussi le scan, les sauts et les orbites. Le cadrage de [First Light](docs/specs/1_BACKLOG/feat-003-first-light.md) et les [références visuelles](docs/PROJECT.md#direction-artistique) sont validés. La première étape de développement sera de modéliser le système de référence en TypeScript pur.
 
 ## 🚀 Démarrage rapide
 

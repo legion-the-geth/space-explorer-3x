@@ -26,9 +26,15 @@ La carte est un plan 2D infini que l’on parcourt par déplacement et zoom. Mê
 
 **Deux lectures de la même carte.** Le mode Exploration privilégie les étoiles et les routes. Le mode Cartographe ajoute les relevés, les annotations et la limite des observations. La bascule conserve le cadrage, le zoom et les informations acquises. Elle ne déclenche aucun scan.
 
-**Piste à tester — les poches d’observation.** Le générateur délimiterait des régions de taille variable. En entrant dans une poche, le vaisseau détecterait automatiquement toutes ses étoiles, sans révéler les détails des systèmes ni les lignes de saut. À la sortie, seuls les systèmes déjà visités resteraient visibles dans la poche quittée. Les autres redeviendraient visibles au retour.
+**Piste à tester — les poches d’observation.** Le générateur délimiterait des régions de taille variable. En entrant dans une poche, le vaisseau détecterait automatiquement toutes ses étoiles, sans révéler les détails des systèmes ni les lignes de saut. À la sortie, les étoiles simplement aperçues disparaissent jusqu’au retour dans la poche. Les systèmes visités, les cibles signalées par un scan longue portée et les étoiles marquées par le joueur restent visibles sur la carte.
 
-Un scan longue portée facultatif pourrait signaler quelques systèmes remarquables sans révéler la nature de la découverte ni le chemin à suivre. Dans les études régionales D et E, Nacre est visible depuis Sélène. Le relevé indique « Signal atypique », mais aucune route connue ne mène à Nacre. Reste à décider quelle trace le journal conserve d’un tel relevé hors de la poche.
+Un scan longue portée facultatif pourrait signaler quelques systèmes remarquables sans révéler la nature de la découverte ni le chemin à suivre. Dans les études régionales D et E, Nacre est visible depuis Sélène. Le relevé indique « Signal atypique », mais aucune route connue ne mène à Nacre. En quittant la poche, on conserve la position de Nacre et cet indice, même sans poser de marqueur.
+
+**Piste à tester — le journal de bord sur la carte.** Un volet repliable regrouperait les marqueurs personnels avec un nom, un symbole et une note libre. Un clic sur une entrée recentrerait la carte sur sa cible, même à des dizaines de sauts, sans déplacer le vaisseau. Une commande ramènerait la vue au vaisseau.
+
+On pourrait essayer une limite de dix marqueurs actifs. Au onzième, le joueur choisirait lequel remplacer ou annulerait la pose. Les visites et les relevés du scan ne consomment aucune place et restent acquis après le retrait d’un marqueur. Si une étoile n’était visible que grâce à son marqueur, le journal le signalerait avant le remplacement.
+
+**Piste à tester — le retour.** Pour une destination accessible, la carte pourrait surligner l’itinéraire sur les seules lignes cartographiées et indiquer son coût. Pour Nacre, on pourrait retrouver Sélène, le lieu du relevé, et y préparer une nouvelle tentative. Le relevé ne crée aucune liaison vers Nacre. Pour les longs retours, un voyage accéléré pourrait enchaîner les sauts connus en conservant leurs coûts et en s’arrêtant à chaque décision. Les conditions du voyage rapide restent à définir.
 
 **Profondeur du ciel.** Une légère parallaxe des couches de fond accompagne le déplacement de la carte. De petites galaxies voisines peuvent se distinguer au loin. Les étoiles navigables et les lignes de saut gardent leurs coordonnées sur le plan.
 
@@ -37,6 +43,15 @@ Un scan longue portée facultatif pourrait signaler quelques systèmes remarquab
 **Piste de quête — trouver le cap du centre galactique.** Une des premières quêtes pourrait proposer de réunir les composants d’un module d’orientation. Le scientifique resterait libre d’ignorer cet objectif. Une fois installé, le module indiquerait sur la carte un secteur angulaire vers le centre, de quoi estimer si le prochain saut pourrait en rapprocher le vaisseau. Les améliorations resserreraient l’angle d’incertitude puis donneraient une estimation de la distance. La nature du centre, les composants nécessaires et la progression restent à définir. L’origine des coordonnées de navigation ne préjuge pas de la position du centre.
 
 ## Direction artistique
+
+**Références visuelles.** Les six illustrations retenues le 13 décembre 2026 guident la conception. Les matières, la lumière et la hiérarchie des informations donnent une direction. Les polices, flèches, cercles de sélection et autres détails restent libres lors des essais en jeu. La galerie locale `concepts.local/references.html` rassemble les images et leurs prompts hors Git.
+
+| Vue | Étude retenue | Intention |
+|---|---|---|
+| Système | E | Espacement des astres et ombres sur la poussière de la ceinture |
+| Géante et lune | D | Contraste entre les nuages cotonneux et la glace fracturée |
+| Monde océanique | D et E | Deux intensités de la loupe sur les nuages |
+| Carte régionale | D et E | Même région en mode Exploration puis Cartographe |
 
 **Odyssée pour les astres.** Sur le curseur de stylisation, SE3X se place juste après *Everspace 2*, un petit pas vers *No Man’s Sky*.
 
