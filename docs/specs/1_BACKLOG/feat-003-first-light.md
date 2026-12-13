@@ -63,9 +63,14 @@ La démonstration utilise Three.js `WebGPURenderer`, des matériaux et effets no
 
 ### D4 — Odyssée pour les astres, Cartographe pour les instruments
 
-Le 13 décembre 2026, Matthieu a apprécié le cadrage et le style de la première illustration. Il souhaite essayer une stylisation légèrement plus marquée. La géométrie des anneaux est incohérente sur l’illustration. Leur continuité et leurs occultations restent à vérifier dans le moteur, lors de la revue des rendus.
+Le 13 décembre 2026, Matthieu a retenu **l’illustration D** comme référence de départ pour les matières. Le rendu pourra évoluer lors des essais dans le moteur.
 
-La première composition réunit la géante annelée et sa lune. Un croissant de glace net se détache devant les bandes ocre et la courbe inclinée des anneaux. Les bandes crème et caramel présentent quelques nuances bleu pétrole. La lumière rasante révèle des fractures turquoise discrètes dans la glace. Une vaste plage de noir ponctuée d’étoiles suggère l’isolement et ménage une place pour la fiche à droite. Le premier gros plan de la géante propose ce cadrage, puis la caméra reste libre. Depuis la géante, l’étoile est à 105° et la lune à 340°. Une caméra lointaine proche de l’axe géante → lune voit ainsi environ 21 % du disque lunaire éclairé (angle de phase proche de 125°). Un léger décalage place le croissant près du bord éclairé de la géante. La lumière reste commune aux deux corps.
+- **Géante** — Les crêtes crème du vortex ont un aspect cotonneux. Leurs volumes doux se défont en fins filaments dans les bandes nuageuses. Les anneaux restent fins et translucides, dans des tons bronze et ardoise.
+- **Lune** — Des plaques de glace irrégulières forment des facettes lisibles jusque dans l’ombre indigo. Au bord du croissant, les fractures donnent l’impression qu’une faible lueur turquoise filtre sous la croûte.
+
+La géométrie des anneaux de l’illustration reste approximative. La revue sur les captures du jeu vérifiera leur continuité et leurs occultations.
+
+En gros plan sur la géante, un croissant de glace net se détache devant les bandes ocre et la courbe inclinée des anneaux. Les bandes crème et caramel présentent quelques nuances bleu pétrole. Une vaste plage de noir ponctuée d’étoiles suggère l’isolement et ménage une place pour la fiche à droite. Après ce cadrage initial, la caméra reste libre. Depuis la géante, l’étoile est à 105° et la lune à 340°. Une caméra lointaine proche de l’axe géante → lune voit ainsi environ 21 % du disque lunaire éclairé (angle de phase proche de 125°). Un léger décalage place le croissant près du bord éclairé de la géante. La lumière reste commune aux deux corps.
 
 | Dimension | Direction | Limite |
 |---|---|---|

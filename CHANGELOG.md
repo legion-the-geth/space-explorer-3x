@@ -8,7 +8,7 @@ Tous les changements notables de ce projet sont documentés dans ce fichier.
 
 ### Cadrage du 13 décembre 2026
 
-- Première illustration de la géante annelée et de sa lune en croissant pour First Light. Le [curseur de stylisation](docs/PROJECT.md#direction-artistique) situe SE3X juste après Everspace 2, en direction de No Man’s Sky.
+- Illustration D retenue comme référence de départ pour First Light, avec les nuages cotonneux de la géante et la croûte de glace facettée de sa lune. Le [curseur de stylisation](docs/PROJECT.md#direction-artistique) situe SE3X juste après Everspace 2, en direction de No Man’s Sky.
 - Deux pistes pour la suite concernent la vie détectable au scan et les vestiges d’une civilisation disparue.
 - Choix pour l’essai First Light de WebGPURenderer et TSL avec repli WebGL2. Direction Odyssée et Cartographe, indices de matière en lumière visible et observation depuis le vaisseau.
 - Socle documentaire, [vision](docs/PROJECT.md), [jalons](docs/ROADMAP.md), [décision sur la simulation](docs/adr/001-simulation-independante.md) et [spec First Light](docs/specs/1_BACKLOG/feat-003-first-light.md).

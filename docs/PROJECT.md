@@ -33,7 +33,9 @@ SpaceEngine     Everspace 2      No Man’s Sky    Outer Wilds
                       SE3X
 ```
 
-La lumière et les volumes restent crédibles. De loin, les grandes formes se lisent d’un coup d’œil. De près, les couleurs et la touche peinte invitent à s’attarder sur le bleu pétrole d’un tourbillon ou les stries de la glace. De vastes zones sombres, quelques étoiles et de rares accents colorés donnent la mesure des distances et de la solitude du scientifique.
+Le degré de stylisation varie selon la matière. Les fluides et les atmosphères gardent des formes organiques jusque dans les fines turbulences. Sur la glace et la roche, des facettes plus franches font ressortir les cassures du relief. Une même lumière donne du volume à l’ensemble.
+
+De loin, les grandes formes se lisent d’un coup d’œil. De près, la touche peinte invite à s’attarder sur le bleu pétrole d’un tourbillon ou les stries de la glace. De vastes zones sombres, quelques étoiles et de rares accents colorés donnent la mesure des distances et de la solitude du scientifique.
 
 **Cartographe pour l’interface.** Noir profond, texte blanc cassé, cyan pour la navigation, ambre pour les alertes, unités lisibles et grilles discrètes. La couleur appartient d’abord aux astres. La carte se parcourt en deux dimensions, le système prend du relief, le gros plan révèle un monde éclairé par son étoile. Sons d’instruments et ambiance musicale accompagnent l’observation à la demande.
 
