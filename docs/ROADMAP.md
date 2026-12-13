@@ -4,7 +4,7 @@ Le [cap du jeu](PROJECT.md) guide ces jalons. Les priorités et les tâches vive
 
 ## Point de départ
 
-En décembre 2026, `dev` repart du prototype PixiJS de `main`. Les travaux de janvier sur la découverte, les sauts et les orbites restent consultables sur [feat-002](https://github.com/legion-the-geth/space-explorer-3x/tree/9b1a4409109489e71742c8c0f1eb731b739f7c12). First Light est en cours. La référence physique est testée sous Node. Le rendu reste à éprouver.
+En décembre 2026, `dev` repart du prototype PixiJS de `main`. Les travaux de janvier sur la découverte, les sauts et les orbites restent consultables sur [feat-002](https://github.com/legion-the-geth/space-explorer-3x/tree/9b1a4409109489e71742c8c0f1eb731b739f7c12). First Light est en cours. La référence physique est testée sous Node. Le premier essai du rendu permet d’observer la géante et sa lune.
 
 | Jalon | Expérience visée | Question décisive |
 |---|---|---|

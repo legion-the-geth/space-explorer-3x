@@ -12,18 +12,22 @@ Une anomalie gravitationnelle vous a transporté dans un système inconnu. Vos o
 
 ## État du projet
 
-Le prototype de `dev` permet de parcourir la carte et d’observer une étoile. Les [essais de janvier](https://github.com/legion-the-geth/space-explorer-3x/tree/9b1a4409109489e71742c8c0f1eb731b739f7c12) contiennent aussi le scan, les sauts et les orbites. Le [système de référence](src/simulation/firstLight.ts) de [First Light](docs/specs/2_IN_PROGRESS/feat-003-first-light.md) se teste sous Node avec `npm test -- --run`. Le premier essai visuel portera sur la géante annelée et sa lune glacée, à partir des [références retenues](docs/PROJECT.md#direction-artistique).
+Le prototype de `dev` permet de parcourir la carte et d’observer une étoile. Les [essais de janvier](https://github.com/legion-the-geth/space-explorer-3x/tree/9b1a4409109489e71742c8c0f1eb731b739f7c12) contiennent aussi le scan, les sauts et les orbites. Le [système de référence](src/simulation/firstLight.ts) de [First Light](docs/specs/2_IN_PROGRESS/feat-003-first-light.md) se teste sous Node avec `npm test -- --run`. Le premier essai visuel présente la géante annelée et sa lune glacée, à partir des [références retenues](docs/PROJECT.md#direction-artistique).
 
 ## 🚀 Démarrage rapide
 
-Avec Node.js et npm, depuis la racine du dépôt sur `dev` :
+Avec Node.js et npm, depuis la racine du dépôt sur `feat-003-first-light` :
 
 ```bash
 npm ci
 npm run dev
 ```
 
-Ouvrir http://localhost:5173. Utiliser la molette pour zoomer, le bouton milieu ou Espace + glisser pour se déplacer, le clic gauche pour examiner une étoile et Échap pour revenir.
+**First Light** — Ouvrir [la géante et sa lune](http://localhost:5173/first-light.html). Glisser avec le bouton gauche pour tourner autour de la cible et utiliser la molette pour régler la distance. Choisir la géante ou la lune avec les boutons, à la souris ou avec Tab puis Entrée. La flèche circulaire réinitialise la caméra. H masque ou réaffiche l’interface. Échap réaffiche les commandes ou revient au cadrage initial de la géante.
+
+Le moteur actif apparaît en haut à droite. [Forcer WebGL 2](http://localhost:5173/first-light.html?webgl) permet de comparer le rendu ou de réessayer après un échec WebGPU. Les textures sont calculées sur place au chargement.
+
+**Prototype PixiJS** — Ouvrir http://localhost:5173. Utiliser la molette pour zoomer, le bouton milieu ou Espace + glisser pour se déplacer, le clic gauche pour examiner une étoile et Échap pour revenir.
 
 Les [conventions](docs/CONVENTIONS.md) détaillent le build, le formatage et les limites des contrôles actuels.
 
@@ -37,7 +41,7 @@ Les [conventions](docs/CONVENTIONS.md) détaillent le build, le formatage et les
 | État | Zustand 5 disponible, sans store actif sur `dev` |
 | Persistance | `idb` installé, sauvegarde et transfert JSON prévus |
 | Génération | `seedrandom` (RNG déterministe) |
-| Tests | Vitest sous Node pour la simulation de First Light |
+| Tests | Vitest sous Node pour la génération, la simulation et les surfaces |
 | Lint/Format | ESLint + Prettier |
 
 ## 📚 S’orienter

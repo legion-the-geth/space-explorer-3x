@@ -19,7 +19,8 @@ Le projet conserve npm et `package-lock.json`. Depuis la racine :
 | `npm exec --offline -- prettier --check src` | Vérification du formatage après installation |
 | `npm run format` | Réécriture volontaire des sources |
 | `npm test -- --run` | Vitest en un passage sous Node, génération du prototype et simulation de First Light |
-| `npm run build` | TypeScript puis Vite vers `dist/` |
+| `npm run check` | Diagnostic TypeScript et Svelte avec `svelte-check` |
+| `npm run build` | Contrôle des types puis build Vite des deux entrées vers `dist/` |
 | `npm run preview` | Recette du build local |
 
 Les contrôles du prototype passent depuis la correction de [#14](https://github.com/legion-the-geth/space-explorer-3x/issues/14). Pour la refonte, tester le domaine sous Node et les parcours du rendu dans le navigateur. Les paramètres du monde, des incidents et des effets visuels ont des flux aléatoires séparés, voir [ADR-001](adr/001-simulation-independante.md).

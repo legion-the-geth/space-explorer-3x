@@ -1,7 +1,9 @@
+import { svelte } from '@sveltejs/vite-plugin-svelte';
 import { defineConfig } from 'vite';
 import path from 'path';
 
 export default defineConfig({
+  plugins: [svelte()],
   resolve: {
     alias: {
       '@': path.resolve(__dirname, './src'),
@@ -16,6 +18,7 @@ export default defineConfig({
     open: false,
   },
   build: {
+    rollupOptions: { input: { prototype: 'index.html', firstLight: 'first-light.html' } },
     target: 'es2022',
     outDir: 'dist',
     sourcemap: true,

@@ -6,7 +6,7 @@ const KM_PER_AU = 149_597_870.7;
 const SECONDS_PER_DAY = 86_400;
 
 // Mean radius, https://ssd.jpl.nasa.gov/planets/phys_par.html
-const EARTH_RADIUS_KM = 6_371.0084;
+export const EARTH_RADIUS_KM = 6_371.0084;
 
 export function auToKm(au: number): number {
   return au * KM_PER_AU;

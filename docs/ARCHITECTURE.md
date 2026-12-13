@@ -2,7 +2,16 @@
 
 Ce document décrit le prototype PixiJS sur `dev`. [ADR-001](adr/001-simulation-independante.md) fixe la séparation des responsabilités pour la refonte. [First Light](specs/2_IN_PROGRESS/feat-003-first-light.md) encadre l’essai de Three.js et Svelte.
 
-## Vue d'ensemble
+## Essai First Light
+
+Vite construit deux entrées indépendantes. [first-light.html](../first-light.html) monte [App.svelte](../src/firstLight/App.svelte). L’interface lit les mesures de la [simulation](../src/simulation/firstLight.ts) et pilote la [scène Three.js](../src/firstLight/scene.ts). Le prototype reste accessible à la racine.
+
+- [Repère local](../src/firstLight/geometry.ts) — La géante est à l’origine et son rayon sert d’unité. L’axe Z positif pointe vers la lune. Les phases orbitales déterminent la direction commune de l’étoile. La caméra proche de la lune donne sa taille apparente au croissant.
+- [Surfaces](../src/firstLight/surfaces.ts) — Un Web Worker génère deux textures à partir des graines de la fixture. La géante combine courants et vortex. Pour la lune, la distance entre cellules délimite les plaques de glace et le canal alpha module la lueur des fractures.
+- [Matériaux](../src/firstLight/materials.ts) — Les nœuds TSL sont communs aux deux backends du WebGPURenderer de Three.js r187. L’intersection avec le plan des anneaux projette leur ombre sur la géante. La distance du rayon lumineux au centre de la géante masque la lumière sur les anneaux.
+- La scène se redessine sur interaction ou redimensionnement. Le démontage libère les contrôles, le worker, les textures, les géométries, les matériaux et le moteur.
+
+## Vue d'ensemble du prototype
 
 L'application suit une architecture en 3 couches séparées par domaine de responsabilité :
 

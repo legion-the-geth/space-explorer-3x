@@ -117,7 +117,7 @@ Trois variantes de recette partagent terrain, graine, lumière, rotation et cam�
 
 Les [calculs](../../../src/simulation/orbitalPhysics.ts) utilisent les [paramètres gravitationnels du JPL](https://ssd.jpl.nasa.gov/astro_par.html) et le [rayon moyen terrestre](https://ssd.jpl.nasa.gov/planets/phys_par.html). La gravité vaut `GM / r²` au rayon de référence, en supposant une sphère et en négligeant la rotation. La période vaut `2π √(d³ / (GM_parent + GM_corps))` pour une orbite circulaire à deux corps, avec la distance entre centres. Les autres interactions sont négligées.
 
-Les [contrôles ciblés](../../CONVENTIONS.md#développement) passent. Les échecs du prototype relevés avant développement restent suivis dans [#14](https://github.com/legion-the-geth/space-explorer-3x/issues/14).
+Les [contrôles](../../CONVENTIONS.md#développement) passent depuis la correction du prototype dans 8b6ed97 ([#14](https://github.com/legion-the-geth/space-explorer-3x/issues/14)).
 
 ### Phase 2 — Observer et revenir
 
@@ -127,8 +127,8 @@ En vue orbitale, glisser avec le bouton du milieu ou Espace + bouton gauche dép
 
 **Livrables**
 
-- [ ] Ajouter le point d’entrée au serveur Vite et au build multipage, avec initialisation asynchrone du moteur. Consigner le backend actif. Signaler le repli sur WebGL2 et afficher un diagnostic si aucun backend ne démarre.
-- [ ] Éprouver en premier la géante et la lune avec bandes, vortex, anneaux translucides, ombres réciproques géante/anneaux et fractures éclairées de biais.
+- [x] Ajouter le point d’entrée au serveur Vite et au build multipage, avec initialisation asynchrone du moteur. Consigner le backend actif. Signaler le repli sur WebGL2 et afficher un diagnostic si aucun backend ne démarre.
+- [x] Éprouver en premier la géante et la lune avec bandes, vortex, anneaux translucides, ombres réciproques géante/anneaux et fractures éclairées de biais.
 - [ ] Séparer les couches utiles par corps. Combiner surface et nuages mobiles sur l’océan, atmosphère en lumière rasante, photosphère et couronne sur l’étoile. Moduler les matériaux visibles à partir de la fixture selon D5.
 - [ ] Réserver les effets coûteux au gros plan. Conserver les grands motifs en vue orbitale. Composer en HDR, limiter le halo aux fortes luminances puis appliquer une courbe de rendu des tons. Figer l’exposition et le temps pour les comparaisons.
 - [ ] Afficher le journal d’arrivée en français. Aucune correspondance fiable avec les cartes de la Voie lactée. Localisation indéterminée.
@@ -140,6 +140,17 @@ En vue orbitale, glisser avec le bouton du milieu ou Espace + bouton gauche dép
 **TU et intégration prévus**
 
 - [ ] Tester la sélection, la restauration du cadrage, le format des mesures et le croissant de la lune au cadrage initial de la géante (moins de la moitié du disque éclairée). Vérifier les deux points d’entrée sur le build servi localement.
+
+**Point intermédiaire du 13 décembre 2026** — Premier [gros plan interactif](../../ARCHITECTURE.md#essai-first-light) sur les deux corps. Les [commandes](../../../README.md#-démarrage-rapide) permettent de changer de cible, de masquer la fiche et de retrouver le cadrage initial. La vue système et le retour à son cadrage restent à construire.
+
+| Essai local sous Linux | Résultat |
+|---|---|
+| Installation verrouillée et contrôles | 14 tests Vitest réussis, ESLint, Prettier, svelte-check et build multipage réussis. Avertissement de taille du module First Light de 879 ko avant compression. |
+| Chromium 160.0.8195.19, SwiftShader, 1 600 × 900 | Les deux entrées fonctionnent en développement et sur le build sans accès externe. WebGL 2 en repli et forcé, WebGPU avec compositeur Vulkan logiciel. Sélection au clavier, rotation, zoom, redimensionnement à 1 024 × 768 et retour vérifiés. |
+| Comparaison des captures locales sans interface | Après réinitialisation, PNG identique au cadrage initial sur chaque backend. Écart absolu moyen entre WebGPU et WebGL 2 forcé de 0,19 sur 255 par composante RVB. |
+| Firefox 162.0 sans affichage | Aucun backend accessible, diagnostic visible en mode automatique et forcé. Rendu à revoir sur poste graphique. |
+
+La tentative WebGPU avec le compositeur par défaut de Chromium a perdu le périphérique à la présentation. Le contrôle WebGPU réussi utilise `--enable-unsafe-webgpu --use-vulkan=swiftshader --use-angle=vulkan --enable-features=Vulkan --disable-vulkan-surface` dans le navigateur de test isolé. Aucune mesure de performance sur GPU physique à ce stade.
 
 **Bilan de complétion** — À renseigner après réalisation.
 
@@ -165,10 +176,10 @@ Les captures de la seule surface du jeu et les mesures sont jointes au ticket ch
 
 ## 5. Critères d’acceptation
 
-- [ ] Depuis le build local, les deux adresses répondent et la démonstration fonctionne sans téléchargement externe. La démonstration indique un repli éventuel. Si les deux backends échouent, un message explique la limite.
+- [x] Depuis le build local, les deux adresses répondent et la démonstration fonctionne sans téléchargement externe. La démonstration indique un repli éventuel. Si les deux backends échouent, un message explique la limite.
 - [ ] À l’arrivée, le journal laisse ouverte la localisation du vaisseau. Les cinq corps sont accessibles à la souris et au clavier.
 - [ ] Chaque gros plan montre les caractères de surface prévus en phase 2 et les corps non lumineux présentent un côté éclairé cohérent avec la position de l’étoile.
-- [ ] En WebGPU et en WebGL2 forcé, la géante, son anneau et sa lune gardent les mêmes traits distinctifs, les mêmes mesures et une occultation cohérente. Ce critère reste ouvert tant que les deux backends n’ont pas été observés au moins une fois chacun.
+- [x] En WebGPU et en WebGL2 forcé, la géante, son anneau et sa lune gardent les mêmes traits distinctifs, les mêmes mesures et une occultation cohérente. *(Observé sur Chromium 160 avec SwiftShader le 13 décembre 2026, à confirmer sur le GPU cible.)*
 - [ ] À cadrage fixe, la différence entre A et B se limite aux affleurements. A et C sont indiscernables. L’indice reste lisible en niveaux de gris grâce au contraste de matière et aucune fiche ne révèle de gisement.
 - [ ] La lune indique la géante comme parent. Zoomer ou recharger conserve les mesures et les repères de surface. Le retour rétablit le cadrage précédent.
 - [ ] Le son reste muet avant activation et peut être coupé. En mouvement réduit, le passage au détail est immédiat.

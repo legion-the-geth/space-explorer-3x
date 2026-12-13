@@ -1,0 +1,174 @@
+import {
+  Mesh,
+  PerspectiveCamera,
+  RingGeometry,
+  Scene,
+  SphereGeometry,
+  WebGPURenderer,
+  Vector3,
+} from 'three/webgpu';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { firstLight, surfaceInputs } from '../simulation/firstLight';
+import { initialCamera, moonDistance, moonRadius } from './geometry';
+import {
+  giantMaterial,
+  iceMaterial,
+  inclination,
+  inner,
+  outer,
+  ringAxis,
+  ringMaterial,
+  surfaceTexture,
+  tilt,
+} from './materials';
+
+export type Target = 'giant' | 'ice';
+
+export function observe(
+  canvas: HTMLCanvasElement,
+  forceWebGL: boolean,
+  ready: (backend: string) => void,
+  failed: (message: string) => void
+) {
+  const scene = new Scene();
+  const camera = new PerspectiveCamera(6.7, 1, 0.003, 150);
+  const renderer = new WebGPURenderer({ canvas, forceWebGL, antialias: true, alpha: true });
+  const controls = new OrbitControls(camera, canvas);
+  controls.enablePan = false;
+  controls.rotateSpeed = 0.24;
+  controls.zoomSpeed = 0.48;
+  const worker = new Worker(new URL('./surfaces.worker.ts', import.meta.url), { type: 'module' });
+  let active: Target = 'giant';
+  let disposed = false;
+  let initialized = false;
+  let lost = false;
+  const resources: { dispose(): void }[] = [];
+
+  function report(error: unknown) {
+    if (disposed) return;
+    lost = true;
+    console.error('First Light', error);
+    failed(
+      'Rendu indisponible. Vérifiez la prise en charge de WebGPU ou WebGL 2 et l’accélération graphique du navigateur.'
+    );
+  }
+
+  function draw() {
+    if (!initialized || disposed || lost) return;
+    const { clientWidth: width, clientHeight: height } = canvas;
+    if (!width || !height) return;
+    const wide = width / height > 1.25;
+    // Leave room for the rings on both sides when pulling back.
+    const pullback = Math.max(0, Math.min(1, (controls.getDistance() - initialCamera[2]) / 19));
+    const centerX = active === 'ice' ? 0.36 : 0.155 + 0.2 * pullback;
+    camera.fov = wide ? Math.max(6.7, (10 * height) / width) : Math.max(9.3, (10 * height) / width);
+    camera.setViewOffset(
+      width,
+      height,
+      (0.5 - (wide ? centerX : 0.36)) * width,
+      (wide ? (active === 'ice' ? 0 : -0.07) : 0.12) * height,
+      width,
+      height
+    );
+    renderer.render(scene, camera);
+  }
+
+  function resize() {
+    const { clientWidth: width, clientHeight: height } = canvas;
+    if (!width || !height || disposed || lost) return;
+    renderer.setPixelRatio(
+      Math.min(window.devicePixelRatio, 2, Math.sqrt(4_000_000 / (width * height)))
+    );
+    renderer.setSize(width, height, false);
+    draw();
+  }
+
+  function focus(target: Target) {
+    active = target;
+    const ice = active === 'ice';
+    controls.target.set(0, 0, ice ? moonDistance : 0);
+    controls.minDistance = ice ? 0.22 : 4;
+    controls.maxDistance = ice ? 4 : 60;
+    if (ice) camera.position.set(0.46, 0.08, moonDistance + 0.71);
+    else camera.position.set(...initialCamera);
+    controls.update();
+  }
+
+  async function start() {
+    const textures = new Promise<{ clouds: Uint8Array; ice: Uint8Array }>((resolve, reject) => {
+      worker.onmessage = ({ data }) => resolve(data);
+      worker.onerror = reject;
+      worker.postMessage({
+        giant: surfaceInputs(firstLight.bodies, 'giant').surfaceSeed,
+        ice: surfaceInputs(firstLight.bodies, 'ice').surfaceSeed,
+      });
+    });
+    const [, maps] = await Promise.all([renderer.init(), textures]);
+    worker.terminate();
+    if (disposed) return;
+    // Three.js ignores a device lost with reason "destroyed". Some software
+    // drivers also report this when they fail to present the first frame.
+    if (
+      'device' in renderer.backend &&
+      typeof GPUDevice !== 'undefined' &&
+      renderer.backend.device instanceof GPUDevice
+    ) {
+      renderer.backend.device.lost.then(report);
+    } else {
+      renderer.onDeviceLost = report;
+    }
+    const backend =
+      'isWebGPUBackend' in renderer.backend
+        ? 'WebGPU'
+        : forceWebGL
+          ? 'WebGL 2 forcé'
+          : 'WebGL 2 · repli';
+    console.info('First Light', backend);
+    const cloudMap = surfaceTexture(maps.clouds);
+    const iceMap = surfaceTexture(maps.ice);
+    const sphere = new SphereGeometry(1, 192, 128);
+    const giant = new Mesh(sphere, giantMaterial(cloudMap));
+    giant.rotation.set(inclination, 0, tilt, 'ZXY');
+    const ice = new Mesh(sphere, iceMaterial(iceMap));
+    ice.scale.setScalar(moonRadius);
+    ice.position.z = moonDistance;
+    const rings = new Mesh(new RingGeometry(inner, outer, 512), ringMaterial());
+    rings.quaternion.setFromUnitVectors(new Vector3(0, 0, 1), ringAxis);
+    scene.add(giant, ice, rings);
+    resources.push(
+      sphere,
+      rings.geometry,
+      giant.material,
+      ice.material,
+      rings.material,
+      cloudMap,
+      iceMap
+    );
+    focus(active);
+    resize();
+    await renderer.compileAsync(scene, camera);
+    if (disposed || lost) return;
+    initialized = true;
+    draw();
+    controls.addEventListener('change', draw);
+    window.addEventListener('resize', resize);
+    ready(backend);
+  }
+
+  start().catch((error) => {
+    worker.terminate();
+    report(error);
+  });
+  return {
+    focus,
+    dispose() {
+      disposed = true;
+      worker.terminate();
+      controls.removeEventListener('change', draw);
+      controls.dispose();
+      window.removeEventListener('resize', resize);
+      resources.forEach((resource) => resource.dispose());
+      renderer.dispose();
+    },
+  };
+}
