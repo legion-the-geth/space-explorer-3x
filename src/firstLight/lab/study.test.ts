@@ -1,9 +1,19 @@
 import { Vector3 } from 'three/webgpu';
 import { expect, it } from 'vitest';
-import { plateGeometry } from './plates';
+import { plateGeometry } from '../plates';
+import { moonMap } from '../surfaces';
 import { studyMap } from './study';
 
 const seed = 'first-light-v1:ice';
+
+it('uses the exact E maps and twice the reference plate area in First Light', () => {
+  const moon = moonMap(seed, 64);
+  const study = studyMap(seed, 64, 'E');
+  expect(moon.color).toEqual(study.color);
+  expect(moon.detail).toEqual(study.detail);
+  expect(moon.plateCount).toBe(194);
+  expect(moon.plateCount).toBe(Math.round(study.count / 2));
+});
 
 it('reproduces mixed ice independently of other studies', () => {
   const c = studyMap(seed, 64, 'C');

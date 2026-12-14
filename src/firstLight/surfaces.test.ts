@@ -1,7 +1,13 @@
 import { describe, expect, it } from 'vitest';
-import { cloudMap, iceMap } from './surfaces';
+import { cloudMap } from './surfaces';
+import { iceMap } from './ice';
 
-function expectContinuousSphere(pixels: Uint8Array, width: number, stride: number, channel: number) {
+function expectContinuousSphere(
+  pixels: Uint8Array,
+  width: number,
+  stride: number,
+  channel: number
+) {
   // At the last half-texel from a pole, a full turn covers only a tiny cap.
   function contrast(row: number, x: number) {
     const at = (col: number) => pixels[(row * width + (col % width)) * stride + channel] ?? 0;

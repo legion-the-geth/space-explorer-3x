@@ -1,5 +1,11 @@
 import { SeededRandom } from '../game/generation/SeededRandom';
-export { iceMap } from './ice';
+import { iceVariantMap } from './iceVariants';
+
+export function moonMap(seed: string, width: number) {
+  const { count, color, detail } = iceVariantMap(seed, width, 'slabs');
+  // Double the mean area relative to the reference ice cells (lab E ×2).
+  return { color, detail, plateCount: Math.round(count / 2) };
+}
 
 // Periodic value noise. Each octave wraps at the same meridian.
 function noiseField(random: SeededRandom) {

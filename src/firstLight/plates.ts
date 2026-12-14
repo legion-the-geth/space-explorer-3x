@@ -1,5 +1,5 @@
 import { BufferGeometry, Float32BufferAttribute, Vector3 } from 'three/webgpu';
-import { SeededRandom } from '../../game/generation/SeededRandom';
+import { SeededRandom } from '../game/generation/SeededRandom';
 
 // Clip a tangent plane against the spherical Voronoi bisectors. A ray through
 // a point on a shared edge belongs to both neighbours, regardless of tilt.

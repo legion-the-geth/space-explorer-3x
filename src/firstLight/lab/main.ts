@@ -9,16 +9,16 @@ import {
 } from 'three/webgpu';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { iceMaterial, surfaceTexture } from '../materials';
-import { studyMaterial } from './material';
-import { plateGeometry } from './plates';
+import { glossyIceMaterial } from '../glossyIce';
+import { plateGeometry } from '../plates';
 import type { IceMode, studyMap } from './study';
 
 const descriptions = {
-  A: 'Le générateur et le matériau du jeu. Seule la graine varie.',
+  A: 'La première lune de First Light, avec un relief de glace aux jonctions douces.',
   B: 'Plaques inclinées, arêtes fines et reflets blancs plus francs.',
   C: 'De longues fractures blanchies coupent la glace bleutée. La transparence est suggérée par la couleur.',
   D: 'La glace de C alterne entre des plaines lisses et des régions où les blocs de B se soulèvent.',
-  E: 'La glace bleutée de C garde ses longues fissures. Seule la géométrie dessine les plaques. Surface moyenne par rapport à B.',
+  E: 'La géométrie dessine les plaques sur la glace fissurée de C. First Light utilise ×2, soit le double de la surface moyenne de B.',
 };
 const names = ['first-light-v1:ice', 'banquise:02', 'banquise:03'] as const;
 const factors = [2, 6, 8, 12] as const;
@@ -68,11 +68,11 @@ async function start() {
     const color = surfaceTexture(data.color);
     const detail = surfaceTexture(data.detail, NoColorSpace);
     const materials = {
-      game: iceMaterial(color, detail),
-      smooth: studyMaterial(color, detail),
-      flat: studyMaterial(color, detail, true),
+      original: iceMaterial(color, detail),
+      smooth: glossyIceMaterial(color, detail),
+      flat: glossyIceMaterial(color, detail, true),
     };
-    const moon = new Mesh<BufferGeometry>(sphere, materials.game);
+    const moon = new Mesh<BufferGeometry>(sphere, materials.original);
     scene.add(moon);
     return { moon, materials, color, detail };
   }
@@ -113,7 +113,7 @@ async function start() {
     const previous = moon.geometry;
     moon.geometry = flat ? plateGeometry(seed, faces) : sphere;
     if (previous !== sphere) previous.dispose();
-    moon.material = flat ? materials.flat : mode === 'A' ? materials.game : materials.smooth;
+    moon.material = flat ? materials.flat : mode === 'A' ? materials.original : materials.smooth;
     current = { seed, mode, count };
     draw();
     output.textContent = [backend, mode, flat ? faces + ' plaques' : seed]

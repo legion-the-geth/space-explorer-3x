@@ -11,12 +11,13 @@ import {
 } from 'three/webgpu';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { firstLight, surfaceInputs } from '../simulation/firstLight';
-import type { cloudMap, iceMap } from './surfaces';
+import type { cloudMap, moonMap } from './surfaces';
+import { glossyIceMaterial } from './glossyIce';
+import { plateGeometry } from './plates';
 import { cloudControls } from './clouds';
 import { initialCamera, moonDistance, moonRadius } from './geometry';
 import {
   giantMaterial,
-  iceMaterial,
   inclination,
   inner,
   outer,
@@ -120,15 +121,16 @@ export function observe(
   }
 
   async function start() {
+    const iceSeed = surfaceInputs(firstLight.bodies, 'ice').surfaceSeed;
     const textures = new Promise<{
       clouds: ReturnType<typeof cloudMap>;
-      ice: ReturnType<typeof iceMap>;
+      ice: ReturnType<typeof moonMap>;
     }>((resolve, reject) => {
       worker.onmessage = ({ data }) => resolve(data);
       worker.onerror = reject;
       worker.postMessage({
         giant: surfaceInputs(firstLight.bodies, 'giant').surfaceSeed,
-        ice: surfaceInputs(firstLight.bodies, 'ice').surfaceSeed,
+        ice: iceSeed,
       });
     });
     const [, maps] = await Promise.all([renderer.init(), textures]);
@@ -159,7 +161,10 @@ export function observe(
     const sphere = new SphereGeometry(1, 192, 128);
     const giant = new Mesh(sphere, giantMaterial(cloudBase, decks, clouds));
     giant.rotation.set(inclination, 0, tilt, 'ZXY');
-    const ice = new Mesh(sphere, iceMaterial(iceColor, iceDetail));
+    const ice = new Mesh(
+      plateGeometry(iceSeed, maps.ice.plateCount),
+      glossyIceMaterial(iceColor, iceDetail, true)
+    );
     ice.scale.setScalar(moonRadius);
     ice.position.z = moonDistance;
     const rings = new Mesh(new RingGeometry(inner, outer, 512), ringMaterial());
@@ -167,6 +172,7 @@ export function observe(
     scene.add(giant, ice, rings);
     resources.push(
       sphere,
+      ice.geometry,
       rings.geometry,
       giant.material,
       ice.material,

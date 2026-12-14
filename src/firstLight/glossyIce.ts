@@ -13,10 +13,10 @@ import {
   vec3,
   attribute,
 } from 'three/tsl';
-import { sunlight } from '../geometry';
+import { sunlight } from './geometry';
 const star = vec3(...sunlight);
 const view = cameraPosition.sub(positionWorld).normalize();
-export function studyMaterial(map: DataTexture, detailMap: DataTexture, slabs = false) {
+export function glossyIceMaterial(map: DataTexture, detailMap: DataTexture, slabs = false) {
   const material = new MeshBasicNodeMaterial();
   const radial = positionLocal.normalize();
   const globe = slabs ? radial.transformDirection(modelWorldMatrix) : normalWorld;
