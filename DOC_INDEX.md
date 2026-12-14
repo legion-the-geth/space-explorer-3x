@@ -41,7 +41,7 @@
 ## Points d’entrée de la refonte
 
 - [First Light](docs/specs/2_IN_PROGRESS/feat-003-first-light.md) — premier système observable
-- [Rendu des astres par couches](docs/RENDU_ASTRAL.md) — matières, lumière, instruments et niveaux de détail envisagés
+- [Rendu des astres par couches](docs/RENDU_ASTRAL.md) — graines, bibliothèque de matières, régions, lumière, instruments et niveaux de détail envisagés
 
 - [ADR-001](docs/adr/001-simulation-independante.md) — indépendance de la simulation
 - [Skill Three.js](.claude/skills/threejs/SKILL.md) — versions, moteurs, shaders et mesures GPU

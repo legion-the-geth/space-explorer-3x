@@ -6,7 +6,7 @@ complexity: high
 branch: feat-003-first-light
 depends-on: []
 created: 2026-12-13
-updated: 2026-12-13
+updated: 2026-12-14
 ---
 
 # feat-003 — First Light, observer le système d’arrivée
@@ -171,11 +171,30 @@ Pour reprendre sur `feat-003-first-light`, voir le [démarrage rapide](../../../
 
 #### Relief de la lune — 14 décembre 2026
 
-La [glace](../../../src/firstLight/ice.ts) combine plaques sphériques, hauteur des arêtes, occlusion locale des fractures et givre. Le [matériau](../../../src/firstLight/materials.ts) utilise une normale par texel et module la largeur et l’intensité du reflet selon la rugosité. Le croissant conserve un bord circulaire. La revue artistique de cette variante reste ouverte.
+La [glace](../../../src/firstLight/ice.ts) combine plaques sphériques, hauteur des arêtes, occlusion locale des fractures et givre. Le [matériau](../../../src/firstLight/materials.ts) utilise une normale par texel et module la largeur et l’intensité du reflet selon la rugosité. Le croissant conserve un bord circulaire. Matthieu a validé les pôles de la lune et le gain de volume. Il souhaite des ruptures plus nettes et des reflets plus francs, sans augmenter systématiquement le dénivelé.
 
 - Les captures locales `before-*` et `sculpt-*` comparent sept cadrages en WebGL 2 forcé avec la même graine et le même éclairage. Avec Vite, ouvrir `/captures.local/lune.html` sur le poste de développement. Les plaques ont changé de place avec la redistribution sphérique. Les deux pôles ont perdu leur motif radial. Le raccord, le plein jour, les fractures et le croissant ont été examinés. La case **Pôles** reste ouverte pour la géante.
 - Dans un Web Worker de Chromium 160 sur dev-workstation, cinq générations alternées de la lune seule donnent une médiane de 254 ms pour la texture de 1 536 × 768 et de 719 ms pour les deux textures de 2 048 × 1 024. Cette mesure exclut le transfert, le rendu et la génération de la géante.
 - Les 17 tests passent, dont la continuité polaire et méridienne, les normales, la plage de rugosité et l’alignement des fortes émissions avec les creux. Build et lint validés. Chromium 160 sous SwiftShader affiche la scène en WebGPU, WebGL 2 forcé et repli automatique. Firefox 162 sans affichage signale toujours l’indisponibilité des moteurs. Les performances sur GPU physique restent à mesurer.
+
+#### Laboratoire des glaces — 14 décembre 2026
+
+Le [laboratoire de développement](../../../glaces.html) compare les matières sur une lune isolée. Les lettres ci-dessous sont propres à cette étude, indépendante des contrôles de la rocheuse en D5. La scène jouable garde A pendant la revue.
+
+| Variante | Construction | Retour de Matthieu ou point à examiner |
+|---|---|---|
+| A · Glace actuelle | Rendu de `fa6d4e1` | Pôles validés, jonctions trop douces |
+| B · Blocs polis | Inclinaisons dans la carte de normales, ruptures franches et reflet blanc | À conserver. Bonne lecture de loin, joints trop réguliers de près |
+| C · Glace fissurée | Longues fractures blanchies, nuances bleues et éclats spéculaires sur une sphère opaque | Référence préférée de Matthieu, à conserver telle quelle. La profondeur perçue lui convient |
+| D · Glace mixte | La matière bleue de C recouvre des zones lisses et des régions de blocs inclinés, selon un masque local | La lecture des plaques de près et de loin reste à valider |
+| E · Plaques planes | Les textures de C couvrent des polygones plans inclinés, à hauteurs variables, avec biseaux et flancs | Comparer le relief et la perte de rondeur du limbe |
+
+- [x] Conserver B et C et comparer les cartes de couleur et de détail aux essais locaux. *Identiques octet par octet en 2 048 × 1 024 pour la graine d’origine, y compris A par rapport à `fa6d4e1`.*
+- [x] Essayer D et E à caméra et lumière fixes. *Surface moyenne visée par rapport à B, avec arrondi du nombre de plaques. Sur `first-light-v1:ice`, B compte 388 plaques et E en affiche 65, 49 ou 32 pour ×6, ×8 ou ×12. La géométrie change la silhouette sans modifier les mesures physiques.*
+- [x] Vérifier la planéité des plateaux, la reproductibilité, les changements de graine et le retour de caméra. *21 tests Vitest réussis et revue du laboratoire sous Chromium 160 avec SwiftShader en WebGPU et WebGL 2 forcé.*
+- [ ] Recueillir le retour de Matthieu sur D et E avant de choisir la représentation de la lune dans First Light.
+
+**Mesure locale indicative.** Sur `dev-workstation` (i5-9500T), médiane de cinq générations en worker à 2 048 × 1 024, 717 ms pour A et 1 728 ms pour C. Après chargement, en WebGL 2 logiciel, la médiane de dix rotations synchronisées par lecture d’un pixel atteint environ 172 ms pour C et 150 ms pour E dans un tampon de 824 × 760. Ce protocole inclut une synchronisation forcée et laisse entière la recette de phase 3 sur GPU physique.
 
 **Bilan de complétion** — À renseigner après réalisation.
 
@@ -222,6 +241,15 @@ Les captures de la seule surface du jeu et les mesures sont jointes au ticket ch
 | 5 | Le rendu divulgue des données réservées aux instruments | Paramètres visibles uniquement et contrôle A/C |
 
 ## 7. Évolutions futures
+
+**Génération des mondes.** Le 14 décembre 2026, Matthieu a retenu la [propagation des graines et la bibliothèque de matières](../../RENDU_ASTRAL.md#de-la-graine-aux-régions). La génération complète reste hors du périmètre de la fixture First Light. Pour le futur cadrage du simulateur, les comportements recherchés sont les suivants.
+
+| Principe pour le futur simulateur | Comportement recherché |
+|---|---|
+| Reproductibilité | À graine, identifiants et versions identiques, les corps et régions restent les mêmes quel que soit l’ordre des visites. Un nouveau détail de givre conserve les positions des impacts et des fractures. |
+| Compatibilité | Le milieu physique et son histoire bornent les variations possibles. Une même matière peut habiller plusieurs corps et plusieurs variantes peuvent cohabiter par région. |
+| Diversité | La graine, les propriétés physiques et la composition peuvent varier séparément à l’essai. À plusieurs distances, le relief, les dépôts et les instruments gardent des repères communs. |
+| Observation | Les réglages graphiques et la loupe procédurale préservent les mesures et l’état de l’expédition. Les informations réservées au scan restent absentes des entrées du rendu visible. |
 
 Les [instruments](https://github.com/legion-the-geth/space-explorer-3x/issues/5) pourront révéler des informations absentes du visible. Une anomalie thermique peut apparaître en infrarouge, un composé donner une signature spectrale et une sonde affiner le diagnostic. Chaque mode interroge le même monde, avec sa résolution, son incertitude et sa légende. Une représentation en fausses couleurs est identifiée comme telle.
 

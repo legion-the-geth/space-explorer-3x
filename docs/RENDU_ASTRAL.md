@@ -12,6 +12,59 @@ La [démo Earth de Three.js](https://threejs.org/examples/webgpu_tsl_earth.html)
 - **Matière** — Dans le repère local de l’astre, un même champ de relief peut déterminer une crête, sa pente, son exposition et la répartition des glaces. Les détails doivent rester au même endroit quand le joueur zoome ou revient.
 - **Lumière** — La direction de l’étoile, le point de vue et les occultations déterminent le reflet et les ombres. Un affleurement peut suggérer une prospection. La nature, la quantité et la rareté du minerai enfoui restent hors des entrées du rendu visible.
 
+## De la graine aux régions
+
+Le 14 décembre 2026, Matthieu a retenu la génération déterministe par astre et une bibliothèque de matières composables. Les variantes d’une matière peuvent cohabiter sur un même monde. Ce qui suit décrit la direction du simulateur après First Light. Aujourd’hui, la [fixture](../src/simulation/firstLight.ts) fixe les corps et leurs orbites à la main. Le [générateur de glace](../src/firstLight/ice.ts) calcule déjà les plaques, le relief, le givre et la lueur à partir d’une graine.
+
+### Identité et reproductibilité
+
+Un identifiant stable situe le système dans l’univers et chaque corps dans son système. La génération dérive une graine à chaque niveau, puis réserve des tirages indépendants aux phénomènes qui peuvent évoluer séparément.
+
+```text
+Graine de l’univers + version du générateur
+└── Système (identifiant stable)
+    └── Astre (identifiant stable)
+        ├── Propriétés physiques et histoire
+        ├── Structure de la croûte
+        ├── Fractures et impacts
+        └── Climat et dépôts
+```
+
+Le [contrat de simulation](adr/001-simulation-independante.md) conserve les versions avec la partie. À version constante, l’ordre des visites, les modules graphiques actifs, la caméra et la résolution ne doivent déplacer aucun repère. Par exemple, ajouter du givre ne doit pas consommer les tirages des cratères. En revanche, la répartition du givre peut dépendre de l’altitude des cratères. Le laboratoire illustre cette séparation avec deux graines dérivées, `:fractures` et `:slabs`. La séparation fine des autres tirages reste à concevoir.
+
+### Ce que chaque étape décide
+
+| Étape | Entrées et résultat attendu | Exemple sur une lune |
+|---|---|---|
+| Simulation physique | Masse, rayon, orbite, composition et environnement stellaire | Conditions thermiques et présence possible de glaces |
+| Histoire et milieu | Activité interne, impacts, climat et âge des terrains | Régions anciennes cratérisées et zones récemment fracturées |
+| Composition visible | Champs locaux de relief, température, contraintes et dépôts | Limites de plaques, givre, cassures et affleurements observables |
+| Matériaux | Modules compatibles et paramètres déterministes par région | Pentes, rugosité, teinte, intensité des reflets et lueur éventuelle |
+| Observation | Lumière stellaire, angle de vue, résolution et instrument | Éclat mobile sur une plaque fixe, signature thermique à rechercher au même endroit |
+
+Les relations entre histoire et apparence restent des hypothèses à calibrer. Par exemple, une croûte active peut favoriser des fractures récentes. Une fissure visible ne garantit ni source chaude ni ressource. La simulation reste en TypeScript pur. Chaque instrument accède aux observables qui lui sont destinés, et le rendu visible ignore les données enfouies.
+
+### Bibliothèque de matières
+
+| Famille | Variantes à explorer | Réutilisation possible |
+|---|---|---|
+| Minéraux | Basalte, silicates, métaux, régolithe | Rocheuse, lune nue, affleurements sous la glace |
+| Glaces | Blocs polis, glace fissurée, givre, inclusions | Croûte d’une lune, calottes, banquise et fragments flottants |
+| Fluides | Eau, hydrocarbures, lave | Océans, mers isolées, coulées |
+| Atmosphères | Brumes, nuages, tempêtes, diffusion | Géantes et mondes dotés d’une enveloppe gazeuse |
+| Transformations du terrain | Impacts, éjectas, érosion, volcanisme et cryovolcanisme | Effets locaux sur le relief, les dépôts et les matériaux exposés |
+| Phénomènes lumineux | Aurores, éclairs, émissions thermiques | Phénomènes localisés selon les conditions du milieu et la bande observée |
+
+Une variante supplémentaire multiplie les compositions compatibles. Si trois types de croûte acceptent chacun quatre états de givre et deux régimes de fracturation, cela représente 24 combinaisons avant les variations spatiales. Un cinquième état de givre compatible partout en ajoute six. La plausibilité physique, la lisibilité et la diversité perceptible priment sur le nombre de combinaisons.
+
+### Variation locale et cohérence
+
+Un profil de glace pourrait borner la densité et l’irrégularité des plaques, la fréquence, la profondeur et la netteté des fractures, la couverture de givre, les impuretés et la translucidité. Le milieu détermine quelles plages sont plausibles. Les tirages introduisent de la variété dans ces plages. La traduction en rugosité et en contraste appartient au rendu. La [loupe procédurale](PROJECT.md#direction-artistique) peut accentuer les motifs d’un astre sans changer son rayon physique.
+
+Sur une même lune, une vieille région opaque et cratérisée peut côtoyer une plaine bleutée, une bande de blocs soulevés et un pôle couvert de givre. Un masque régional pondère les contributions des matières. La même frontière de plaque guide la hauteur, la pente, les bords blanchis et la lueur éventuelle. Le calcul du relief précède celui des normales. La lumière se calcule ensuite, une fois pour la surface composée.
+
+Le [laboratoire des glaces](../glaces.html) permet d’isoler trois questions. Changer la graine à matière constante montre la diversité de la famille. Garder la graine et passer de B ou C à D montre une cohabitation régionale. Passer de C à E conserve les textures et isole l’effet de grandes plaques planes. Les différences de relief observées dans ces études ne modifient aucune mesure de la simulation.
+
 ## Composer une planète
 
 ### Sol, relief et glace
