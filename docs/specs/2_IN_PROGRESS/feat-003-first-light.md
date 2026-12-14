@@ -218,9 +218,17 @@ Le [matériau](../../../src/firstLight/clouds.ts) ajoute deux altitudes au fond 
 
 Matthieu valide la lune E ×2 devant la géante, le contraste et les courants de sens opposés. Le [matériau](../../../src/firstLight/clouds.ts) échantillonne chaque masque mobile à la base et au sommet de sa couche. La projection des ombres suit la nouvelle altitude moyenne. Les coefficients d’ombre, les vents et la lumière restent inchangés.
 
-- Le comparateur local `/captures.local/epaisseur.html` isole le relief à opacité constante, puis le voile crème à 81 % ou 68 % d’opacité maximale. Les bancs restent à 75 %. La scène utilise 68 % pour le voile en attendant la revue. L’onglet **Ombres** compare les deux modes quatre secondes après le début du cycle.
+- Le comparateur local `/captures.local/epaisseur.html` isole le relief à opacité constante, puis le voile crème à 81 % ou 68 % d’opacité maximale. Les bancs restent à 75 %. Le voile à 68 % sert désormais de référence. L’onglet **Ombres** compare les deux modes quatre secondes après le début du cycle.
 - À 3 072 × 1 536, pour `first-light-v1:giant`, la fraction de surface où le masque atteint au moins 128 sur 255 passe de 21,5 à 37,4 % pour les bancs et de 6,3 à 12,6 % pour le voile. La mesure pondère les texels par le cosinus de la latitude, avant animation et mélange. La capture du mode **Base** est identique au pixel près.
 - Les 26 tests, le lint et le build passent. Sous Chromium 160 et SwiftShader, retour au cadrage initial identique en pause en WebGPU, WebGL 2 forcé et repli automatique. Écart absolu moyen entre WebGPU et WebGL 2 forcé de 0,20 sur 255 par composante RVB à 1 600 × 900. Pause, mouvement réduit et trois allers-retours entre les deux cibles vérifiés en WebGL 2. Quatre géométries et six textures après ces changements. Le coût des lectures supplémentaires reste à mesurer sur GPU physique.
+
+#### Réglages des deux couches — 14 décembre 2026
+
+Matthieu apprécie l’aspect cotonneux de `2220ae7`. Les [réglages](../../../src/firstLight/cloudSettings.ts) servent à comparer les amplitudes utiles à la génération de mondes, y compris pour de futures atmosphères océaniques.
+
+- [x] Régler séparément l’opacité maximale et la couverture de chaque couche entre 0 et 100 %. La couverture est une estimation de surface dense avant animation. Sur la graine de référence à 512 × 256, les consignes 0, 5, 25, 50, 90 et 100 % sont reproduites à moins d’un point sur les deux masques.
+- [x] Modifier les altitudes minimale et maximale en préservant l’ordre des couches. Doubler les altitudes de référence, puis réinitialiser sans changer la phase des vents. Conserver les réglages lors du passage sur la lune.
+- [x] Vérifier les extrêmes, la remise à zéro et le mode pause. Sur le build sous Chromium 160 et SwiftShader à 1 600 × 900, les deux opacités nulles donnent le mode **Base** au pixel près. Le retour aux réglages de départ est également identique en WebGPU, WebGL 2 forcé et repli automatique. La couverture maximale conserve le relief. Les 29 tests, le lint et le build passent. Les performances sur GPU physique restent à mesurer.
 
 **Bilan de complétion** — À renseigner après réalisation.
 

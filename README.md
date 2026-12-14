@@ -23,9 +23,11 @@ npm ci
 npm run dev
 ```
 
-**First Light** — Ouvrir [la géante et sa lune](http://localhost:5173/first-light.html). Glisser avec le bouton gauche pour tourner autour de la cible et utiliser la molette pour régler la distance. Choisir la géante ou la lune avec les boutons, à la souris ou avec Tab puis Entrée. La flèche circulaire réinitialise la caméra. H masque ou réaffiche l’interface. Échap réaffiche les commandes ou revient au cadrage initial de la géante.
+**First Light** — Ouvrir [la géante et sa lune](http://localhost:5173/first-light.html). Glisser avec le bouton gauche pour tourner autour de la cible et utiliser la molette pour régler la distance. Choisir la géante ou la lune avec les boutons, à la souris ou avec Tab puis Entrée. La flèche circulaire réinitialise la caméra. H masque ou réaffiche l’interface. Échap réaffiche les commandes, ferme les réglages des nuages ou revient au cadrage initial de la géante.
 
 Sur la géante, **Pause** fige les vents. Comparer **Base** (bandes et vortex), **Couches** (bancs et filaments en altitude) et **Ombres** (projection de leurs ombres). **Animer** reprend au même instant. La [vue figée](http://localhost:5173/first-light.html?still) et la préférence système de réduction des mouvements démarrent en pause.
+
+Ouvrir **Nuages** ou accéder directement aux [réglages en pause](http://localhost:5173/first-light.html?clouds&still). Choisir **Bancs bas** ou **Voile crème** et ajuster l’opacité, la couverture et les deux altitudes. La couverture estime la part du globe où la densité de la couche atteint au moins 50 %. Pour monter les bancs au-delà du voile actuel, relever d’abord le sommet puis la base du voile. **Altitudes ×2** double les altitudes de référence des deux couches en conservant les autres réglages. **Réinitialiser** restaure les deux couches. Les réglages restent actifs pendant la visite et se réinitialisent au rechargement.
 
 Choisir **Lune** et tourner doucement autour de la frontière entre jour et nuit pour observer les reflets sur les 194 plaques inclinées de la variante E ×2 et la lueur turquoise des fractures. Le moteur actif apparaît en haut à droite. [Forcer WebGL 2](http://localhost:5173/first-light.html?webgl) permet de comparer le rendu ou de réessayer après un échec WebGPU. Les textures sont calculées sur place au chargement.
 

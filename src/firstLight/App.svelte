@@ -3,10 +3,21 @@
   import { SeededRandom } from '../game/generation/SeededRandom';
   import { firstLight, measurementsFor } from '../simulation/firstLight';
   import { observe, type Target } from './scene';
+  import CloudPanel from './CloudPanel.svelte';
+  import { referenceClouds, type CloudProfile } from './cloudSettings';
 
-  const forceWebGL = new URLSearchParams(location.search).has('webgl');
+  const params = new URLSearchParams(location.search);
+  const forceWebGL = params.has('webgl');
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
-  let playing = $state(!reduced.matches && !new URLSearchParams(location.search).has('still'));
+  let playing = $state(!reduced.matches && !params.has('still'));
+  let tuning = $state(params.has('clouds'));
+  let selected = $state<keyof CloudProfile>('banks');
+  let profile = $state.raw(referenceClouds);
+
+  function setProfile(next: CloudProfile) {
+    profile = next;
+    scene?.setCloudProfile(next);
+  }
   let weather = $state(2);
   const modes = ['Base', 'Couches', 'Ombres'];
   let canvas: HTMLCanvasElement;
@@ -44,6 +55,7 @@
     if (event.key.toLowerCase() === 'h') hidden = !hidden;
     if (event.key === 'Escape') {
       if (hidden) hidden = false;
+      else if (tuning && target === 'giant') tuning = false;
       else focus('giant');
     }
   }
@@ -120,30 +132,32 @@
       First Light
       <small>{backend}</small>
     </header>
-    <aside aria-live="polite">
-      <div class="eyebrow"><span></span> Système d’arrivée</div>
-      <h1>{names[target]}</h1>
-      <div class="code">{labels[target]}</div>
-      <dl>
-        <dt>Corps parent</dt>
-        <dd>{target === 'giant' ? 'Étoile FL-01' : labels.giant}</dd>
-        <dt>Distance</dt>
-        <dd>
-          {target === 'giant'
-            ? format(giant.orbit.distanceAu) + ' UA'
-            : format(ice.orbit.distanceKm) + ' km'}
-        </dd>
-        <dt>Rayon</dt>
-        <dd>{format(body.radiusEarth)} R⊕</dd>
-        <dt>Masse</dt>
-        <dd>{format(body.massEarth)} M⊕</dd>
-        <dt>Période orbitale <sup>*</sup></dt>
-        <dd>{format(measurements.periodDays)} j</dd>
-        <dt>Gravité <sup>*</sup></dt>
-        <dd>{format(measurements.gravityMps2)} m/s²</dd>
-      </dl>
-      <div class="note"><sup>*</sup> Valeurs calculées</div>
-    </aside>
+    {#if !tuning || target === 'ice'}
+      <aside aria-live="polite">
+        <div class="eyebrow"><span></span> Système d’arrivée</div>
+        <h1>{names[target]}</h1>
+        <div class="code">{labels[target]}</div>
+        <dl>
+          <dt>Corps parent</dt>
+          <dd>{target === 'giant' ? 'Étoile FL-01' : labels.giant}</dd>
+          <dt>Distance</dt>
+          <dd>
+            {target === 'giant'
+              ? format(giant.orbit.distanceAu) + ' UA'
+              : format(ice.orbit.distanceKm) + ' km'}
+          </dd>
+          <dt>Rayon</dt>
+          <dd>{format(body.radiusEarth)} R⊕</dd>
+          <dt>Masse</dt>
+          <dd>{format(body.massEarth)} M⊕</dd>
+          <dt>Période orbitale <sup>*</sup></dt>
+          <dd>{format(measurements.periodDays)} j</dd>
+          <dt>Gravité <sup>*</sup></dt>
+          <dd>{format(measurements.gravityMps2)} m/s²</dd>
+        </dl>
+        <div class="note"><sup>*</sup> Valeurs calculées</div>
+      </aside>
+    {/if}
     <footer>
       <nav aria-label="Cible de l’observation">
         {#each targets as id (id)}
@@ -200,11 +214,42 @@
           <button class="motion" disabled={!weather} onclick={() => setWeather(weather, !playing)}>
             {playing && weather ? 'Pause' : 'Animer'}
           </button>
+          <button
+            aria-expanded={tuning}
+            aria-controls="cloud-panel"
+            onclick={() => (tuning = !tuning)}
+          >
+            <svg
+              width="16"
+              height="16"
+              viewBox="0 0 16 16"
+              stroke="currentColor"
+              fill="none"
+              aria-hidden="true"
+            >
+              <path d="M1 5h3m4 0h7M1 11h7m4 0h3" /><circle cx="6" cy="5" r="2" /><circle
+                cx="10"
+                cy="11"
+                r="2"
+              />
+            </svg>
+            <span>Nuages</span>
+          </button>
         </div>
       {/if}
       <div class="help">Glisser pour tourner <i></i> Molette pour zoomer</div>
       <button onclick={() => (hidden = true)}><kbd>H</kbd> Masquer l’interface</button>
     </footer>
+    {#if tuning && target === 'giant'}
+      <CloudPanel
+        {profile}
+        {selected}
+        visible={weather > 0}
+        onchange={setProfile}
+        onselect={(id) => (selected = id)}
+        onclose={() => (tuning = false)}
+      />
+    {/if}
   {/if}
 </main>
 
@@ -367,6 +412,7 @@
     font: 13px system-ui;
   }
   button:hover,
+  button[aria-expanded='true'],
   button[aria-pressed='true'] {
     border-color: var(--cyan);
     color: var(--cyan);
@@ -411,7 +457,7 @@
     transform: translate(-50%, -50%);
     color: var(--cyan);
   }
-  @media (max-width: 1170px) {
+  @media (max-width: 1320px) {
     .help {
       display: none;
     }
@@ -447,7 +493,18 @@
       font-size: 0;
     }
   }
-  @media (max-width: 760px) {
+  @media (max-width: 950px) {
+    footer {
+      gap: 8px;
+    }
+    footer > button {
+      font-size: 0;
+    }
+    kbd {
+      font-size: 12px;
+    }
+  }
+  @media (max-width: 820px) {
     .weather {
       position: absolute;
       bottom: 69px;
@@ -456,8 +513,27 @@
     .weather button {
       padding-inline: 6px;
     }
+    .weather svg {
+      display: none;
+    }
+    .motion {
+      min-width: 60px;
+    }
     main:has(.weather) aside {
       bottom: 121px;
+    }
+  }
+  @media (max-width: 370px) {
+    .weather {
+      gap: 3px;
+      left: 8px;
+    }
+    .weather button {
+      padding-inline: 4px;
+      font-size: 12px;
+    }
+    .motion {
+      min-width: 52px;
     }
   }
   @media (max-height: 560px) {

@@ -1,5 +1,6 @@
 import { SeededRandom } from '../game/generation/SeededRandom';
 import { iceVariantMap } from './iceVariants';
+import { densityHistogram } from './cloudCoverage';
 
 export function moonMap(seed: string, width: number) {
   const { count, color, detail } = iceVariantMap(seed, width, 'slabs');
@@ -58,7 +59,9 @@ export function cloudMap(seed: string, width: number) {
   const noise = noiseField(rng);
   const height = width / 2;
   const data = new Uint8ClampedArray(width * height * 4);
-  const decks = new Uint8ClampedArray(width * height * 2);
+  const decks = new Uint8ClampedArray(width * height * 4);
+  const banks = densityHistogram();
+  const veil = densityHistogram();
   const tau = 2 * Math.PI;
   for (let j = 0; j < height; j++) {
     const lat = ((j + 0.5) / height - 0.5) * Math.PI;
@@ -114,18 +117,24 @@ export function cloudMap(seed: string, width: number) {
       // Favour broad currents over fine threads, keeping gaps between the jets.
       const bank = 0.41 * stripe + 0.33 * detail + 0.42 * billows + 0.17 * Math.sin(y * 99);
       const crest = Math.sin(y * 143 + 1.65 * detail + 0.55 * billows);
-      decks[k / 2] = 255 * clamp(bank + 0.32);
-      decks[k / 2 + 1] =
-        255 *
-        clamp(
-          0.57 * crest +
-            0.14 * thread +
-            0.25 * billows +
-            0.27 * stripe +
-            0.18 * Math.exp(-d * 14) -
-            0.09
-        );
+      const low = bank + 0.32;
+      const high =
+        0.57 * crest +
+        0.14 * thread +
+        0.25 * billows +
+        0.27 * stripe +
+        0.18 * Math.exp(-d * 14) -
+        0.09;
+      decks[k] = 255 * low;
+      decks[k + 1] = 255 * high;
+      // Each latitude row represents an area proportional to cos(latitude).
+      decks[k + 2] = banks.record(low, taper);
+      decks[k + 3] = veil.record(high, taper);
     }
   }
-  return { color: new Uint8Array(data.buffer), decks: new Uint8Array(decks.buffer) };
+  return {
+    color: new Uint8Array(data.buffer),
+    decks: new Uint8Array(decks.buffer),
+    shifts: { banks: banks.shifts(), veil: veil.shifts() },
+  };
 }

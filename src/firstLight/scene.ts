@@ -3,7 +3,6 @@ import {
   NoColorSpace,
   PerspectiveCamera,
   RingGeometry,
-  RGFormat,
   Scene,
   SphereGeometry,
   WebGPURenderer,
@@ -15,6 +14,7 @@ import type { cloudMap, moonMap } from './surfaces';
 import { glossyIceMaterial } from './glossyIce';
 import { plateGeometry } from './plates';
 import { cloudControls } from './clouds';
+import type { CloudProfile } from './cloudSettings';
 import { initialCamera, moonDistance, moonRadius } from './geometry';
 import {
   giantMaterial,
@@ -155,7 +155,8 @@ export function observe(
           : 'WebGL 2 · repli';
     console.info('First Light', backend);
     const cloudBase = surfaceTexture(maps.clouds.color);
-    const decks = surfaceTexture(maps.clouds.decks, NoColorSpace, RGFormat);
+    const decks = surfaceTexture(maps.clouds.decks, NoColorSpace);
+    clouds.setCoverageCurves(maps.clouds.shifts);
     const iceColor = surfaceTexture(maps.ice.color);
     const iceDetail = surfaceTexture(maps.ice.detail, NoColorSpace);
     const sphere = new SphereGeometry(1, 192, 128);
@@ -200,6 +201,10 @@ export function observe(
   });
   return {
     focus,
+    setCloudProfile(profile: CloudProfile) {
+      clouds.apply(profile);
+      draw();
+    },
     setWeather(mode: number, animate: boolean) {
       clouds.mode.value = mode;
       playing = animate;

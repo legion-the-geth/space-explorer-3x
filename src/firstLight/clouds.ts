@@ -1,6 +1,7 @@
 import type { DataTexture, Node } from 'three/webgpu';
 import {
   dot,
+  float,
   length,
   mix,
   modelWorldMatrixInverse,
@@ -11,22 +12,67 @@ import {
   vec2,
   vec3,
 } from 'three/tsl';
+import { overflowScale } from './cloudCoverage';
+import { referenceClouds, type CloudProfile } from './cloudSettings';
 
 const tau = 2 * Math.PI;
-const banks = { base: 0.006, top: 0.014, channel: 'r', opacity: 0.75 } as const;
-const veil = { base: 0.017, top: 0.025, channel: 'g', opacity: 0.68 } as const;
+
+function layerControls(id: keyof CloudProfile) {
+  const initial = referenceClouds[id];
+  const base = uniform(initial.base / 1000);
+  const top = uniform(initial.top / 1000);
+  const opacity = uniform(initial.opacity / 100);
+  const shift = uniform(0);
+  return {
+    base,
+    top,
+    opacity,
+    shift,
+    shadow: opacity.div(initial.opacity / 100),
+    apply(profile: CloudProfile, curve: Float32Array) {
+      const layer = profile[id];
+      base.value = layer.base / 1000;
+      top.value = layer.top / 1000;
+      opacity.value = layer.opacity / 100;
+      // The reference percentages round to whole numbers in the inspector.
+      const offset = curve[layer.coverage];
+      if (offset === undefined) throw new RangeError('Invalid cloud coverage');
+      shift.value = layer.coverage === initial.coverage ? 0 : offset;
+    },
+  };
+}
 
 export function cloudControls() {
-  return { phase: uniform(0), mode: uniform(2) };
+  const banks = layerControls('banks');
+  const veil = layerControls('veil');
+  let curves: Record<keyof CloudProfile, Float32Array>;
+  return {
+    phase: uniform(0),
+    mode: uniform(2),
+    banks,
+    veil,
+    setCoverageCurves(value: typeof curves) {
+      curves = value;
+    },
+    apply(profile: CloudProfile) {
+      banks.apply(profile, curves.banks);
+      veil.apply(profile, curves.veil);
+    },
+  };
 }
 
 // Intersect the camera or light ray with the next concentric deck. Heights
 // are visual fractions of the giant's radius, independent of the simulation.
-function shell(origin: Node<'vec3'>, direction: Node<'vec3'>, radius: number, height: number) {
+function shell(
+  origin: Node<'vec3'>,
+  direction: Node<'vec3'>,
+  radius: Node<'float'>,
+  height: Node<'float'>
+) {
   const cosine = dot(origin, direction).max(0);
   const distance = cosine
     .mul(cosine)
-    .add(height * (2 * radius + height))
+    .add(height.mul(radius.mul(2).add(height)))
     .sqrt()
     .sub(cosine);
   return origin.add(direction.mul(distance));
@@ -45,6 +91,8 @@ export function cloudColor(
   star: Node<'vec3'>
 ) {
   const footprint = length(normalWorld.dFdx()).max(length(normalWorld.dFdy()));
+  const { banks, veil } = controls;
+  const radius = float(1);
   const mip = footprint
     .mul(base.image.width / tau)
     .max(1)
@@ -70,41 +118,55 @@ export function cloudColor(
     const uv = p.mul(scale).add(offset);
     const drift = wind.mul(scale);
     const level = mip.add(blur);
-    return mix(
-      texture(decks, uv.sub(drift.mul(b))).level(level)[layer],
-      texture(decks, uv.sub(drift.mul(a))).level(level)[layer],
-      weight
-    );
+    const shift = layer === 'r' ? banks.shift : veil.shift;
+    function density(phase: Node<'float'>) {
+      const packed = texture(decks, uv.sub(drift.mul(phase))).level(level);
+      const overflow = (layer === 'r' ? packed.b : packed.a).mul(255).sub(128).div(overflowScale);
+      // At zero shift use the original filtered mask exactly. Limit overflow
+      // to the shift so expanding a cloud never erases a filtered edge.
+      const limit = shift.abs();
+      const original = packed[layer];
+      const shifted = original.add(overflow.clamp(limit.negate(), limit)).add(shift);
+      // Overcast skies still have thinner valleys. Keep this ceiling above
+      // both the dense-area threshold and the unmodified reference mask.
+      const ceiling = original.add(overflow).mul(0.25).add(0.75).clamp(0.5, 1).max(original);
+      return shifted.clamp(0, ceiling);
+    }
+    return mix(density(b), density(a), weight);
   }
 
   const layers = controls.mode.clamp();
   // Trace the same moving mask at two depths. Only dense cores reach
   // the bright summit, leaving softer, darker flanks at grazing angles.
-  function deck(layer: typeof banks | typeof veil) {
-    const bottom = sample(shell(normalWorld, view, 1, layer.base), layer.channel);
-    const summit = sample(shell(normalWorld, view, 1, layer.top), layer.channel);
+  function deck(layer: typeof banks, channel: 'r' | 'g') {
+    const bottom = sample(shell(normalWorld, view, radius, layer.base), channel);
+    const summit = sample(shell(normalWorld, view, radius, layer.top), channel);
     const crest = smoothstep(0.35, 1, summit);
     const coverage = mix(bottom.mul(0.72), 1, crest);
     return { crest, opacity: coverage.mul(layer.opacity).mul(layers) };
   }
-  const low = deck(banks);
-  const high = deck(veil);
+  const low = deck(banks, 'r');
+  const high = deck(veil, 'g');
 
   // Project shadows from the middle of each deck with the original strengths.
-  const bankHeight = (banks.base + banks.top) / 2;
-  const veilHeight = (veil.base + veil.top) / 2;
-  const bank = shell(normalWorld, view, 1, bankHeight);
+  const bankHeight = banks.base.add(banks.top).mul(0.5);
+  const veilHeight = veil.base.add(veil.top).mul(0.5);
+  const bank = shell(normalWorld, view, radius, bankHeight);
   const shadows = controls.mode
     .sub(1)
     .clamp()
     .mul(smoothstep(-0.15, 0.22, dot(normalWorld, star)));
-  const shadeLow = sample(shell(normalWorld, star, 1, bankHeight), banks.channel, 0.65);
-  const shadeHigh = sample(shell(normalWorld, star, 1, veilHeight), veil.channel, 1.15);
-  const shadeBank = sample(
-    shell(bank, star, 1 + bankHeight, veilHeight - bankHeight),
-    veil.channel,
-    0.85
+  const shadeLow = sample(shell(normalWorld, star, radius, bankHeight), 'r', 0.65).mul(
+    banks.shadow
   );
+  const shadeHigh = sample(shell(normalWorld, star, radius, veilHeight), 'g', 1.15).mul(
+    veil.shadow
+  );
+  const shadeBank = sample(
+    shell(bank, star, radius.add(bankHeight), veilHeight.sub(bankHeight)),
+    'g',
+    0.85
+  ).mul(veil.shadow);
   const diffuse = bed
     .mul(shadeLow.mul(0.55).mul(shadows).oneMinus())
     .mul(shadeHigh.mul(0.48).mul(shadows).oneMinus());

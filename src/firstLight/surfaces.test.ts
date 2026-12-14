@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { cloudMap } from './surfaces';
 import { iceMap } from './ice';
+import { overflowScale } from './cloudCoverage';
 
 function expectContinuousSphere(
   pixels: Uint8Array,
@@ -33,14 +34,14 @@ describe('giant atmosphere', () => {
     const seed = 'first-light-v1:giant';
     const maps = cloudMap(seed, 64);
     expect(maps.color).toHaveLength(64 * 32 * 4);
-    expect(maps.decks).toHaveLength(64 * 32 * 2);
+    expect(maps.decks).toHaveLength(64 * 32 * 4);
     const other = cloudMap('other', 64);
     expect(other.color).not.toEqual(maps.color);
     expect(other.decks).not.toEqual(maps.decks);
     expect(cloudMap(seed, 64)).toEqual(maps);
     expect(() => cloudMap(seed, 63)).toThrow(RangeError);
-    const banks = maps.decks.filter((_, i) => i % 2 === 0);
-    const veils = maps.decks.filter((_, i) => i % 2 === 1);
+    const banks = maps.decks.filter((_, i) => i % 4 === 0);
+    const veils = maps.decks.filter((_, i) => i % 4 === 1);
     expect(banks).not.toEqual(veils);
     for (const mask of [banks, veils]) {
       expect(Math.min(...mask)).toBe(0);
@@ -53,7 +54,7 @@ describe('giant atmosphere', () => {
     let banks = 0;
     let veils = 0;
     let gaps = 0;
-    for (let k = 0; k < decks.length; k += 2) {
+    for (let k = 0; k < decks.length; k += 4) {
       const low = decks[k] ?? 0;
       const high = decks[k + 1] ?? 0;
       if (low >= 128) banks++;
@@ -61,7 +62,7 @@ describe('giant atmosphere', () => {
       if (low === 0 && high === 0) gaps++;
     }
     // Sample the masks before camera projection, opacity and lighting.
-    const samples = decks.length / 2;
+    const samples = decks.length / 4;
     expect(banks / samples).toBeGreaterThan(0.3);
     expect(veils / samples).toBeGreaterThan(0.09);
     expect(banks).toBeGreaterThan(2 * veils);
@@ -72,8 +73,33 @@ describe('giant atmosphere', () => {
     const width = 512;
     const { color, decks } = cloudMap('first-light-v1:giant', width);
     expectContinuousSphere(color, width, 4, 0);
-    expectContinuousSphere(decks, width, 2, 0);
-    expectContinuousSphere(decks, width, 2, 1);
+    expectContinuousSphere(decks, width, 4, 0);
+    expectContinuousSphere(decks, width, 4, 1);
+  });
+
+  it('maps coverage to surface area even beyond the original clipped masks', () => {
+    const width = 512;
+    const { decks, shifts } = cloudMap('first-light-v1:giant', width);
+    for (const [channel, curve] of [shifts.banks, shifts.veil].entries()) {
+      expect(curve).toHaveLength(101);
+      expect(curve.every((v, i) => i === 0 || v >= (curve[i - 1] ?? 0))).toBe(true);
+      for (const percent of [0, 5, 25, 50, 90, 100]) {
+        const shift = curve[percent] ?? NaN;
+        let total = 0;
+        let covered = 0;
+        for (let row = 0; row < width / 2; row++) {
+          const area = Math.sin(((row + 0.5) * 2 * Math.PI) / width);
+          for (let col = 0; col < width; col++) {
+            const k = 4 * (row * width + col) + channel;
+            const mask = (decks[k] ?? 0) / 255;
+            const overflow = ((decks[k + 2] ?? 0) - 128) / overflowScale;
+            total += area;
+            if (mask + overflow + shift >= 0.5) covered += area;
+          }
+        }
+        expect(Math.abs((covered / total) * 100 - percent)).toBeLessThan(1);
+      }
+    }
   });
 });
 

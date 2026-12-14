@@ -5,8 +5,6 @@ import {
   LinearFilter,
   LinearMipmapLinearFilter,
   MeshBasicNodeMaterial,
-  RGFormat,
-  RGBAFormat,
   RepeatWrapping,
   SRGBColorSpace,
   Vector3,
@@ -41,13 +39,9 @@ const incidence = dot(normalWorld, star);
 const view = cameraPosition.sub(positionWorld).normalize();
 const rim = dot(normalWorld, view).clamp().oneMinus();
 
-export function surfaceTexture(
-  bytes: Uint8Array,
-  colorSpace: string = SRGBColorSpace,
-  format: typeof RGFormat | typeof RGBAFormat = RGBAFormat
-) {
-  const width = Math.sqrt(bytes.length / (format === RGFormat ? 1 : 2));
-  const map = new DataTexture(bytes, width, width / 2, format);
+export function surfaceTexture(bytes: Uint8Array, colorSpace: string = SRGBColorSpace) {
+  const width = Math.sqrt(bytes.length / 2);
+  const map = new DataTexture(bytes, width, width / 2);
   map.wrapS = RepeatWrapping;
   map.colorSpace = colorSpace;
   map.generateMipmaps = true;
