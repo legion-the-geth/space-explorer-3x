@@ -5,6 +5,7 @@ import {
   MeshBasicNodeMaterial,
   type Node,
   Vector3,
+  Vector4,
 } from 'three/webgpu';
 import {
   Break,
@@ -31,6 +32,8 @@ import { cycloneAxis, cycloneCore, cycloneEdge } from './oceanWeather';
 const tau = 2 * Math.PI;
 const base = 1.004;
 const eye = new Vector3(...cycloneAxis);
+const stepsPerTurn = 24;
+const shearStep = tau / stepsPerTurn;
 
 // Inverse rotations for sampling the baked map. Spin in the drifting frame
 // so the eye travels with the fronts, even across the longitude seam.
@@ -38,23 +41,53 @@ export function weatherMotion() {
   const sky = new Matrix3();
   const cyclone = new Matrix3();
   const rotation = new Matrix4();
+  const flow = new Vector4(0, 0, 0, 0);
   let drift = 0;
   let spin = 0;
+  let shear = 0;
+  let acceleration = 1;
+
+  // X tracks the full turn of the wall relative to the arms. Between them
+  // Y/Z carry two offsets 15 degrees apart, W fades to the next before wrap.
+  function updateFlow() {
+    if (acceleration === 1) {
+      flow.set(0, 0, 0, 0);
+      return;
+    }
+    const phase = (shear * stepsPerTurn) % 1;
+    flow.set(
+      tau * shear,
+      phase * shearStep,
+      (phase - 1) * shearStep,
+      phase * phase * (3 - 2 * phase)
+    );
+  }
+
+  function setAcceleration(factor: number) {
+    acceleration = factor;
+    updateFlow();
+  }
 
   function advance(seconds: number, speed: number, period: number) {
     drift = (drift + (seconds * speed) / 1200) % 1;
-    if (period > 0) spin = (spin + seconds / period) % 1;
+    if (period > 0) {
+      const turns = seconds / period;
+      spin = (spin + turns) % 1;
+      shear = (shear + turns * (acceleration - 1)) % 1;
+      updateFlow();
+    }
     sky.setFromMatrix4(rotation.makeRotationY(-tau * drift));
     cyclone.setFromMatrix4(rotation.makeRotationAxis(eye, tau * spin));
   }
 
   function reset() {
-    drift = spin = 0;
+    drift = spin = shear = 0;
     sky.identity();
     cyclone.identity();
+    updateFlow();
   }
 
-  return { sky, cyclone, advance, reset };
+  return { sky, cyclone, flow, advance, setAcceleration, reset };
 }
 
 export function oceanClouds(map: DataTexture, direction: Vector3) {
@@ -64,6 +97,7 @@ export function oceanClouds(map: DataTexture, direction: Vector3) {
   const motion = weatherMotion();
   const sky = uniform(motion.sky);
   const cyclone = uniform(motion.cyclone);
+  const flow = uniform(motion.flow);
   const shadows = uniform(1);
   const material = new MeshBasicNodeMaterial({ transparent: true, depthWrite: false });
 
@@ -73,17 +107,39 @@ export function oceanClouds(map: DataTexture, direction: Vector3) {
     return texture(map, vec2(u, v)).level(mip);
   }
 
-  // Blend samples only in the outer arms. Blending angles would wind up
-  // the boundary and snap back on every revolution.
+  // The wall gets the full boost. It falls to zero before the outer arms
+  // meet the drifting sky. Keep this sampling common to all light rays.
+  function innerFlow(n: Node<'vec3'>, alignment: Node<'float'>, mip: Node<'float'>) {
+    const centre = vec3(eye).mul(alignment);
+    const spoke = n.sub(centre);
+    const tangent = vec3(eye).cross(spoke);
+    const radius = length(spoke);
+    function advect(angle: Node<'float'>) {
+      return lookup(centre.add(spoke.mul(angle.cos())).add(tangent.mul(angle.sin())), mip);
+    }
+    const boost = smoothstep(0.055, 0.3, radius).oneMinus();
+    const arms = mix(advect(flow.y.mul(boost)), advect(flow.z.mul(boost)), flow.w).toVar();
+    // Let the wall complete real revolutions without stretching the spiral.
+    If(radius.lessThan(0.135), () => {
+      arms.assign(mix(advect(flow.x), arms, smoothstep(0.047, 0.135, radius)));
+    });
+    return arms;
+  }
+
   function sample(p: Node<'vec3'>, mip: Node<'float'>) {
     const n = sky.mul(p.normalize()).toVar();
     const alignment = dot(n, vec3(eye));
     const field = vec4(0).toVar();
     If(alignment.greaterThan(cycloneEdge), () => {
-      field.assign(lookup(cyclone.mul(n), mip));
-      If(alignment.lessThan(cycloneCore), () => {
-        const weight = smoothstep(cycloneEdge, cycloneCore, alignment);
-        field.assign(mix(lookup(n, mip), field, weight));
+      const rotated = cyclone.mul(n).toVar();
+      If(alignment.greaterThan(cycloneCore).and(flow.x.greaterThan(0)), () => {
+        field.assign(innerFlow(rotated, alignment, mip));
+      }).Else(() => {
+        field.assign(lookup(rotated, mip));
+        If(alignment.lessThan(cycloneCore), () => {
+          const weight = smoothstep(cycloneEdge, cycloneCore, alignment);
+          field.assign(mix(lookup(n, mip), field, weight));
+        });
       });
     }).Else(() => {
       field.assign(lookup(n, mip));

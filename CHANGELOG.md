@@ -10,9 +10,9 @@ Tous les changements notables de ce projet sont documentés dans ce fichier.
 
 ### First Light — 14 décembre 2026
 
-- Sur Nérée, le cyclone tourne autour de son œil en 105 secondes par défaut. Sa rotation et la dérive du ciel se règlent séparément. Les ombres suivent les deux mouvements. Le laboratoire démarre à 20 % de couverture dense et 2 % d’épaisseur maximale.
+- Sur Nérée, les modes **Rigide** et **Différentielle** permettent de comparer le mouvement des nuages. Par défaut, la dérive est à 200 %, les bras tournent en 300 s et le mur de l’œil en 120 s. Deux cases permettent de suspendre séparément la dérive et la rotation. Les ombres suivent les deux mouvements. Le laboratoire démarre à 20 % de couverture dense et 2 % d’épaisseur maximale.
 
-- Les fiches affichent les noms de travail Auréon (géante annelée) et Iska (lune glacée). Le laboratoire présente Nérée (monde océanique). Les désignations FL-01 et les graines restent inchangées.
+- Les fiches affichent les noms validés Auréon (géante annelée) et Iska (lune glacée). Le laboratoire présente Nérée (monde océanique). Les désignations FL-01 et les graines restent inchangées.
 
 - Le [laboratoire océanique](ocean.html) montre une couche de nuages en dérive lente, ses sommets au crépuscule et ses ombres sur l’eau. La couverture, l’épaisseur et la vitesse sont réglables. Le mode **Eau seule** conserve le rendu validé de FL-01 c.
 

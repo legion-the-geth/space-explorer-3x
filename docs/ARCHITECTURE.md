@@ -40,9 +40,13 @@ Pour animer les pentes, le shader applique deux rotations successives dans les p
 
 Le [shader TSL](../src/firstLight/oceanClouds.ts) parcourt une enveloppe sphérique dont la base se situe à 0,4 % du rayon au-dessus de l’eau. La silhouette peut dépasser le disque. Chaque rayon accumule l’opacité sur 12 à 64 pas selon la longueur traversée, avec arrêt anticipé dans les cœurs opaques. Trois sondages vers l’étoile depuis la profondeur moyenne visible approchent les ombres internes. Cinq sondages depuis l’eau atténuent la lumière et le reflet sous les bancs.
 
-**Mouvement du ciel.** Le laboratoire calcule deux matrices de rotation à partir de phases indépendantes. La première ramène les directions dans le repère du ciel en dérive (un tour en 20 minutes à 100 %). La seconde tourne autour de l’axe qui sert à générer la spirale. Le générateur atténue les déformations près de l’œil pour le garder sur cet axe. Le shader interpole les deux lectures de la carte uniquement à la périphérie du cyclone. Ce raccord reste continu au passage d’un tour complet. La couverture dense est calibrée sur la carte initiale et peut varier légèrement dans cette zone.
+**Mouvement du ciel.** Le laboratoire calcule deux matrices de rotation à partir de phases indépendantes. La première ramène les directions dans le repère du ciel en dérive (un tour en 20 minutes à 100 %). La seconde tourne autour de l’axe qui sert à générer la spirale. Le générateur atténue les déformations près de l’œil pour le garder sur cet axe. À la périphérie du cyclone, le shader fond les bras dans la carte du ciel en dérive.
 
-Les rayons de la caméra, l’ombrage interne et les ombres sur l’eau utilisent le même échantillonnage. Régler la période conserve la phase. En mode **Eau seule**, les deux phases du ciel restent figées. La pause, les onglets masqués et la préférence de mouvement réduit suspendent l’animation. Le laboratoire reste hors build.
+**Rotation différentielle.** Le [shader](../src/firstLight/oceanClouds.ts) utilise la période des bras comme référence. Une phase supplémentaire mesure l’avance du mur de l’œil sur les bras. À ×2,5, le mur gagne un tour et demi à chaque tour des bras. Dans les bras intérieurs, deux lectures de la même carte se relaient en fondu sur des intervalles de 15°. La déformation décroît avec la distance à l’axe et s’annule avant le raccord extérieur. Cette approximation préserve la spirale au fil des tours. Pendant le fondu, certains détails peuvent s’adoucir. La couverture dense est calibrée sur la carte initiale.
+
+Le mode rigide et le facteur ×1 utilisent le même chemin sans déformation. Le laboratoire mémorise l’avance relative pendant la comparaison. Les cases de dérive et de rotation suspendent chacune leur mouvement sans changer les réglages.
+
+Les rayons de la caméra, l’ombrage interne et les ombres sur l’eau utilisent le même échantillonnage. Régler la période conserve la phase. En mode **Eau seule**, toutes les phases du ciel restent figées. La pause, les onglets masqués et la préférence de mouvement réduit suspendent l’animation. Le laboratoire reste hors build.
 
 ## Vue d'ensemble du prototype
 

@@ -39,10 +39,32 @@
             <input id="coverage" type="range" min="15" max="40" value="20" />
             <label for="thickness">Épaisseur maximale <output for="thickness"></output></label>
             <input id="thickness" type="range" min="0.5" max="5" step="0.1" value="2" />
-            <label for="speed">Dérive <output for="speed"></output></label>
-            <input id="speed" type="range" min="0" max="200" value="100" />
-            <label for="period">Un tour du cyclone <output for="period"></output></label>
-            <input id="period" type="range" min="0" max="300" step="5" value="105" />
+            <div class="setting">
+              <input id="drift" type="checkbox" checked aria-label="Activer la dérive" />
+              <label for="speed">Dérive</label>
+              <output for="speed"></output>
+            </div>
+            <input id="speed" type="range" min="100" max="400" step="5" value="200" />
+          </fieldset>
+          <fieldset disabled>
+            <legend>Cyclone</legend>
+            <div class="weather" role="group" aria-label="Rotation du cyclone">
+              <button type="button" id="rigid">Rigide</button>
+              <button type="button" id="differential">Différentielle</button>
+            </div>
+            <div class="setting">
+              <input
+                id="spin"
+                type="checkbox"
+                checked
+                aria-label="Activer la rotation du cyclone"
+              />
+              <label for="period">Tour des bras extérieurs</label>
+              <output for="period"></output>
+            </div>
+            <input id="period" type="range" min="120" max="600" step="5" value="300" />
+            <label for="acceleration">Près de l’œil <output for="acceleration"></output></label>
+            <input id="acceleration" type="range" min="1" max="4" step="0.1" value="2.5" />
           </fieldset>
           <details>
             <summary>Réglages de l’eau</summary>
@@ -70,8 +92,8 @@
           </div>
         </form>
         <p>
-          À 0 % de dérive, le cyclone tourne sur place. Tout à gauche, sa rotation s’arrête.
-          L’épaisseur est exprimée en pourcentage du rayon du globe.
+          Décoche la dérive pour voir le cyclone tourner sur place. L’épaisseur est exprimée en
+          pourcentage du rayon du globe.
         </p>
       </aside>
     </main>

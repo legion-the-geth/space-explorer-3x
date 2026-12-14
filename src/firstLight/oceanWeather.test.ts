@@ -75,13 +75,64 @@ describe('ocean cyclone motion', () => {
     expect(motion.sky.equals(weatherMotion().sky)).toBe(true);
   });
 
-  it('resets both phases before the next frame', () => {
+  it('turns the wall in 120 seconds while the outer arms take 300 seconds', () => {
     const motion = weatherMotion();
+    motion.setAcceleration(2.5);
+    for (let i = 1; i <= 20; i++) {
+      motion.advance(30, 2, 300);
+      const outer = east.clone().applyMatrix3(motion.cyclone);
+      const wall = outer.clone().applyAxisAngle(eye, motion.flow.x);
+      expect(outer.distanceTo(east.clone().applyAxisAngle(eye, (i * Math.PI) / 5))).toBeLessThan(
+        1e-12
+      );
+      expect(wall.distanceTo(east.clone().applyAxisAngle(eye, (i * Math.PI) / 2))).toBeLessThan(
+        1e-12
+      );
+    }
+  });
+
+  it('holds the differential phase while stopped or comparing with rigid rotation', () => {
+    const motion = weatherMotion();
+    motion.setAcceleration(4);
+    motion.advance(13, 1, 120);
+    const before = motion.flow.clone();
+    motion.advance(90, 4, 0);
+    expect(motion.flow).toEqual(before);
+    motion.setAcceleration(1);
+    expect(motion.flow.length()).toBe(0);
+    motion.setAcceleration(4);
+    expect(motion.flow).toEqual(before);
+  });
+
+  it('bounds advection and hands off between samples without a jump at each wrap', () => {
+    const motion = weatherMotion();
+    motion.setAcceleration(4);
+    // At 120 s and ×4 the wall gains a full turn every 40 s.
+    const step = 40 / 24;
+    const epsilon = 1e-6;
+    motion.advance(step - epsilon, 0, 120);
+    expect(motion.flow.w).toBeCloseTo(1, 8);
+    expect(motion.flow.z).toBeCloseTo(0, 5);
+    motion.advance(2 * epsilon, 0, 120);
+    expect(motion.flow.w).toBeCloseTo(0, 8);
+    expect(motion.flow.y).toBeCloseTo(0, 5);
+    for (let i = 0; i < 100; i++) {
+      motion.advance(600.25, 4, 120);
+      expect(Math.abs(motion.flow.y)).toBeLessThanOrEqual(Math.PI / 12);
+      expect(Math.abs(motion.flow.z)).toBeLessThanOrEqual(Math.PI / 12);
+    }
+  });
+
+  it('resets all phases before the next frame', () => {
+    const motion = weatherMotion();
+    motion.setAcceleration(2.5);
     motion.advance(71, 2, 90);
     motion.reset();
     const fresh = weatherMotion();
+    fresh.setAcceleration(2.5);
     for (const state of [motion, fresh]) state.advance(15, 1, 105);
     expect(motion.sky).toEqual(fresh.sky);
     expect(motion.cyclone).toEqual(fresh.cyclone);
+    expect(motion.flow).toEqual(fresh.flow);
   });
 });

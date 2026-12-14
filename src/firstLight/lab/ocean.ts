@@ -71,7 +71,7 @@ async function start() {
   const sphere = new SphereGeometry(1, 256, 160);
   const shell = new Mesh(sphere, clouds.material);
   scene.add(new Mesh(sphere, water.material), shell);
-  let speed = 1;
+  let speed = 0;
   let period = 0;
   let playing = !params.has('still') && !reduced.matches;
   let frame = 0;
@@ -136,15 +136,11 @@ async function start() {
     draw();
   }
 
-  const settings = [
-    'currents',
-    'reflection',
-    'shimmer',
-    'coverage',
-    'thickness',
-    'speed',
-    'period',
-  ] as const;
+  const drift = find<HTMLInputElement>('#drift');
+  const spin = find<HTMLInputElement>('#spin');
+  const rigid = find<HTMLButtonElement>('#rigid');
+  const differential = find<HTMLButtonElement>('#differential');
+  let differentialMode = true;
   const modes = form.querySelectorAll<HTMLButtonElement>('[data-weather]');
   function setWeather(mode: string) {
     shell.visible = mode !== 'clear';
@@ -176,32 +172,57 @@ async function start() {
       draw();
     });
   }
+  function slider(
+    name: string,
+    format = (value: number) => value.toLocaleString('fr-FR') + ' %',
+    disabled = false
+  ) {
+    const input = find<HTMLInputElement>('#' + name);
+    const output = find<HTMLOutputElement>('output[for="' + name + '"]');
+    const min = Number(input.min);
+    const value = input.valueAsNumber;
+    input.disabled = disabled;
+    input.style.setProperty('--fill', ((value - min) / (Number(input.max) - min)) * 100 + '%');
+    output.value = format(value);
+    input.setAttribute('aria-valuetext', output.value);
+    return value;
+  }
+
   function adjust() {
-    for (const name of settings) {
-      const input = find<HTMLInputElement>('#' + name);
-      const value = input.valueAsNumber;
-      const min = Number(input.min);
-      input.style.setProperty('--fill', ((value - min) / (Number(input.max) - min)) * 100 + '%');
-      const output = find<HTMLOutputElement>('output[for="' + name + '"]');
-      if (name === 'period') {
-        period = value;
-        output.value = period ? period + ' s' : 'Arrêt';
-        input.setAttribute('aria-valuetext', output.value);
-        continue;
-      }
-      output.value = value.toLocaleString('fr-FR') + ' %';
-      if (name === 'coverage') {
-        const shift = data.weather.shifts[value];
-        if (shift === undefined) throw new RangeError('Invalid cloud coverage');
-        clouds.shift.value = shift;
-      } else if (name === 'thickness') {
-        clouds.thickness.value = value / 100;
-        shell.scale.setScalar(clouds.base + clouds.thickness.value);
-      } else if (name === 'speed') speed = value / 100;
-      else water[name].value = value / 100;
+    for (const name of ['currents', 'reflection', 'shimmer'] as const) {
+      water[name].value = slider(name) / 100;
     }
+    const shift = data.weather.shifts[slider('coverage')];
+    if (shift === undefined) throw new RangeError('Invalid cloud coverage');
+    clouds.shift.value = shift;
+    clouds.thickness.value = slider('thickness') / 100;
+    shell.scale.setScalar(clouds.base + clouds.thickness.value);
+
+    rigid.setAttribute('aria-pressed', String(!differentialMode));
+    differential.setAttribute('aria-pressed', String(differentialMode));
+    const driftRate = slider('speed', (v) => (drift.checked ? v + ' %' : 'Arrêt'), !drift.checked);
+    const outer = slider('period', (v) => (spin.checked ? v + ' s' : 'Arrêt'), !spin.checked);
+    speed = drift.checked ? driftRate / 100 : 0;
+    period = spin.checked ? outer : 0;
+    const acceleration = slider(
+      'acceleration',
+      (value) => {
+        if (!spin.checked) return 'Arrêt';
+        const factor = differentialMode ? value : 1;
+        return '×' + factor.toLocaleString('fr-FR') + ' · ' + Math.round(outer / factor) + ' s';
+      },
+      !differentialMode || !spin.checked
+    );
+    clouds.motion.setAcceleration(differentialMode ? acceleration : 1);
     syncMotion();
     draw();
+  }
+
+  for (const button of [rigid, differential]) {
+    button.addEventListener('click', () => {
+      differentialMode = button === differential;
+      adjust();
+    });
   }
 
   for (const [id, angle] of Object.entries(views)) {
@@ -222,7 +243,11 @@ async function start() {
   form.addEventListener('reset', (event) => {
     // Apply defaults before reading the sliders back into the shader uniforms.
     event.preventDefault();
-    for (const input of form.querySelectorAll('input')) input.value = input.defaultValue;
+    for (const input of form.querySelectorAll('input')) {
+      if (input.type === 'checkbox') input.checked = input.defaultChecked;
+      else input.value = input.defaultValue;
+    }
+    differentialMode = true;
     setScale(defaultScale);
     setWeather('shadows');
     clouds.motion.reset();

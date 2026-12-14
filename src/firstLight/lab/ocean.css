@@ -85,6 +85,7 @@ h1 {
   letter-spacing: -0.035em;
 }
 fieldset {
+  min-width: 0;
   padding: 0;
   border: 0;
   margin: 0 0 24px;
@@ -144,7 +145,21 @@ output {
   color: #f2cfa2;
   font: 14px monospace;
 }
-input {
+.setting {
+  align-items: center;
+  gap: 9px;
+}
+.setting output {
+  margin-left: auto;
+}
+input[type='checkbox'] {
+  margin: 0;
+  width: 16px;
+  height: 16px;
+  accent-color: #83d6e5;
+  cursor: pointer;
+}
+input[type='range'] {
   width: 100%;
   margin: 6px 0 18px;
   appearance: none;
@@ -157,20 +172,51 @@ input {
 input:last-child {
   margin-bottom: 0;
 }
+input:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
 p {
   color: #9eb4c6;
   font-size: 14px;
   margin: 20px 0 0;
 }
-@media (min-width: 761px) and (max-height: 850px) {
+@media (min-width: 761px) and (max-height: 1020px) {
   aside {
     padding-block: 18px;
   }
   h1,
   fieldset,
-  .weather,
-  input {
+  .weather {
     margin-bottom: 12px;
+  }
+  input[type='range'] {
+    display: block;
+    margin: 3px 0 9px;
+  }
+  input:last-child {
+    margin-bottom: 0;
+  }
+  legend {
+    margin-bottom: 7px;
+  }
+  p {
+    margin-top: 12px;
+  }
+}
+@media (min-width: 761px) and (max-height: 820px) {
+  h1 {
+    font-size: 26px;
+    margin: 0 0 8px;
+  }
+  summary,
+  button {
+    padding-block: 7px;
+  }
+  .weather,
+  details,
+  summary {
+    margin-bottom: 10px;
   }
 }
 @media (max-width: 760px) {
