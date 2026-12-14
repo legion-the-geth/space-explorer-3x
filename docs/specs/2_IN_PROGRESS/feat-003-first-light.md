@@ -233,6 +233,14 @@ Matthieu apprécie l’aspect cotonneux de `2220ae7`. Les [réglages](../../../s
 - [x] Vérifier les changements de couleur en pause, les deux restaurations et trois allers-retours sur la lune. Sous Chromium et SwiftShader à 1 440 × 810, la réinitialisation complète retrouve les pixels de départ en WebGPU, WebGL 2 forcé et repli automatique. En WebGL 2 forcé, l’ouverture est aussi identique à la capture antérieure aux sélecteurs. Les 30 tests, le lint et le build passent.
 - [x] Vérifier les extrêmes, la remise à zéro et le mode pause. Sur le build sous Chromium 160 et SwiftShader à 1 600 × 900, les deux opacités nulles donnent le mode **Base** au pixel près. Le retour aux réglages de départ est également identique en WebGPU, WebGL 2 forcé et repli automatique. La couverture maximale conserve le relief. Les 29 tests, le lint et le build passent. Les performances sur GPU physique restent à mesurer.
 
+#### Référence visuelle et prochaine observation
+
+- [x] Le 14 décembre 2026, Matthieu retient la géante annelée et sa lune E ×2 comme première référence visuelle de First Light. Le [panneau de réglage](../../../src/firstLight/CloudPanel.svelte) de `276fc6a` conserve le profil initial au démarrage et à la réinitialisation.
+- [x] Conserver les [deux palettes au voile sombre et la variante ajustée](../../RENDU_ASTRAL.md#un-voile-sombre-sur-des-bancs-colorés). Les deux premières ont été rejouées en WebGL 2 forcé sous trois angles à phase fixe. Matthieu a essayé et apprécié les trois dans la scène interactive.
+- [ ] Prochaine observation en phase 2, le [monde océanique](../../RENDU_ASTRAL.md#océans) de D1. Comparer les deux intensités de D4 sur le même monde. Vérifier la lisibilité des volutes bleues, le déplacement du reflet stellaire avec la caméra et l’ombre des nuages sur l’eau. Les plages de réglage restent à déterminer pour ce milieu.
+
+Le choix du cadrage initial, la revue des cinq astres et la mesure sur GPU cible restent ouverts. La validation de ce premier ensemble permet de poursuivre la phase 2.
+
 **Bilan de complétion** — À renseigner après réalisation.
 
 ### Phase 3 — Épreuve visuelle et technique

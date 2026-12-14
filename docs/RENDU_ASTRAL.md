@@ -141,7 +141,23 @@ Le 1 fait ressortir les crêtes claires. Le 2 garde des bancs denses et des trou
 
 **Palette des nuages.** Le [shader](../src/firstLight/clouds.ts) interpole les tons chauds (`#F8D3AC`) et froids (`#4DACC4`) des bancs selon la dominante bleue locale. Avant le relief et les ombres, les bancs combinent 58 % de cette teinte et 42 % de la couleur du fond en RVB linéaire. Le **Voile haut** possède une teinte unique, crème (`#FFF2DE`) par défaut. Les codes sRGB affichés sont arrondis. **Palette d’origine** restaure les valeurs linéaires exactes des trois teintes sans modifier les curseurs.
 
-Sur le réglage 3, comparer le crème, l’ocre (`#DEA65C`) et le bleu ardoise (`#7894B2`) en changeant seulement le voile. Le bleu ardoise fait ressortir les trouées bleu pétrole et les liserés orangés. L’ocre rapproche le voile des bandes caramel. Le choix reste ouvert pour chaque atmosphère.
+Sur le réglage 3, le bleu ardoise (`#7894B2`) fait ressortir les trouées bleu pétrole et les liserés orangés. L’ocre (`#DEA65C`) rapproche le voile des bandes caramel. Matthieu apprécie les deux essais et penche pour l’ocre.
+
+#### Un voile sombre sur des bancs colorés
+
+Le 14 décembre 2026, Matthieu a essayé deux palettes avec le même voile sombre (`#241F31`), puis une variante de la première. Les trois essais gardent les bancs entre **0,3 et 2 %** du rayon visuel et le voile entre **2,5 et 5 %**. Dans les deux dernières colonnes, chaque paire indique **opacité maximale / couverture dense**. La numérotation de ces palettes est indépendante des trois profils précédents.
+
+| Palette | Bancs chauds | Bancs froids | Bancs bas | Voile haut |
+|---|---|---|---|---|
+| 1 | `#A51D2D` | `#57E389` | 95 % / 20 % | 95 % / 16 % |
+| 2 | `#F66151` | `#8FF0A4` | 100 % / 70 % | 50 % / 70 % |
+| 1 ajustée | `#A51D2D` | `#57E389` | 95 % / 35 % | 75 % / 30 % |
+
+- **Palette 1.** Les rares filaments sombres soulignent les crêtes. Le vert clair se mêle au bleu des bandes et laisse apparaître plusieurs nuances de turquoise.
+- **Palette 2.** Le voile étendu atténue les rouges et les verts, avec des percées plus vives. Même à 100 % d’opacité maximale, seuls les cœurs denses des bancs atteignent ce plafond. Leur teinte inclut toujours une part du fond.
+- **Palette 1 ajustée.** Matthieu apprécie aussi ce compromis. À couleurs et altitudes fixes, étendre les deux couches et rendre le voile plus transparent permet de comparer le relief aux deux autres essais. Le profil de démarrage reste inchangé.
+
+**À retenir pour la génération.** Autoriser une couche supérieure plus sombre que les bancs. Une même couleur peut dessiner des filaments très contrastés ou atténuer toute une région selon le couple couverture et opacité. La teinte du voile et son ombre portée sont deux effets distincts. Pour les départager, passer de **Couches** à **Ombres** à vents figés. Comparer ensuite le gros plan, le disque entier et l’ouverture avec la lune. Pour retrouver un essai, conserver ensemble la graine, les trois couleurs, les huit curseurs et les conditions de vue. Des préréglages et des liens partageables restent une piste pour le panneau.
 
 **Génération future.** Retenir les bornes du panneau comme enveloppe d’exploration initiale. L’opacité et la couverture vont de 0 à 100 %, les altitudes de 0 à 8 % du rayon visuel. Garder les quatre altitudes ordonnées, avec un écart minimal de 0,1 point. À partir des propriétés de chaque monde, choisir des plages compatibles avec sa composition, ses motifs et ses couleurs, puis faire varier les paramètres ensemble à partir de la graine. Éprouver ces combinaisons sous plusieurs éclairages avant de fixer leur fréquence. Sur un monde océanique, vérifier aussi ce qui reste visible des courants et du reflet stellaire.
 
