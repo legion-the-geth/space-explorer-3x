@@ -10,6 +10,8 @@ Tous les changements notables de ce projet sont documentés dans ce fichier.
 
 ### First Light — 14 décembre 2026
 
+- Les fiches affichent les noms de travail Auréon (géante annelée) et Iska (lune glacée). Le laboratoire présente Nérée (monde océanique). Les désignations FL-01 et les graines restent inchangées.
+
 - Le [laboratoire océanique](ocean.html) montre une couche de nuages en dérive lente, ses sommets au crépuscule et ses ombres sur l’eau. La couverture, l’épaisseur et la vitesse sont réglables. Le mode **Eau seule** conserve le rendu validé de FL-01 c.
 
 - Le reflet océanique garde une forme plus stable pendant le scintillement. Le laboratoire démarre désormais en ×4, avec les courants à 15 %, le reflet à 50 % et le scintillement à 150 %.

@@ -23,7 +23,7 @@ npm ci
 npm run dev
 ```
 
-**First Light** — Ouvrir [la géante et sa lune](http://localhost:5173/first-light.html). Glisser avec le bouton gauche pour tourner autour de la cible et utiliser la molette pour régler la distance. Choisir la géante ou la lune avec les boutons, à la souris ou avec Tab puis Entrée. La flèche circulaire réinitialise la caméra. H masque ou réaffiche l’interface. Échap réaffiche les commandes, ferme les réglages des nuages ou revient au cadrage initial de la géante.
+**First Light** — Ouvrir [Auréon et sa lune Iska](http://localhost:5173/first-light.html). Glisser avec le bouton gauche pour tourner autour de la cible et utiliser la molette pour régler la distance. Choisir la géante ou la lune avec les boutons, à la souris ou avec Tab puis Entrée. La flèche circulaire réinitialise la caméra. H masque ou réaffiche l’interface. Échap réaffiche les commandes, ferme les réglages des nuages ou revient au cadrage initial de la géante.
 
 Sur la géante, **Pause** fige les vents. Comparer **Base** (bandes et vortex), **Couches** (bancs et filaments en altitude) et **Ombres** (projection de leurs ombres). **Animer** reprend au même instant. La [vue figée](http://localhost:5173/first-light.html?still) et la préférence système de réduction des mouvements démarrent en pause.
 
@@ -35,7 +35,7 @@ Choisir **Lune** et tourner doucement autour de la frontière entre jour et nuit
 
 **[Laboratoire des glaces](http://localhost:5173/glaces.html?mode=C)** — Avec `npm run dev`, comparer la glace initiale (A), les blocs polis (B), la glace fissurée (C), la glace mixte (D) et les plaques planes (E). La caméra reste en place. Changer de graine pour générer une autre surface. Sur [E ×2](http://localhost:5173/glaces.html?mode=E&factor=2), seules les faces du maillage délimitent les plaques. Les boutons ×2, ×6, ×8 et ×12 règlent leur surface moyenne par rapport à B. Le laboratoire reste en dehors du build du jeu.
 
-**[Laboratoire océanique](http://localhost:5173/ocean.html)** — En développement, observer FL-01 c en **Jour**, **Rasant** et **Croissant**. Glisser pour tourner, zoomer à la molette. En [pause](http://localhost:5173/ocean.html?still), alterner entre **Eau seule**, **Nuages** et **Ombres**. Les deux derniers modes montrent la même couche, avec ses ombres sur l’eau dans le troisième. Régler la couverture dense de 15 à 40 % et l’épaisseur maximale de 0,5 à 5 % du rayon visuel. À 0 % de dérive, les nuages restent fixes pendant que l’eau scintille.
+**[Laboratoire océanique](http://localhost:5173/ocean.html)** — En développement, observer Nérée (FL-01 c) en **Jour**, **Rasant** et **Croissant**. Glisser pour tourner, zoomer à la molette. En [pause](http://localhost:5173/ocean.html?still), alterner entre **Eau seule**, **Nuages** et **Ombres**. Les deux derniers modes montrent la même couche, avec ses ombres sur l’eau dans le troisième. Régler la couverture dense de 15 à 40 % et l’épaisseur maximale de 0,5 à 5 % du rayon visuel. À 0 % de dérive, les nuages restent fixes pendant que l’eau scintille.
 
 Déplier **Réglages de l’eau** pour isoler les courants (reflet à 0 %), lisser le reflet (scintillement à 0 %) ou comparer les éclats ×1, ×2 et ×4. **Réinitialiser** conserve la caméra et restaure les phases et réglages initiaux. L’eau reprend le profil validé à 15 % de contraste, 50 % de reflet et 150 % de scintillement en ×4. Les nuages reviennent à 24 % de couverture, 3,5 % d’épaisseur, 100 % de dérive et leurs ombres portées. [Forcer WebGL 2](http://localhost:5173/ocean.html?webgl&still).
 

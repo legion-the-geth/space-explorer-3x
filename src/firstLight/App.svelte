@@ -29,7 +29,8 @@
   let target = $state<Target>('giant');
   const { giant, ice } = firstLight.bodies;
   const targets: Target[] = ['giant', 'ice'];
-  const names = { giant: 'Géante annelée', ice: 'Lune glacée' };
+  const names = { giant: 'Auréon', ice: 'Iska' };
+  const kinds = { giant: 'Géante annelée', ice: 'Lune glacée' };
   const labels = { giant: 'FL-01 d', ice: 'FL-01 d I' };
   let body = $derived(firstLight.bodies[target]);
   let measurements = $derived(measurementsFor(target));
@@ -136,10 +137,10 @@
       <aside aria-live="polite">
         <div class="eyebrow"><span></span> Système d’arrivée</div>
         <h1>{names[target]}</h1>
-        <div class="code">{labels[target]}</div>
+        <div class="code">{labels[target]} · {kinds[target]}</div>
         <dl>
           <dt>Corps parent</dt>
-          <dd>{target === 'giant' ? 'Étoile FL-01' : labels.giant}</dd>
+          <dd>{target === 'giant' ? 'Étoile FL-01' : names.giant}</dd>
           <dt>Distance</dt>
           <dd>
             {target === 'giant'
