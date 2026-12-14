@@ -14,6 +14,7 @@ import {
   dot,
   length,
   mix,
+  modelWorldMatrix,
   normalWorld,
   positionWorld,
   smoothstep,
@@ -37,11 +38,11 @@ const incidence = dot(normalWorld, star);
 const view = cameraPosition.sub(positionWorld).normalize();
 const rim = dot(normalWorld, view).clamp().oneMinus();
 
-export function surfaceTexture(bytes: Uint8Array) {
+export function surfaceTexture(bytes: Uint8Array, colorSpace: string = SRGBColorSpace) {
   const width = Math.sqrt(bytes.length / 2);
   const map = new DataTexture(bytes, width, width / 2);
   map.wrapS = RepeatWrapping;
-  map.colorSpace = SRGBColorSpace;
+  map.colorSpace = colorSpace;
   map.generateMipmaps = true;
   map.minFilter = LinearMipmapLinearFilter;
   map.magFilter = LinearFilter;
@@ -83,16 +84,38 @@ export function giantMaterial(map: DataTexture) {
   return material;
 }
 
-export function iceMaterial(map: DataTexture) {
+export function iceMaterial(map: DataTexture, detailMap: DataTexture) {
   const material = new MeshBasicNodeMaterial();
-  const ice = texture(map);
-  const day = smoothstep(-0.065, 0.52, incidence);
-  const light = vec3(0.007, 0.017, 0.055).add(vec3(1.43, 1.25, 1.1).mul(day));
+  // UV derivatives diverge at the poles. Estimate a pixel's angular footprint
+  // on the smooth sphere instead, and filter both maps at the same scale.
+  const footprint = length(normalWorld.dFdx()).max(length(normalWorld.dFdy()));
+  const mip = footprint
+    .mul(map.image.width / (2 * Math.PI))
+    .max(1)
+    .log2();
+  const ice = texture(map).level(mip);
+  const detail = texture(detailMap).level(mip);
+  const normal = detail.rgb.mul(2).sub(1).transformDirection(modelWorldMatrix);
+  const roughness = detail.a;
+  // Keep the horizon of the parent sphere even where a ridge faces the star.
+  const horizon = smoothstep(-0.075, 0.13, incidence);
+  const day = smoothstep(-0.16, 0.67, dot(normal, star)).mul(horizon);
+  const twilight = vec3(0.08, 0.105, 0.19).mul(smoothstep(-0.18, 0.27, incidence));
+  const light = vec3(0.007, 0.017, 0.055)
+    .add(twilight)
+    .add(vec3(1.36, 1.19, 1.02).mul(day));
+  const halfVector = view.add(star).normalize();
+  const gloss = roughness.oneMinus();
+  const highlight = dot(normal, halfVector)
+    .clamp()
+    .pow(gloss.pow(3).mul(420).add(12))
+    .mul(gloss.pow(2).mul(1.35).add(0.07))
+    .mul(day);
   const glow = vec3(0.005, 0.43, 0.61)
     .mul(ice.a)
     .mul(smoothstep(-0.9, 0.05, incidence));
   const reflected = vec3(0.018, 0.061, 0.15).mul(rim.pow(3));
-  material.colorNode = ice.rgb.mul(light).add(glow).add(reflected);
+  material.colorNode = ice.rgb.mul(light.add(highlight)).add(glow).add(reflected);
   return material;
 }
 

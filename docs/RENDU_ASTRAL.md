@@ -29,6 +29,8 @@ Donner à chaque famille de structures une cause et une échelle. Les continents
 
 Une carte de normales modifie la réaction de la surface à la lumière en conservant la silhouette du maillage. Le déplacement des sommets ne se justifie que si sa contribution est visible à l’échelle choisie. Sur la lune, les bords des plaques, les normales et le masque de lueur doivent rester alignés.
 
+**Essai du 14 décembre 2026.** La [lune de First Light](ARCHITECTURE.md#essai-first-light) utilise ce relief sans déplacement des sommets. Deux précautions ressortent des captures. Les distances et les pentes se calculent sur la sphère, y compris au passage d’un pôle. Le filtrage doit aussi tenir compte de la convergence des méridiens, sinon un flou radial subsiste. Un espacement minimal entre les centres de plaques évite que la lueur turquoise s’étale sur une facette entière.
+
 ### Océans
 
 Une mer peu profonde sur un plateau continental doit pouvoir se distinguer des abysses. Les mondes froids peuvent porter des glaces flottantes et une banquise. Réserver les teintes turquoise tropicales aux milieux qui s’y prêtent. La [loupe procédurale](PROJECT.md#direction-artistique) peut accentuer les courants ou certains bancs nuageux sans changer la mesure du rayon.

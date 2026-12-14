@@ -25,7 +25,7 @@ npm run dev
 
 **First Light** — Ouvrir [la géante et sa lune](http://localhost:5173/first-light.html). Glisser avec le bouton gauche pour tourner autour de la cible et utiliser la molette pour régler la distance. Choisir la géante ou la lune avec les boutons, à la souris ou avec Tab puis Entrée. La flèche circulaire réinitialise la caméra. H masque ou réaffiche l’interface. Échap réaffiche les commandes ou revient au cadrage initial de la géante.
 
-Le moteur actif apparaît en haut à droite. [Forcer WebGL 2](http://localhost:5173/first-light.html?webgl) permet de comparer le rendu ou de réessayer après un échec WebGPU. Les textures sont calculées sur place au chargement.
+Choisir **Lune** et tourner doucement autour de la frontière entre jour et nuit pour observer les reflets sur les arêtes de glace et la lueur turquoise des fractures. Le moteur actif apparaît en haut à droite. [Forcer WebGL 2](http://localhost:5173/first-light.html?webgl) permet de comparer le rendu ou de réessayer après un échec WebGPU. Les textures sont calculées sur place au chargement.
 
 **Prototype PixiJS** — Ouvrir http://localhost:5173. Utiliser la molette pour zoomer, le bouton milieu ou Espace + glisser pour se déplacer, le clic gauche pour examiner une étoile et Échap pour revenir.
 

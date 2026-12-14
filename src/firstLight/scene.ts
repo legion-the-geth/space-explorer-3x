@@ -1,5 +1,6 @@
 import {
   Mesh,
+  NoColorSpace,
   PerspectiveCamera,
   RingGeometry,
   Scene,
@@ -9,6 +10,7 @@ import {
 } from 'three/webgpu';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { firstLight, surfaceInputs } from '../simulation/firstLight';
+import type { iceMap } from './surfaces';
 import { initialCamera, moonDistance, moonRadius } from './geometry';
 import {
   giantMaterial,
@@ -95,14 +97,16 @@ export function observe(
   }
 
   async function start() {
-    const textures = new Promise<{ clouds: Uint8Array; ice: Uint8Array }>((resolve, reject) => {
-      worker.onmessage = ({ data }) => resolve(data);
-      worker.onerror = reject;
-      worker.postMessage({
-        giant: surfaceInputs(firstLight.bodies, 'giant').surfaceSeed,
-        ice: surfaceInputs(firstLight.bodies, 'ice').surfaceSeed,
-      });
-    });
+    const textures = new Promise<{ clouds: Uint8Array; ice: ReturnType<typeof iceMap> }>(
+      (resolve, reject) => {
+        worker.onmessage = ({ data }) => resolve(data);
+        worker.onerror = reject;
+        worker.postMessage({
+          giant: surfaceInputs(firstLight.bodies, 'giant').surfaceSeed,
+          ice: surfaceInputs(firstLight.bodies, 'ice').surfaceSeed,
+        });
+      }
+    );
     const [, maps] = await Promise.all([renderer.init(), textures]);
     worker.terminate();
     if (disposed) return;
@@ -125,11 +129,12 @@ export function observe(
           : 'WebGL 2 · repli';
     console.info('First Light', backend);
     const cloudMap = surfaceTexture(maps.clouds);
-    const iceMap = surfaceTexture(maps.ice);
+    const iceColor = surfaceTexture(maps.ice.color);
+    const iceDetail = surfaceTexture(maps.ice.detail, NoColorSpace);
     const sphere = new SphereGeometry(1, 192, 128);
     const giant = new Mesh(sphere, giantMaterial(cloudMap));
     giant.rotation.set(inclination, 0, tilt, 'ZXY');
-    const ice = new Mesh(sphere, iceMaterial(iceMap));
+    const ice = new Mesh(sphere, iceMaterial(iceColor, iceDetail));
     ice.scale.setScalar(moonRadius);
     ice.position.z = moonDistance;
     const rings = new Mesh(new RingGeometry(inner, outer, 512), ringMaterial());
@@ -142,7 +147,8 @@ export function observe(
       ice.material,
       rings.material,
       cloudMap,
-      iceMap
+      iceColor,
+      iceDetail
     );
     focus(active);
     resize();

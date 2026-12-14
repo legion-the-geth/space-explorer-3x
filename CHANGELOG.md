@@ -8,6 +8,10 @@ Tous les changements notables de ce projet sont documentés dans ce fichier.
 
 - [#14](https://github.com/legion-the-geth/space-explorer-3x/issues/14) — Migration de la configuration ESLint 9, correction des erreurs TypeScript et test de reproductibilité des étoiles du prototype.
 
+### First Light — 14 décembre 2026
+
+- [#1](https://github.com/legion-the-geth/space-explorer-3x/issues/1) — Les plaques de la lune glacée gardent leur forme aux pôles. La lumière accroche les arêtes et se reflète différemment sur la glace polie et le givre. Les fractures turquoise suivent le relief.
+
 ### First Light — 13 décembre 2026
 
 - [#1](https://github.com/legion-the-geth/space-explorer-3x/issues/1) — Premier gros plan interactif sur `/first-light.html` avec Three.js r187, TSL et Svelte 5. Géante annelée et lune glacée, fiches scientifiques, choix de cible, rotation et zoom. Le prototype PixiJS reste sur `/`.

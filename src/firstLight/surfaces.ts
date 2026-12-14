@@ -1,4 +1,5 @@
 import { SeededRandom } from '../game/generation/SeededRandom';
+export { iceMap } from './ice';
 
 // Periodic value noise. Each octave wraps at the same meridian.
 function noiseField(random: SeededRandom) {
@@ -72,61 +73,6 @@ export function cloudMap(seed: string, width: number) {
       data[k + 1] = 62 + 113 * light + 68 * cream - blue * (9 + 32 * cream);
       data[k + 2] = 29 + 55 * light + 132 * cream + blue * (33 + 14 * light);
       data[k + 3] = 255;
-    }
-  }
-  return new Uint8Array(data.buffer);
-}
-
-// The two closest jittered cells define a plate and the distance to its edge.
-export function iceMap(seed: string, width: number) {
-  const rng = new SeededRandom(seed);
-  const noise = noiseField(rng);
-  const height = width / 2;
-  const data = new Uint8ClampedArray(width * height * 4);
-  const count = 32;
-  const cells = Array.from({ length: count ** 2 }, () => ({
-    x: rng.range(0.06, 0.94),
-    y: rng.range(0.06, 0.94),
-    tone: rng.random(),
-  }));
-  for (let j = 0; j < height; j++) {
-    for (let i = 0; i < width; i++) {
-      const u = ((i + 0.5) * count) / width;
-      const v = ((j + 0.5) * count) / width;
-      const fine = noise(u * 16, v * 16, count * 16);
-      const offset = noise(u * 4, v * 4, count * 4) * 0.058 + fine * 0.018;
-      const x = u + offset;
-      const y = v + 0.12 * noise(u * 2, v * 2, count * 2) - offset;
-      let first = Infinity;
-      let second = Infinity;
-      let tone = 0;
-      let slope = 0;
-      for (let cy = Math.floor(y) - 1; cy <= Math.floor(y) + 1; cy++) {
-        for (let cx = Math.floor(x) - 1; cx <= Math.floor(x) + 1; cx++) {
-          const cell = cells[(cx & 31) + (cy & 31) * count];
-          if (!cell) continue;
-          const dx = x - cx - cell.x;
-          const dy = y - cy - cell.y;
-          const distance = dx * dx + dy * dy;
-          if (distance < first) {
-            second = first;
-            first = distance;
-            tone = cell.tone;
-            slope = dx * (tone - 0.5) + dy * (cell.x - 0.5);
-          } else second = Math.min(second, distance);
-        }
-      }
-      const edge = Math.sqrt(second) - Math.sqrt(first);
-      const crack = Math.exp(-edge * 51);
-      const ridge = Math.exp(-Math.abs(edge - 0.05) * 55);
-      const value =
-        (0.53 + 0.46 * tone + 0.38 * slope + 0.03 * fine + 0.22 * ridge) * (1 - 0.82 * crack);
-      const k = (j * width + i) * 4;
-      data[k] = 220 * value;
-      data[k + 1] = 239 * value;
-      data[k + 2] = 255 * value;
-      data[k + 3] =
-        255 * (crack + 0.13 * Math.exp(-edge * 7)) * clamp(0.14 + noise(u * 0.5, v * 0.5, 16));
     }
   }
   return new Uint8Array(data.buffer);

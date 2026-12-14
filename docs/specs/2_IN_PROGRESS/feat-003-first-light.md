@@ -163,11 +163,19 @@ Le 13 décembre 2026, Matthieu a manipulé la scène de `ee5386f`. Il retrouve l
 **Reprise proposée le 14 décembre 2026** — Commencer par la projection, puis éprouver la glace avant de généraliser la méthode. Ces essais guident l’itération visuelle. Le choix technique et le zoom par défaut restent à valider sur captures.
 
 - [ ] **Pôles.** Comparer les deux pôles, l’équateur et la couture à graine et caméra fixes sur les deux corps. Essayer de calculer les motifs à partir des directions XYZ locales sur la sphère, avec bruit 3D pour les turbulences et distances sphériques ou 3D pour les cellules de glace. Conserver les bandes liées à la latitude. Vérifier la continuité et la taille des motifs lors de la rotation et après rechargement. Comparer le coût de génération dans le worker. La projection triplanaire ou les faces d’un cube restent des alternatives.
-- [ ] **Lune.** Utiliser les mêmes frontières de plaques pour dériver hauteurs, normales et rugosité. Comparer sous lumière rasante les arêtes, les creux et le reflet de la glace polie ou givrée. Préserver la faible émission turquoise et l’ombre indigo. Évaluer le déplacement des sommets seulement si la silhouette le justifie.
+- [x] **Lune.** Utiliser les mêmes frontières de plaques pour dériver hauteurs, normales et rugosité. Comparer sous lumière rasante les arêtes, les creux et le reflet de la glace polie ou givrée. Préserver la faible émission turquoise et l’ombre indigo. Évaluer le déplacement des sommets seulement si la silhouette le justifie.
 - [ ] **Géante.** Essayer plusieurs altitudes de nuages et leurs ombres, puis des vitesses différentielles et des filaments autour du vortex. Garder les anneaux fins et les ombres réciproques. Vérifier une image figée et le mouvement réduit.
 - [ ] **Cadrage et lumière.** Comparer le cadrage initial à une vue légèrement reculée, avec et sans fiche. Préserver le croissant, le halo, l’espace sombre et la lisibilité de la lune. Vérifier le retour au cadrage retenu et la cohérence entre WebGPU et WebGL 2.
 
 Pour reprendre sur `feat-003-first-light`, voir le [démarrage rapide](../../../README.md#-démarrage-rapide). Les captures de travail de `ee5386f` sont locales et hors Git dans `captures.local/` (`first-light.png`, `first-light-clean.png`, `first-light-ice.png`, `webgl-clean.png`). Elles servent de point de comparaison avec le rendu suivant. Les illustrations de référence restent séparées dans `concepts.local/`.
+
+#### Relief de la lune — 14 décembre 2026
+
+La [glace](../../../src/firstLight/ice.ts) combine plaques sphériques, hauteur des arêtes, occlusion locale des fractures et givre. Le [matériau](../../../src/firstLight/materials.ts) utilise une normale par texel et module la largeur et l’intensité du reflet selon la rugosité. Le croissant conserve un bord circulaire. La revue artistique de cette variante reste ouverte.
+
+- Les captures locales `before-*` et `sculpt-*` comparent sept cadrages en WebGL 2 forcé avec la même graine et le même éclairage. Avec Vite, ouvrir `/captures.local/lune.html` sur le poste de développement. Les plaques ont changé de place avec la redistribution sphérique. Les deux pôles ont perdu leur motif radial. Le raccord, le plein jour, les fractures et le croissant ont été examinés. La case **Pôles** reste ouverte pour la géante.
+- Dans un Web Worker de Chromium 160 sur dev-workstation, cinq générations alternées de la lune seule donnent une médiane de 254 ms pour la texture de 1 536 × 768 et de 719 ms pour les deux textures de 2 048 × 1 024. Cette mesure exclut le transfert, le rendu et la génération de la géante.
+- Les 17 tests passent, dont la continuité polaire et méridienne, les normales, la plage de rugosité et l’alignement des fortes émissions avec les creux. Build et lint validés. Chromium 160 sous SwiftShader affiche la scène en WebGPU, WebGL 2 forcé et repli automatique. Firefox 162 sans affichage signale toujours l’indisponibilité des moteurs. Les performances sur GPU physique restent à mesurer.
 
 **Bilan de complétion** — À renseigner après réalisation.
 
