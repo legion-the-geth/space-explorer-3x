@@ -1,7 +1,12 @@
 import { oceanMap, slopeVolume } from '../ocean';
+import { weatherMap } from '../oceanWeather';
 
 self.onmessage = ({ data: seed }: MessageEvent<string>) => {
   const map = oceanMap(seed, 2048);
   const slopes = slopeVolume(seed);
-  self.postMessage({ map, slopes }, { transfer: [map.buffer, slopes.buffer] });
+  const weather = weatherMap(seed, 2048);
+  self.postMessage(
+    { map, slopes, weather },
+    { transfer: [map.buffer, slopes.buffer, weather.bytes.buffer] }
+  );
 };

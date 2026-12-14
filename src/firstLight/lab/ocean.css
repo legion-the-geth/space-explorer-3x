@@ -98,6 +98,17 @@ form div {
   display: flex;
   gap: 6px;
 }
+.weather,
+details,
+summary {
+  margin-bottom: 16px;
+}
+summary {
+  cursor: pointer;
+  color: #a4edf6;
+  border-block: 1px solid #233a4c;
+  padding-block: 10px;
+}
 button {
   background: transparent;
   color: #d7e5ed;

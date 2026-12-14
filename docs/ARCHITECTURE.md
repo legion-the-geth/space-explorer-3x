@@ -30,11 +30,17 @@ E garde les longues fractures de C et neutralise les contributions des petites p
 
 Vite sert [ocean.html](../ocean.html) uniquement en développement. Le [worker](../src/firstLight/lab/ocean.worker.ts) reçoit la graine de surface de la fixture. Le [générateur](../src/firstLight/ocean.ts) déforme un champ de bruit 3D autour d’axes locaux sur la sphère. La texture linéaire de 2 048 × 1 024 contient le motif des courants dans le canal rouge et trois échantillons de pente dans les autres canaux.
 
-Le [matériau TSL](../src/firstLight/oceanMaterial.ts) colore les courants de l’indigo au bleu pétrole. La normale lisse du globe porte le jour et la nuit. Une normale perturbée anime le reflet de l’étoile. La caméra tourne dans un repère local à éclairage fixe. La boucle s’arrête en pause, quand le reflet ou le scintillement est nul, dans un onglet masqué et en mouvement réduit. Aucun calcul de dynamique des fluides ne fait avancer la simulation.
+Le [matériau TSL](../src/firstLight/oceanMaterial.ts) colore les courants de l’indigo au bleu pétrole. La normale lisse du globe porte le jour et la nuit. Une normale perturbée anime le reflet de l’étoile. La caméra tourne dans un repère local à éclairage fixe. Aucun calcul de dynamique des fluides ne fait avancer la simulation.
 
 À ×1, les pentes proviennent de la carte d’origine. Pour ×2 et ×4, le worker produit une texture 3D RGBA de 64³ texels (1 Mio), échantillonnée dans le repère local de la sphère avec répétition et filtrage linéaire. De ×2 à ×4, la fréquence spatiale double. Le shader atténue les détails fins selon la surface couverte par un pixel. Le changement de finesse conserve le maillage, la carte des courants et la phase.
 
 Pour animer les pentes, le shader applique deux rotations successives dans les plans XY et YZ. La seconde utilise la composante Y issue de la première. La longueur de chaque perturbation reste constante tandis que sa direction change. Le reflet conserve ainsi une étendue plus stable à caméra fixe.
+
+**Nuages océaniques.** Le [générateur](../src/firstLight/oceanWeather.ts) calcule dans le worker une carte linéaire de 2 048 × 1 024, soit 8 Mio avant mipmaps. Le rouge code les formations, le vert le relief local et les deux derniers canaux les détails des crêtes. L’histogramme pondéré par latitude de la géante sert aussi à régler la fraction du globe où le masque décalé atteint 0,5. Cette fraction est indépendante de la projection et de l’épaisseur.
+
+Le [shader TSL](../src/firstLight/oceanClouds.ts) parcourt une enveloppe sphérique dont la base se situe à 0,4 % du rayon au-dessus de l’eau. La silhouette peut dépasser le disque. Chaque rayon accumule l’opacité sur 12 à 64 pas selon la longueur traversée, avec arrêt anticipé dans les cœurs opaques. Trois sondages vers l’étoile depuis la profondeur moyenne visible approchent les ombres internes. Cinq sondages depuis l’eau atténuent la lumière et le reflet sous les bancs.
+
+La dérive déplace la longitude de toutes les lectures de la même quantité. À 100 %, elle fait un tour en 20 minutes de lecture visible des nuages. L’animation continue tant que le scintillement ou la dérive est actif, sous réserve de la pause, de la visibilité de l’onglet et de la préférence de mouvement réduit. Le laboratoire reste hors build.
 
 ## Vue d'ensemble du prototype
 

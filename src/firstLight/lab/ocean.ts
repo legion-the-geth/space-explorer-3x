@@ -15,6 +15,8 @@ import { firstLight, surfaceInputs } from '../../simulation/firstLight';
 import { surfaceTexture } from '../materials';
 import { slopeSize } from '../ocean';
 import { oceanMaterial } from '../oceanMaterial';
+import { oceanClouds } from '../oceanClouds';
+import type { weatherMap } from '../oceanWeather';
 
 function find<T extends Element>(selector: string) {
   const element = document.querySelector<T>(selector);
@@ -31,7 +33,11 @@ const reduced = matchMedia('(prefers-reduced-motion: reduce)');
 const worker = new Worker(new URL('./ocean.worker.ts', import.meta.url), { type: 'module' });
 
 function bake() {
-  return new Promise<{ map: Uint8Array; slopes: Uint8Array }>((resolve, reject) => {
+  return new Promise<{
+    map: Uint8Array;
+    slopes: Uint8Array;
+    weather: ReturnType<typeof weatherMap>;
+  }>((resolve, reject) => {
     worker.onmessage = ({ data }) => resolve(data);
     worker.onerror = reject;
     worker.postMessage(surfaceInputs(firstLight.bodies, 'ocean').surfaceSeed);
@@ -59,9 +65,13 @@ async function start() {
   volume.wrapS = volume.wrapT = volume.wrapR = RepeatWrapping;
   volume.minFilter = volume.magFilter = LinearFilter;
   volume.needsUpdate = true;
-  const water = oceanMaterial(map, volume, star);
+  const weather = surfaceTexture(data.weather.bytes, NoColorSpace);
+  const clouds = oceanClouds(weather, star);
+  const water = oceanMaterial(map, volume, star, clouds.shadow);
   const sphere = new SphereGeometry(1, 256, 160);
-  scene.add(new Mesh(sphere, water.material));
+  const shell = new Mesh(sphere, clouds.material);
+  scene.add(new Mesh(sphere, water.material), shell);
+  let speed = 1;
   let playing = !params.has('still') && !reduced.matches;
   let frame = 0;
   let lastTime = 0;
@@ -71,7 +81,9 @@ async function start() {
   }
 
   function tick(now: number) {
-    water.phase.value = (water.phase.value + Math.max(0, now - lastTime) * 0.0016) % (4 * Math.PI);
+    const elapsed = Math.max(0, now - lastTime);
+    water.phase.value = (water.phase.value + elapsed * 0.0016) % (4 * Math.PI);
+    if (shell.visible) clouds.drift.value = (clouds.drift.value + (elapsed * speed) / 1200000) % 1;
     lastTime = now;
     draw();
     frame = requestAnimationFrame(tick);
@@ -79,7 +91,8 @@ async function start() {
 
   function syncMotion() {
     cancelAnimationFrame(frame);
-    const visible = water.shimmer.value > 0 && water.reflection.value > 0;
+    const visible =
+      (water.shimmer.value > 0 && water.reflection.value > 0) || (shell.visible && speed > 0);
     motion.disabled = !visible || reduced.matches;
     motion.textContent = reduced.matches
       ? 'Mouvement réduit'
@@ -121,7 +134,24 @@ async function start() {
     draw();
   }
 
-  const settings = ['currents', 'reflection', 'shimmer'] as const;
+  const settings = ['currents', 'reflection', 'shimmer', 'coverage', 'thickness', 'speed'] as const;
+  const modes = form.querySelectorAll<HTMLButtonElement>('[data-weather]');
+  function setWeather(mode: string) {
+    shell.visible = mode !== 'clear';
+    clouds.shadows.value = mode === 'shadows' ? 1 : 0;
+    for (const button of modes) {
+      button.setAttribute('aria-pressed', String(button.dataset.weather === mode));
+    }
+  }
+  for (const button of modes) {
+    button.addEventListener('click', () => {
+      const mode = button.dataset.weather;
+      if (!mode) throw new Error('Missing weather mode');
+      setWeather(mode);
+      syncMotion();
+      draw();
+    });
+  }
   const defaultScale = 4;
   const scales = form.querySelectorAll<HTMLButtonElement>('[data-scale]');
   function setScale(scale: number) {
@@ -141,8 +171,17 @@ async function start() {
       const input = find<HTMLInputElement>('#' + name);
       const value = input.valueAsNumber;
       input.style.setProperty('--fill', (value / Number(input.max)) * 100 + '%');
-      find<HTMLOutputElement>('output[for="' + name + '"]').value = value + ' %';
-      water[name].value = value / 100;
+      find<HTMLOutputElement>('output[for="' + name + '"]').value =
+        value.toLocaleString('fr-FR') + ' %';
+      if (name === 'coverage') {
+        const shift = data.weather.shifts[value];
+        if (shift === undefined) throw new RangeError('Invalid cloud coverage');
+        clouds.shift.value = shift;
+      } else if (name === 'thickness') {
+        clouds.thickness.value = value / 100;
+        shell.scale.setScalar(clouds.base + clouds.thickness.value);
+      } else if (name === 'speed') speed = value / 100;
+      else water[name].value = value / 100;
     }
     syncMotion();
     draw();
@@ -168,6 +207,8 @@ async function start() {
     event.preventDefault();
     for (const input of form.querySelectorAll('input')) input.value = input.defaultValue;
     setScale(defaultScale);
+    setWeather('shadows');
+    clouds.drift.value = 0;
     water.phase.value = 0;
     adjust();
   });
@@ -186,6 +227,8 @@ async function start() {
     controls.dispose();
     map.dispose();
     volume.dispose();
+    weather.dispose();
+    clouds.material.dispose();
     sphere.dispose();
     water.material.dispose();
     renderer.dispose();
@@ -193,6 +236,7 @@ async function start() {
   for (const field of document.querySelectorAll('fieldset')) field.disabled = false;
   find<HTMLButtonElement>('button[type=reset]').disabled = false;
   setScale(defaultScale);
+  setWeather('shadows');
   resize();
   adjust();
   status.textContent = gpu ? 'WebGPU' : forced ? 'WebGL 2 forcé' : 'Repli WebGL 2';

@@ -12,7 +12,7 @@
         <canvas aria-label="Monde océanique en trois dimensions"></canvas>
         <header>
           <a href="/first-light.html">←　First Light</a>
-          <span id="status" role="status">Calcul des courants…</span>
+          <span id="status" role="status">Calcul de l’océan et des nuages…</span>
         </header>
         <footer>Glisser pour tourner　·　Molette pour zoomer</footer>
       </section>
@@ -29,30 +29,47 @@
         </fieldset>
         <form>
           <fieldset disabled>
-            <legend>Surface</legend>
-            <label for="currents">Contraste des courants <output for="currents"></output></label>
-            <input id="currents" type="range" min="0" max="200" value="15" />
-            <label for="reflection">Reflet de l’étoile <output for="reflection"></output></label>
-            <input id="reflection" type="range" min="0" max="200" value="50" />
-            <label for="shimmer">Scintillement <output for="shimmer"></output></label>
-            <input id="shimmer" type="range" min="0" max="200" value="150" />
-          </fieldset>
-          <fieldset disabled>
-            <legend>Finesse des éclats</legend>
-            <div>
-              <button type="button" data-scale="1">×1</button>
-              <button type="button" data-scale="2">×2</button>
-              <button type="button" data-scale="4">×4</button>
+            <legend>Atmosphère</legend>
+            <div class="weather">
+              <button type="button" data-weather="clear">Eau seule</button>
+              <button type="button" data-weather="clouds">Nuages</button>
+              <button type="button" data-weather="shadows">Ombres</button>
             </div>
+            <label for="coverage">Couverture dense <output for="coverage"></output></label>
+            <input id="coverage" type="range" min="15" max="40" value="24" />
+            <label for="thickness">Épaisseur maximale <output for="thickness"></output></label>
+            <input id="thickness" type="range" min="0.5" max="5" step="0.1" value="3.5" />
+            <label for="speed">Dérive <output for="speed"></output></label>
+            <input id="speed" type="range" min="0" max="200" value="100" />
           </fieldset>
+          <details>
+            <summary>Réglages de l’eau</summary>
+            <fieldset disabled>
+              <legend>Surface</legend>
+              <label for="currents">Contraste des courants <output for="currents"></output></label>
+              <input id="currents" type="range" min="0" max="200" value="15" />
+              <label for="reflection">Reflet de l’étoile <output for="reflection"></output></label>
+              <input id="reflection" type="range" min="0" max="200" value="50" />
+              <label for="shimmer">Scintillement <output for="shimmer"></output></label>
+              <input id="shimmer" type="range" min="0" max="200" value="150" />
+            </fieldset>
+            <fieldset disabled>
+              <legend>Finesse des éclats</legend>
+              <div>
+                <button type="button" data-scale="1">×1</button>
+                <button type="button" data-scale="2">×2</button>
+                <button type="button" data-scale="4">×4</button>
+              </div>
+            </fieldset>
+          </details>
           <div>
             <button id="motion" type="button" disabled>Pause</button>
             <button type="reset" disabled>Réinitialiser</button>
           </div>
         </form>
         <p>
-          En pause, compare les éclats d’origine (×1) aux détails plus fins (×2 et ×4). Zoome sur le
-          reflet pour mieux les distinguer.
+          En pause, alterne entre Nuages et Ombres pour voir les ombres sur l’eau. L’épaisseur est
+          exprimée en pourcentage du rayon du globe.
         </p>
       </aside>
     </main>

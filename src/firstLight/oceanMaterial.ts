@@ -1,4 +1,10 @@
-import { type Data3DTexture, type DataTexture, MeshBasicNodeMaterial, Vector3 } from 'three/webgpu';
+import {
+  type Data3DTexture,
+  type DataTexture,
+  MeshBasicNodeMaterial,
+  type Node,
+  Vector3,
+} from 'three/webgpu';
 import {
   cameraPosition,
   dot,
@@ -14,7 +20,12 @@ import {
   vec3,
 } from 'three/tsl';
 
-export function oceanMaterial(map: DataTexture, volume: Data3DTexture, lightDirection: Vector3) {
+export function oceanMaterial(
+  map: DataTexture,
+  volume: Data3DTexture,
+  lightDirection: Vector3,
+  shadow: Node<'float'>
+) {
   const material = new MeshBasicNodeMaterial();
   const currents = uniform(1);
   const reflection = uniform(1);
@@ -75,6 +86,10 @@ export function oceanMaterial(map: DataTexture, volume: Data3DTexture, lightDire
     .mul(rim.pow(4))
     .add(vec3(0.19, 0.46, 0.71).mul(rim.pow(18)))
     .mul(horizon.add(0.055));
-  material.colorNode = sea.mul(light).add(reflected).add(edge);
+  material.colorNode = sea
+    .mul(light)
+    .mul(shadow.mul(0.75).oneMinus())
+    .add(reflected.mul(shadow.oneMinus()))
+    .add(edge);
   return { material, currents, reflection, shimmer, phase, fineness };
 }
