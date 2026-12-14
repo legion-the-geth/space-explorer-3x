@@ -212,7 +212,15 @@ Le [matériau](../../../src/firstLight/clouds.ts) ajoute deux altitudes au fond 
 - [x] Intégrer la variante E ×2. La scène et le laboratoire partagent les mêmes cartes de glace, le matériau et le maillage. La graine de référence produit 194 plaques. Le rayon, l’orbite et les mesures de la lune sont inchangés.
 - [x] Comparer les deux changements séparément. Le comparateur local `/captures.local/crepuscule.html` permet d’isoler la lumière, la lune ou les deux à la même phase. En WebGL 2, le gros plan lunaire reste identique après le changement de lumière. Après intégration de E ×2, les quatre vues sans lune restent identiques.
 - [x] Vérifier le build sous Chromium 160 et SwiftShader. En pause, retour au cadrage initial identique au pixel près en WebGPU, WebGL 2 forcé et repli automatique. Écart absolu moyen entre WebGPU et WebGL 2 forcé à 1 600 × 900 de 0,20 sur 255 par composante RVB à l’ouverture. Quatre allers-retours entre les deux cibles en WebGL 2 conservent quatre géométries et six textures. Les cinq variantes du laboratoire fonctionnent. Les 25 tests, le lint et le build passent.
-- [ ] Après revue du contraste, essayer des bancs plus denses et plus larges en gardant la translucidité et la teinte locale. Comparer les ombres avant de modifier leur intensité.
+- [x] Après revue du contraste, essayer des bancs plus denses et plus larges en gardant la translucidité et la teinte locale. Comparer les ombres avant de modifier leur intensité.
+
+#### Épaisseur des nuages — 14 décembre 2026
+
+Matthieu valide la lune E ×2 devant la géante, le contraste et les courants de sens opposés. Le [matériau](../../../src/firstLight/clouds.ts) échantillonne chaque masque mobile à la base et au sommet de sa couche. La projection des ombres suit la nouvelle altitude moyenne. Les coefficients d’ombre, les vents et la lumière restent inchangés.
+
+- Le comparateur local `/captures.local/epaisseur.html` isole le relief à opacité constante, puis le voile crème à 81 % ou 68 % d’opacité maximale. Les bancs restent à 75 %. La scène utilise 68 % pour le voile en attendant la revue. L’onglet **Ombres** compare les deux modes quatre secondes après le début du cycle.
+- À 3 072 × 1 536, pour `first-light-v1:giant`, la fraction de surface où le masque atteint au moins 128 sur 255 passe de 21,5 à 37,4 % pour les bancs et de 6,3 à 12,6 % pour le voile. La mesure pondère les texels par le cosinus de la latitude, avant animation et mélange. La capture du mode **Base** est identique au pixel près.
+- Les 26 tests, le lint et le build passent. Sous Chromium 160 et SwiftShader, retour au cadrage initial identique en pause en WebGPU, WebGL 2 forcé et repli automatique. Écart absolu moyen entre WebGPU et WebGL 2 forcé de 0,20 sur 255 par composante RVB à 1 600 × 900. Pause, mouvement réduit et trois allers-retours entre les deux cibles vérifiés en WebGL 2. Quatre géométries et six textures après ces changements. Le coût des lectures supplémentaires reste à mesurer sur GPU physique.
 
 **Bilan de complétion** — À renseigner après réalisation.
 

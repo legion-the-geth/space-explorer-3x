@@ -111,19 +111,19 @@ export function cloudMap(seed: string, width: number) {
       data[k + 2] = 29 + 55 * light + 132 * cream + blue * (33 + 14 * light);
       data[k + 3] = 255;
 
-      // Broken banks follow the warm jets. Thin, brighter wisps wrap the eye.
-      const bank = 0.35 * stripe + 0.26 * detail + 0.55 * billows + 0.28 * Math.sin(y * 99);
+      // Favour broad currents over fine threads, keeping gaps between the jets.
+      const bank = 0.41 * stripe + 0.33 * detail + 0.42 * billows + 0.17 * Math.sin(y * 99);
       const crest = Math.sin(y * 143 + 1.65 * detail + 0.55 * billows);
-      decks[k / 2] = 255 * clamp(bank + 0.08);
+      decks[k / 2] = 255 * clamp(bank + 0.32);
       decks[k / 2 + 1] =
         255 *
         clamp(
           0.57 * crest +
-            0.23 * thread +
-            0.28 * billows +
-            0.21 * stripe +
+            0.14 * thread +
+            0.25 * billows +
+            0.27 * stripe +
             0.18 * Math.exp(-d * 14) -
-            0.24
+            0.09
         );
     }
   }

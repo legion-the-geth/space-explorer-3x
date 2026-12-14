@@ -13,8 +13,8 @@ import {
 } from 'three/tsl';
 
 const tau = 2 * Math.PI;
-const bankHeight = 0.006;
-const veilHeight = 0.016;
+const banks = { base: 0.006, top: 0.014, channel: 'r', opacity: 0.75 } as const;
+const veil = { base: 0.017, top: 0.025, channel: 'g', opacity: 0.68 } as const;
 
 export function cloudControls() {
   return { phase: uniform(0), mode: uniform(2) };
@@ -77,23 +77,42 @@ export function cloudColor(
     );
   }
 
-  const bank = shell(normalWorld, view, 1, bankHeight);
-  const veil = shell(normalWorld, view, 1, veilHeight);
   const layers = controls.mode.clamp();
+  // Trace the same moving mask at two depths. Only dense cores reach
+  // the bright summit, leaving softer, darker flanks at grazing angles.
+  function deck(layer: typeof banks | typeof veil) {
+    const bottom = sample(shell(normalWorld, view, 1, layer.base), layer.channel);
+    const summit = sample(shell(normalWorld, view, 1, layer.top), layer.channel);
+    const crest = smoothstep(0.35, 1, summit);
+    const coverage = mix(bottom.mul(0.72), 1, crest);
+    return { crest, opacity: coverage.mul(layer.opacity).mul(layers) };
+  }
+  const low = deck(banks);
+  const high = deck(veil);
+
+  // Project shadows from the middle of each deck with the original strengths.
+  const bankHeight = (banks.base + banks.top) / 2;
+  const veilHeight = (veil.base + veil.top) / 2;
+  const bank = shell(normalWorld, view, 1, bankHeight);
   const shadows = controls.mode
     .sub(1)
     .clamp()
     .mul(smoothstep(-0.15, 0.22, dot(normalWorld, star)));
-  const low = sample(bank, 'r').mul(layers);
-  const high = sample(veil, 'g').mul(layers);
-  const shadeLow = sample(shell(normalWorld, star, 1, bankHeight), 'r', 0.65);
-  const shadeHigh = sample(shell(normalWorld, star, 1, veilHeight), 'g', 1.15);
-  const shadeBank = sample(shell(bank, star, 1 + bankHeight, veilHeight - bankHeight), 'g', 0.85);
+  const shadeLow = sample(shell(normalWorld, star, 1, bankHeight), banks.channel, 0.65);
+  const shadeHigh = sample(shell(normalWorld, star, 1, veilHeight), veil.channel, 1.15);
+  const shadeBank = sample(
+    shell(bank, star, 1 + bankHeight, veilHeight - bankHeight),
+    veil.channel,
+    0.85
+  );
   const diffuse = bed
     .mul(shadeLow.mul(0.55).mul(shadows).oneMinus())
     .mul(shadeHigh.mul(0.48).mul(shadows).oneMinus());
   const cold = smoothstep(0, 0.18, bed.b.sub(bed.r));
   const tint = mix(vec3(0.94, 0.65, 0.41), vec3(0.075, 0.41, 0.55), cold);
-  const banks = mix(bed, tint, 0.58).mul(shadeBank.mul(0.51).mul(shadows).oneMinus());
-  return mix(mix(diffuse, banks, low.mul(0.75)), vec3(1, 0.89, 0.73), high.mul(0.81));
+  const lower = mix(bed, tint, 0.58)
+    .mul(low.crest.mul(0.44).add(0.64))
+    .mul(shadeBank.mul(0.51).mul(shadows).oneMinus());
+  const upper = vec3(1, 0.89, 0.73).mul(high.crest.mul(0.3).add(0.7));
+  return mix(mix(diffuse, lower, low.opacity), upper, high.opacity);
 }

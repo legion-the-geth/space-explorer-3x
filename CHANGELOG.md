@@ -10,6 +10,8 @@ Tous les changements notables de ce projet sont documentés dans ce fichier.
 
 ### First Light — 14 décembre 2026
 
+- Les deux couches de la géante gagnent en largeur et en épaisseur. Le voile crème laisse mieux voir les bancs inférieurs et les bandes bleu pétrole.
+
 - La géante présente un croissant plus contrasté à l’ouverture. Les nuages, les vents et les ombres entre couches gardent leurs réglages.
 - La lune de First Light utilise désormais les 194 plaques inclinées de E ×2 et la glace fissurée du laboratoire.
 

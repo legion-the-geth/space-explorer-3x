@@ -114,7 +114,9 @@ Commencer par des déformations procédurales animées. Une simulation GPU local
 
 **Essai du 14 décembre 2026.** Dans [First Light](ARCHITECTURE.md#essai-first-light), le grand vortex reste fixe dans le repère de la géante. Des bancs irréguliers suivent les bandes, survolés par des filaments ivoire plus rapides. Les vents changent de sens selon la latitude et tournent autour de l’œil. Pour juger la profondeur, figer le mouvement et alterner les trois modes en regardant le bord des bandes bleu pétrole. Tourner ensuite la caméra pour séparer le décalage apparent des nuages et la position de leurs ombres.
 
-Matthieu apprécie les pôles, les différences de vitesse et la rotation apparente du vortex. L’essai suivant resserre le crépuscule pour que la majeure partie de la géante reste sombre à l’ouverture. Les deux couches conservent leurs densités et leurs ombres pour isoler l’effet de l’éclairage. Pour la suite, essayer des bancs inférieurs plus étendus, plus denses et teintés par les bandes sous-jacentes. Garder une transparence diffuse et des filaments plus rapides en altitude. Revoir ensuite la portée et l’intensité des ombres à éclairage fixe.
+Matthieu apprécie les pôles, les deux sens de circulation, les différences de vitesse et la rotation apparente du vortex. Il a validé le contraste jour-nuit plus marqué avec la lune E ×2.
+
+**Relief des nuages.** Le nouvel essai élargit les deux couches. Les bancs inférieurs reprennent la teinte locale des bandes et leurs crêtes se distinguent des flancs plus sombres. Le voile crème, plus rapide, laisse davantage transparaître les bancs. Distinguer la surface couverte de l’opacité maximale permet de donner de l’ampleur aux nuages tout en conservant les trouées bleu pétrole. Comparer les ombres à temps fixe avant de décider s’il faut aussi les renforcer.
 
 Dans les anneaux, faire varier la densité des particules, les lacunes et la transparence. Utiliser le même profil radial pour le disque et son ombre sur la géante. À l’opposé de l’étoile, la géante plonge une partie des anneaux dans l’ombre. Vérifier la continuité de ces effets en faisant passer la caméra de part et d’autre du plan.
 

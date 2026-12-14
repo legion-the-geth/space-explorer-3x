@@ -48,6 +48,26 @@ describe('giant atmosphere', () => {
     }
   });
 
+  it('keeps broad banks below a broken veil with clear gaps through both layers', () => {
+    const { decks } = cloudMap('first-light-v1:giant', 512);
+    let banks = 0;
+    let veils = 0;
+    let gaps = 0;
+    for (let k = 0; k < decks.length; k += 2) {
+      const low = decks[k] ?? 0;
+      const high = decks[k + 1] ?? 0;
+      if (low >= 128) banks++;
+      if (high >= 128) veils++;
+      if (low === 0 && high === 0) gaps++;
+    }
+    // Sample the masks before camera projection, opacity and lighting.
+    const samples = decks.length / 2;
+    expect(banks / samples).toBeGreaterThan(0.3);
+    expect(veils / samples).toBeGreaterThan(0.09);
+    expect(banks).toBeGreaterThan(2 * veils);
+    expect(gaps / samples).toBeGreaterThan(0.1);
+  });
+
   it('converges at both poles and wraps across the meridian on every deck', () => {
     const width = 512;
     const { color, decks } = cloudMap('first-light-v1:giant', width);
