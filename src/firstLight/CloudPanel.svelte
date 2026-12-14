@@ -1,8 +1,10 @@
 <script lang="ts">
+  import { Color } from 'three/webgpu';
   import {
     altitudeLimits,
     higherClouds,
     referenceClouds,
+    type CloudDeck,
     type CloudLayer,
     type CloudProfile,
   } from './cloudSettings';
@@ -16,14 +18,14 @@
     visible,
   }: {
     profile: CloudProfile;
-    selected: keyof CloudProfile;
+    selected: CloudDeck;
     onchange: (next: CloudProfile) => void;
-    onselect: (id: keyof CloudProfile) => void;
+    onselect: (id: CloudDeck) => void;
     onclose: () => void;
     visible: boolean;
   } = $props();
 
-  const names = { banks: 'Bancs bas', veil: 'Voile crème' };
+  const names = { banks: 'Bancs bas', veil: 'Voile haut' };
   const ids = ['banks', 'veil'] as const;
   const height = new Intl.NumberFormat('fr-FR', { minimumFractionDigits: 1 });
   let layer = $derived(profile[selected]);
@@ -31,7 +33,28 @@
   function adjust(key: keyof CloudLayer, value: number) {
     onchange({ ...profile, [selected]: { ...layer, [key]: value } });
   }
+
+  type Tint = keyof CloudProfile['palette'];
+  function recolor(key: Tint, hex: string) {
+    const original = referenceClouds.palette[key];
+    const color = hex === '#' + original.getHexString() ? original : new Color(hex);
+    onchange({ ...profile, palette: { ...profile.palette, [key]: color } });
+  }
 </script>
+
+{#snippet picker(key: Tint, title: string)}
+  {@const hex = '#' + profile.palette[key].getHexString()}
+  <label class="picker">
+    <input
+      type="color"
+      aria-label={title}
+      value={hex}
+      oninput={(event) => recolor(key, event.currentTarget.value)}
+    />
+    <span>{title}</span>
+    <output>{hex.toUpperCase()}</output>
+  </label>
+{/snippet}
 
 {#snippet slider(key: keyof CloudLayer, title: string, min = 0, max = 100)}
   {@const altitude = key === 'base' || key === 'top'}
@@ -69,6 +92,19 @@
   {#if !visible}
     <p role="status">Mode Base · Choisis Couches ou Ombres pour voir les nuages.</p>
   {/if}
+  <div class="palette">
+    {#if selected === 'banks'}
+      {@render picker('warm', 'Tons chauds')}
+      {@render picker('cool', 'Tons froids')}
+    {:else}
+      {@render picker('veil', 'Teinte du voile')}
+    {/if}
+  </div>
+  <button
+    class="restore"
+    onclick={() => onchange({ ...profile, palette: referenceClouds.palette })}
+    title="Restaurer les trois teintes sans modifier les curseurs">Palette d’origine</button
+  >
   {@render slider('opacity', 'Opacité maximale')}
   {@render slider('coverage', 'Couverture')}
   <p>Surface estimée des nuages denses.</p>
@@ -81,8 +117,9 @@
       onclick={() => onchange(higherClouds(profile))}
       title="Doubler les altitudes de référence des deux couches">Altitudes ×2</button
     >
-    <button onclick={() => onchange(referenceClouds)} title="Rétablir les deux couches de référence"
-      >Réinitialiser</button
+    <button
+      onclick={() => onchange(referenceClouds)}
+      title="Rétablir les deux couches et leurs teintes">Réinitialiser</button
     >
   </div>
 </section>
@@ -145,7 +182,7 @@
     margin-right: -8px;
   }
   .tabs {
-    margin: 10px 0 20px;
+    margin: 10px 0 12px;
   }
   .tabs button {
     padding: 7px 0;
@@ -169,7 +206,41 @@
     color: var(--cyan);
     font: 13px monospace;
   }
-  input {
+  .palette {
+    display: flex;
+    gap: 8px;
+  }
+  .picker {
+    flex: 1;
+    grid-template-columns: 35px 1fr;
+    column-gap: 8px;
+    margin-top: 0;
+    font-size: 12px;
+    cursor: pointer;
+  }
+  input[type='color'] {
+    grid-row: span 2;
+    width: 35px;
+    height: 35px;
+    padding: 1px;
+    background: #070e15;
+    border: 1px solid #9db9ca80;
+    border-radius: 5px;
+    cursor: pointer;
+  }
+  .restore {
+    display: block;
+    margin: 3px 0 0 auto;
+    padding: 0;
+    min-height: 24px;
+    font-size: 12px;
+    color: var(--cyan);
+    border: none;
+    background: none;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  input[type='range'] {
     grid-column: 1 / -1;
     width: 100%;
     margin: 3px 0 0;
@@ -214,6 +285,9 @@
     .actions,
     h2 {
       margin: 6px 0 0;
+    }
+    .palette {
+      margin-top: 10px;
     }
     h2 {
       padding-top: 8px;

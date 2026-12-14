@@ -4,14 +4,14 @@
   import { firstLight, measurementsFor } from '../simulation/firstLight';
   import { observe, type Target } from './scene';
   import CloudPanel from './CloudPanel.svelte';
-  import { referenceClouds, type CloudProfile } from './cloudSettings';
+  import { referenceClouds, type CloudDeck, type CloudProfile } from './cloudSettings';
 
   const params = new URLSearchParams(location.search);
   const forceWebGL = params.has('webgl');
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
   let playing = $state(!reduced.matches && !params.has('still'));
   let tuning = $state(params.has('clouds'));
-  let selected = $state<keyof CloudProfile>('banks');
+  let selected = $state<CloudDeck>('banks');
   let profile = $state.raw(referenceClouds);
 
   function setProfile(next: CloudProfile) {

@@ -10,6 +10,8 @@ Tous les changements notables de ce projet sont documentés dans ce fichier.
 
 ### First Light — 14 décembre 2026
 
+- Trois sélecteurs de couleur dans **Nuages** permettent de teinter les bancs et le voile en direct. **Palette d’origine** restaure les couleurs sans toucher aux autres réglages.
+
 - Le panneau **Nuages** permet de comparer en direct l’opacité, la couverture et les altitudes de chaque couche. Un préréglage double les altitudes et une commande restaure les valeurs de référence.
 
 - Les deux couches de la géante gagnent en largeur et en épaisseur. Le voile crème laisse mieux voir les bancs inférieurs et les bandes bleu pétrole.

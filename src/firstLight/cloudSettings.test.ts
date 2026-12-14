@@ -1,13 +1,16 @@
+import { Color } from 'three/webgpu';
 import { expect, it } from 'vitest';
 import { altitudeLimits, higherClouds, referenceClouds } from './cloudSettings';
 import { cloudControls } from './clouds';
 
-it('doubles both reference heights without overwriting the chosen opacity or coverage', () => {
+it('doubles both reference heights without overwriting the chosen opacity, coverage or colors', () => {
   const tuned = {
     ...referenceClouds,
     banks: { ...referenceClouds.banks, opacity: 82, coverage: 55 },
+    palette: { ...referenceClouds.palette, cool: new Color('#425e88') },
   };
   const raised = higherClouds(tuned);
+  expect(raised.palette).toEqual(tuned.palette);
   expect(raised.banks).toEqual({ opacity: 82, coverage: 55, base: 12, top: 28 });
   expect(raised.veil).toEqual({ opacity: 68, coverage: 13, base: 34, top: 50 });
   expect(higherClouds(raised)).toEqual(raised);
@@ -23,6 +26,25 @@ it('doubles both reference heights without overwriting the chosen opacity or cov
     minTop: 35,
     maxTop: 80,
   });
+});
+
+it('updates three independent tints and restores the exact linear reference palette', () => {
+  const clouds = cloudControls();
+  const curve = new Float32Array(101);
+  clouds.setCoverageCurves({ banks: curve, veil: curve });
+  const palette = {
+    warm: new Color('#b77135'),
+    cool: new Color('#425e88'),
+    veil: new Color('#879cb5'),
+  };
+  clouds.apply({ ...referenceClouds, palette });
+  expect(clouds.palette.warm.value.getHexString()).toBe('b77135');
+  expect(clouds.palette.cool.value.getHexString()).toBe('425e88');
+  expect(clouds.palette.veil.value.getHexString()).toBe('879cb5');
+  clouds.apply(referenceClouds);
+  expect(clouds.palette.warm.value.toArray()).toEqual([0.94, 0.65, 0.41]);
+  expect(clouds.palette.cool.value.toArray()).toEqual([0.075, 0.41, 0.55]);
+  expect(clouds.palette.veil.value.toArray()).toEqual([1, 0.89, 0.73]);
 });
 
 it('tunes independent uniforms and restores the original masks without restarting the wind', () => {

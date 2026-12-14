@@ -10,14 +10,13 @@ import {
   texture,
   uniform,
   vec2,
-  vec3,
 } from 'three/tsl';
 import { overflowScale } from './cloudCoverage';
-import { referenceClouds, type CloudProfile } from './cloudSettings';
+import { referenceClouds, type CloudDeck, type CloudProfile } from './cloudSettings';
 
 const tau = 2 * Math.PI;
 
-function layerControls(id: keyof CloudProfile) {
+function layerControls(id: CloudDeck) {
   const initial = referenceClouds[id];
   const base = uniform(initial.base / 1000);
   const top = uniform(initial.top / 1000);
@@ -45,18 +44,25 @@ function layerControls(id: keyof CloudProfile) {
 export function cloudControls() {
   const banks = layerControls('banks');
   const veil = layerControls('veil');
-  let curves: Record<keyof CloudProfile, Float32Array>;
+  const warm = uniform(referenceClouds.palette.warm.clone());
+  const cool = uniform(referenceClouds.palette.cool.clone());
+  const cream = uniform(referenceClouds.palette.veil.clone());
+  let curves: Record<CloudDeck, Float32Array>;
   return {
     phase: uniform(0),
     mode: uniform(2),
     banks,
     veil,
+    palette: { warm, cool, veil: cream },
     setCoverageCurves(value: typeof curves) {
       curves = value;
     },
     apply(profile: CloudProfile) {
       banks.apply(profile, curves.banks);
       veil.apply(profile, curves.veil);
+      warm.value.copy(profile.palette.warm);
+      cool.value.copy(profile.palette.cool);
+      cream.value.copy(profile.palette.veil);
     },
   };
 }
@@ -91,7 +97,7 @@ export function cloudColor(
   star: Node<'vec3'>
 ) {
   const footprint = length(normalWorld.dFdx()).max(length(normalWorld.dFdy()));
-  const { banks, veil } = controls;
+  const { banks, veil, palette } = controls;
   const radius = float(1);
   const mip = footprint
     .mul(base.image.width / tau)
@@ -171,10 +177,10 @@ export function cloudColor(
     .mul(shadeLow.mul(0.55).mul(shadows).oneMinus())
     .mul(shadeHigh.mul(0.48).mul(shadows).oneMinus());
   const cold = smoothstep(0, 0.18, bed.b.sub(bed.r));
-  const tint = mix(vec3(0.94, 0.65, 0.41), vec3(0.075, 0.41, 0.55), cold);
+  const tint = mix(palette.warm, palette.cool, cold);
   const lower = mix(bed, tint, 0.58)
     .mul(low.crest.mul(0.44).add(0.64))
     .mul(shadeBank.mul(0.51).mul(shadows).oneMinus());
-  const upper = vec3(1, 0.89, 0.73).mul(high.crest.mul(0.3).add(0.7));
+  const upper = palette.veil.mul(high.crest.mul(0.3).add(0.7));
   return mix(mix(diffuse, lower, low.opacity), upper, high.opacity);
 }
