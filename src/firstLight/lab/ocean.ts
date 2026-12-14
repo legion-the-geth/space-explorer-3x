@@ -1,7 +1,10 @@
 import {
+  Data3DTexture,
+  LinearFilter,
   Mesh,
   NoColorSpace,
   PerspectiveCamera,
+  RepeatWrapping,
   Scene,
   SphereGeometry,
   Vector3,
@@ -10,6 +13,7 @@ import {
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { firstLight, surfaceInputs } from '../../simulation/firstLight';
 import { surfaceTexture } from '../materials';
+import { slopeSize } from '../ocean';
 import { oceanMaterial } from '../oceanMaterial';
 
 function find<T extends Element>(selector: string) {
@@ -27,8 +31,8 @@ const reduced = matchMedia('(prefers-reduced-motion: reduce)');
 const worker = new Worker(new URL('./ocean.worker.ts', import.meta.url), { type: 'module' });
 
 function bake() {
-  return new Promise<Uint8Array>((resolve, reject) => {
-    worker.onmessage = ({ data }: MessageEvent<Uint8Array>) => resolve(data);
+  return new Promise<{ map: Uint8Array; slopes: Uint8Array }>((resolve, reject) => {
+    worker.onmessage = ({ data }) => resolve(data);
     worker.onerror = reject;
     worker.postMessage(surfaceInputs(firstLight.bodies, 'ocean').surfaceSeed);
   }).finally(() => worker.terminate());
@@ -50,8 +54,12 @@ async function start() {
 
   // A local, star-relative frame for this isolated world. Only the camera orbits.
   const star = new Vector3(0.84, 0.46, -0.29).normalize();
-  const map = surfaceTexture(data, NoColorSpace);
-  const water = oceanMaterial(map, star);
+  const map = surfaceTexture(data.map, NoColorSpace);
+  const volume = new Data3DTexture(data.slopes, slopeSize, slopeSize, slopeSize);
+  volume.wrapS = volume.wrapT = volume.wrapR = RepeatWrapping;
+  volume.minFilter = volume.magFilter = LinearFilter;
+  volume.needsUpdate = true;
+  const water = oceanMaterial(map, volume, star);
   const sphere = new SphereGeometry(1, 256, 160);
   scene.add(new Mesh(sphere, water.material));
   let playing = !params.has('still') && !reduced.matches;
@@ -114,6 +122,19 @@ async function start() {
   }
 
   const settings = ['currents', 'reflection', 'shimmer'] as const;
+  const scales = form.querySelectorAll<HTMLButtonElement>('[data-scale]');
+  function setScale(scale: number) {
+    water.fineness.value = scale;
+    for (const button of scales) {
+      button.setAttribute('aria-pressed', String(Number(button.dataset.scale) === scale));
+    }
+  }
+  for (const button of scales) {
+    button.addEventListener('click', () => {
+      setScale(Number(button.dataset.scale));
+      draw();
+    });
+  }
   function adjust() {
     for (const name of settings) {
       const input = find<HTMLInputElement>('#' + name);
@@ -145,6 +166,7 @@ async function start() {
     // Apply defaults before reading the sliders back into the shader uniforms.
     event.preventDefault();
     for (const input of form.querySelectorAll('input')) input.value = input.defaultValue;
+    setScale(2);
     water.phase.value = 0;
     adjust();
   });
@@ -162,12 +184,14 @@ async function start() {
     observer.disconnect();
     controls.dispose();
     map.dispose();
+    volume.dispose();
     sphere.dispose();
     water.material.dispose();
     renderer.dispose();
   });
   for (const field of document.querySelectorAll('fieldset')) field.disabled = false;
   find<HTMLButtonElement>('button[type=reset]').disabled = false;
+  setScale(2);
   resize();
   adjust();
   status.textContent = gpu ? 'WebGPU' : forced ? 'WebGL 2 forcé' : 'Repli WebGL 2';

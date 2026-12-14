@@ -31,11 +31,19 @@
           <fieldset disabled>
             <legend>Surface</legend>
             <label for="currents">Contraste des courants <output for="currents"></output></label>
-            <input id="currents" type="range" min="0" max="200" value="100" />
+            <input id="currents" type="range" min="0" max="200" value="13" />
             <label for="reflection">Reflet de l’étoile <output for="reflection"></output></label>
-            <input id="reflection" type="range" min="0" max="200" value="100" />
+            <input id="reflection" type="range" min="0" max="200" value="50" />
             <label for="shimmer">Scintillement <output for="shimmer"></output></label>
-            <input id="shimmer" type="range" min="0" max="200" value="100" />
+            <input id="shimmer" type="range" min="0" max="200" value="150" />
+          </fieldset>
+          <fieldset disabled>
+            <legend>Finesse des éclats</legend>
+            <div>
+              <button type="button" data-scale="1">×1</button>
+              <button type="button" data-scale="2">×2</button>
+              <button type="button" data-scale="4">×4</button>
+            </div>
           </fieldset>
           <div>
             <button id="motion" type="button" disabled>Pause</button>
@@ -43,8 +51,8 @@
           </div>
         </form>
         <p>
-          Pour isoler les courants, coupe le reflet. En pause, tourne autour du globe pour suivre la
-          lumière sur l’eau.
+          En pause, compare les éclats d’origine (×1) aux détails plus fins (×2 et ×4). Zoome sur le
+          reflet pour mieux les distinguer.
         </p>
       </aside>
     </main>

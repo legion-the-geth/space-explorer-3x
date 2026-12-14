@@ -1,10 +1,19 @@
 import { describe, expect, it } from 'vitest';
 import { firstLight, surfaceInputs } from '../simulation/firstLight';
-import { oceanField, oceanMap } from './ocean';
+import { oceanField, oceanMap, slopeSize, slopeVolume } from './ocean';
 
 const seed = surfaceInputs(firstLight.bodies, 'ocean').surfaceSeed;
 
 describe('ocean field', () => {
+  it('replays the fine slopes independently of the current map', () => {
+    const data = slopeVolume(seed);
+    expect(data.length).toBe(slopeSize ** 3 * 4);
+    const repeat = slopeVolume(seed);
+    expect(data.every((value, i) => value === repeat[i])).toBe(true);
+    const other = slopeVolume('another');
+    expect(data.some((value, i) => value !== other[i])).toBe(true);
+  });
+
   it('replays the fixture and separates worlds', () => {
     const data = oceanMap(seed, 64);
     expect(data.length).toBe(64 * 32 * 4);

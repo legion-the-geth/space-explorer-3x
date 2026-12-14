@@ -1,6 +1,17 @@
 import { SeededRandom } from '../game/generation/SeededRandom';
 import { volumeNoise } from './noise';
 
+// A repeatable 3D lattice lets small slopes follow the sphere independently
+// of the resolution and polar distortion of the current map.
+export const slopeSize = 64;
+
+export function slopeVolume(seed: string) {
+  const random = new SeededRandom(seed + ':micro-slopes');
+  const data = new Uint8Array(slopeSize ** 3 * 4);
+  for (let i = 0; i < data.length; i++) data[i] = random.random() * 256;
+  return data;
+}
+
 // Backtrace dye around local axes on the globe. Each rotation fades to zero
 // at the edge of its own patch, independently of the UV seam.
 export function oceanField(seed: string) {

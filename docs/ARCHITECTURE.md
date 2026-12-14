@@ -32,6 +32,8 @@ Vite sert [ocean.html](../ocean.html) uniquement en développement. Le [worker](
 
 Le [matériau TSL](../src/firstLight/oceanMaterial.ts) colore les courants de l’indigo au bleu pétrole. La normale lisse du globe porte le jour et la nuit. Une normale perturbée anime le reflet de l’étoile. La caméra tourne dans un repère local à éclairage fixe. La boucle s’arrête en pause, quand le reflet ou le scintillement est nul, dans un onglet masqué et en mouvement réduit. Aucun calcul de dynamique des fluides ne fait avancer la simulation.
 
+À ×1, les pentes proviennent de la carte d’origine. Pour ×2 et ×4, le worker produit une texture 3D RGBA de 64³ texels (1 Mio), échantillonnée dans le repère local de la sphère avec répétition et filtrage linéaire. De ×2 à ×4, la fréquence spatiale double. Le shader atténue les détails fins selon la surface couverte par un pixel. Le changement de finesse conserve le maillage, la carte des courants et la phase.
+
 ## Vue d'ensemble du prototype
 
 L'application suit une architecture en 3 couches séparées par domaine de responsabilité :

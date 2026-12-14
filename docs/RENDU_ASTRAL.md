@@ -94,7 +94,9 @@ Une mer peu profonde sur un plateau continental doit pouvoir se distinguer des a
 
 **Premier essai sans nuages, 14 décembre 2026.** Dans le [laboratoire océanique](ARCHITECTURE.md#laboratoire-océanique), choisir **Jour** pour repérer les tourbillons. Passer en **Rasant** et en pause, puis tourner lentement la caméra. Le reflet doré doit traverser les volutes bleues. Reprendre le mouvement à caméra fixe pour juger le scintillement. À cette distance, les petites pentes de la surface se lisent dans la lumière. La silhouette reste lisse et les courants gardent leur position.
 
-Les trois curseurs vont de 0 à 200 % du réglage d’essai. À 0 % de contraste, la teinte de l’eau est uniforme avant éclairage. À 0 % de scintillement, le reflet est lisse. À 0 % de reflet, le liseré bleu reste visible. Les amplitudes et la matière restent à valider avant d’essayer la couverture nuageuse de D et E.
+Les trois curseurs vont de 0 à 200 % de l’intensité d’origine. À 0 % de contraste, la teinte de l’eau est uniforme avant éclairage. À 0 % de scintillement, le reflet est lisse. À 0 % de reflet, le liseré bleu reste visible.
+
+**Finesse des éclats.** Matthieu apprécie le scintillement par variation des normales et préfère un contraste de 13 %, un reflet à 50 % et un scintillement à 150 %. Ce réglage ouvre le laboratoire. Comparer **×1** (origine), **×2** (essai initial) et **×4** sur le disque entier puis en zoomant sur la traînée dorée. L’objectif est de suggérer l’immensité de l’eau en réduisant la taille des éclats. Le choix reste ouvert avant d’essayer les nuages de D et E.
 
 ### Nuages, haute atmosphère et magnétosphère
 

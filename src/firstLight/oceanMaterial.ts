@@ -1,22 +1,25 @@
-import { type DataTexture, MeshBasicNodeMaterial, Vector3 } from 'three/webgpu';
+import { type Data3DTexture, type DataTexture, MeshBasicNodeMaterial, Vector3 } from 'three/webgpu';
 import {
   cameraPosition,
   dot,
   length,
   mix,
   normalWorld,
+  positionLocal,
   positionWorld,
   smoothstep,
   texture,
+  texture3D,
   uniform,
   vec3,
 } from 'three/tsl';
 
-export function oceanMaterial(map: DataTexture, lightDirection: Vector3) {
+export function oceanMaterial(map: DataTexture, volume: Data3DTexture, lightDirection: Vector3) {
   const material = new MeshBasicNodeMaterial();
   const currents = uniform(1);
   const reflection = uniform(1);
   const shimmer = uniform(1);
+  const fineness = uniform(1);
   const phase = uniform(0);
   const star = vec3(lightDirection);
   const view = cameraPosition.sub(positionWorld).normalize();
@@ -43,7 +46,13 @@ export function oceanMaterial(map: DataTexture, lightDirection: Vector3) {
 
   // Vary two components of the local slope. The normal distribution stays
   // centred on the sphere and only affects the reflection of the fixed star.
-  const slopes = water.gba.mul(2).sub(1);
+  const frequency = vec3(108, 192, 116).mul(fineness);
+  const uvw = positionLocal.normalize().mul(frequency).div(volume.image.width);
+  const fine = texture3D(volume, uvw).rgb.mul(2).sub(1);
+  // Fade subpixel slopes towards the mean instead of letting the limb sparkle
+  // at random as the camera moves. Keep the original map intact at ×1.
+  const resolved = smoothstep(1, 5, footprint.mul(frequency.z)).oneMinus();
+  const slopes = mix(water.gba.mul(2).sub(1), fine.mul(resolved), fineness.sub(1).clamp());
   const oscillation = slopes.x.mul(phase.cos()).add(slopes.y.mul(phase.sin()));
   const cross = phase.mul(1.5);
   const second = slopes.z.mul(cross.sin()).add(slopes.y.mul(cross.cos()));
@@ -64,5 +73,5 @@ export function oceanMaterial(map: DataTexture, lightDirection: Vector3) {
     .add(vec3(0.19, 0.46, 0.71).mul(rim.pow(18)))
     .mul(horizon.add(0.055));
   material.colorNode = sea.mul(light).add(reflected).add(edge);
-  return { material, currents, reflection, shimmer, phase };
+  return { material, currents, reflection, shimmer, phase, fineness };
 }
