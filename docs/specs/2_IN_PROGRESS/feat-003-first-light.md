@@ -179,11 +179,11 @@ La [glace](../../../src/firstLight/ice.ts) combine plaques sphériques, hauteur 
 
 #### Laboratoire des glaces — 14 décembre 2026
 
-Le [laboratoire de développement](../../../glaces.html) compare les matières sur une lune isolée. Les lettres ci-dessous sont propres à cette étude, indépendante des contrôles de la rocheuse en D5. La scène jouable garde A en attendant l’intégration de E ×2.
+Le [laboratoire de développement](../../../glaces.html) compare les matières sur une lune isolée. Les lettres ci-dessous sont propres à cette étude, indépendante des contrôles de la rocheuse en D5. La scène jouable utilise désormais E ×2.
 
 | Variante | Construction | Retour de Matthieu ou point à examiner |
 |---|---|---|
-| A · Glace actuelle | Rendu de `fa6d4e1` | Pôles validés, jonctions trop douces |
+| A · Glace initiale | Rendu de `fa6d4e1` | Pôles validés, jonctions trop douces |
 | B · Blocs polis | Inclinaisons dans la carte de normales, ruptures franches et reflet blanc | À conserver. Bonne lecture de loin, joints trop réguliers de près |
 | C · Glace fissurée | Longues fractures blanchies, nuances bleues et éclats spéculaires sur une sphère opaque | Référence préférée de Matthieu, à conserver telle quelle. La profondeur perçue lui convient |
 | D · Glace mixte | La matière bleue de C recouvre des zones lisses et des régions de blocs inclinés, selon un masque local | À conserver pour des reliefs régionaux |
@@ -199,12 +199,20 @@ Le [laboratoire de développement](../../../glaces.html) compare les matières s
 
 #### Nuages de la géante — 14 décembre 2026
 
-Le [matériau](../../../src/firstLight/clouds.ts) ajoute deux altitudes au fond fixe. Les modes **Base**, **Couches** et **Ombres** isolent la contribution des bancs, des filaments et de leurs ombres. Le cadrage d’ouverture reste inchangé. La direction artistique des nuages attend le retour de Matthieu.
+Le [matériau](../../../src/firstLight/clouds.ts) ajoute deux altitudes au fond fixe. Les modes **Base**, **Couches** et **Ombres** isolent la contribution des bancs, des filaments et de leurs ombres. Le cadrage d’ouverture reste inchangé. Matthieu valide les pôles, la rotation apparente du vortex et les différences de vitesse. Il souhaite une géante plus sombre et un relief des nuages plus marqué.
 
 - Le comparateur local `/captures.local/nuages.html` juxtapose les deux générations à caméra, graine et lumière fixes en WebGL 2. Les tourbillons polaires remplacent les cercles concentriques grâce à une projection locale sur le plan XZ. Les tests de continuité couvrent le raccord et chaque pôle sur la base et les deux masques.
 - Sur `dev-workstation`, cinq générations alternées de la géante seule dans un worker Chromium 160 à 3 072 × 1 536 donnent une médiane de 2 810 ms auparavant et 3 631 ms avec les masques. La texture RG ajoute 9 Mio avant mipmaps. Le mouvement réutilise ces cartes.
 - Les 24 tests, le lint et le build passent. Sous Chromium 160 avec SwiftShader, le build en pause retrouve exactement les pixels du cadrage initial après rotation, zoom et réinitialisation en WebGPU, WebGL 2 forcé et repli automatique. À 1 600 × 900, l’écart absolu moyen entre WebGPU et WebGL 2 forcé vaut 0,19 sur 255 par composante RVB.
 - En WebGL 2, pause, reprise, arrêt sur la lune et réduction des mouvements au démarrage et en cours de visite ont été vérifiés. Après plusieurs changements de cible, les compteurs restent à trois géométries et six textures. La fluidité sur GPU physique reste à mesurer.
+
+#### Crépuscule et lune intégrée — 14 décembre 2026
+
+- [x] Isoler le changement d’éclairage de la géante. Au terminateur, avant l’ombre des anneaux, la part de lumière directe passe d’environ 66 % à 7 %. L’orientation de l’étoile, le cadrage, les deux masques, le mouvement et les ombres entre couches restent identiques.
+- [x] Intégrer la variante E ×2. La scène et le laboratoire partagent les mêmes cartes de glace, le matériau et le maillage. La graine de référence produit 194 plaques. Le rayon, l’orbite et les mesures de la lune sont inchangés.
+- [x] Comparer les deux changements séparément. Le comparateur local `/captures.local/crepuscule.html` permet d’isoler la lumière, la lune ou les deux à la même phase. En WebGL 2, le gros plan lunaire reste identique après le changement de lumière. Après intégration de E ×2, les quatre vues sans lune restent identiques.
+- [x] Vérifier le build sous Chromium 160 et SwiftShader. En pause, retour au cadrage initial identique au pixel près en WebGPU, WebGL 2 forcé et repli automatique. Écart absolu moyen entre WebGPU et WebGL 2 forcé à 1 600 × 900 de 0,20 sur 255 par composante RVB à l’ouverture. Quatre allers-retours entre les deux cibles en WebGL 2 conservent quatre géométries et six textures. Les cinq variantes du laboratoire fonctionnent. Les 25 tests, le lint et le build passent.
+- [ ] Après revue du contraste, essayer des bancs plus denses et plus larges en gardant la translucidité et la teinte locale. Comparer les ombres avant de modifier leur intensité.
 
 **Bilan de complétion** — À renseigner après réalisation.
 

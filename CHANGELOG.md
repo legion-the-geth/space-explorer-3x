@@ -10,6 +10,9 @@ Tous les changements notables de ce projet sont documentés dans ce fichier.
 
 ### First Light — 14 décembre 2026
 
+- La géante présente un croissant plus contrasté à l’ouverture. Les nuages, les vents et les ombres entre couches gardent leurs réglages.
+- La lune de First Light utilise désormais les 194 plaques inclinées de E ×2 et la glace fissurée du laboratoire.
+
 - La géante gagne deux couches de nuages animées, leurs ombres et des tourbillons polaires. Trois modes de comparaison et une pause permettent d’isoler le relief des nuages. L’animation respecte la préférence de mouvement réduit.
 - E ×2 devient la référence visuelle retenue pour la lune. Les variantes C et D restent disponibles dans le laboratoire.
 

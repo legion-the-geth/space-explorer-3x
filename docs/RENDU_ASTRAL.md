@@ -84,7 +84,7 @@ Donner à chaque famille de structures une cause et une échelle. Les continents
 
 Une carte de normales modifie la réaction de la surface à la lumière en conservant la silhouette du maillage. Le déplacement des sommets ne se justifie que si sa contribution est visible à l’échelle choisie. Sur la lune, les bords des plaques, les normales et le masque de lueur doivent rester alignés.
 
-**Essai du 14 décembre 2026.** La [lune de First Light](ARCHITECTURE.md#essai-first-light) utilise ce relief sans déplacement des sommets. Deux précautions ressortent des captures. Les distances et les pentes se calculent sur la sphère, y compris au passage d’un pôle. Le filtrage doit aussi tenir compte de la convergence des méridiens, sinon un flou radial subsiste. Un espacement minimal entre les centres de plaques évite que la lueur turquoise s’étale sur une facette entière.
+**Essai du 14 décembre 2026.** La première version de la lune (A) utilise ce relief sans déplacement des sommets. La [scène intégrée](ARCHITECTURE.md#essai-first-light) a ensuite adopté les 194 plaques planes de E ×2. Deux précautions ressortent des captures. Les distances et les pentes se calculent sur la sphère, y compris au passage d’un pôle. Le filtrage doit aussi tenir compte de la convergence des méridiens, sinon un flou radial subsiste. Un espacement minimal entre les centres de plaques évite que la lueur turquoise s’étale sur une facette entière.
 
 ### Océans
 
@@ -113,6 +113,8 @@ Les bandes suivent les latitudes, avec une rotation différentielle et des turbu
 Commencer par des déformations procédurales animées. Une simulation GPU locale reste envisageable après mesure du coût et du bénéfice. La simulation intégrale des fluides reste hors périmètre.
 
 **Essai du 14 décembre 2026.** Dans [First Light](ARCHITECTURE.md#essai-first-light), le grand vortex reste fixe dans le repère de la géante. Des bancs irréguliers suivent les bandes, survolés par des filaments ivoire plus rapides. Les vents changent de sens selon la latitude et tournent autour de l’œil. Pour juger la profondeur, figer le mouvement et alterner les trois modes en regardant le bord des bandes bleu pétrole. Tourner ensuite la caméra pour séparer le décalage apparent des nuages et la position de leurs ombres.
+
+Matthieu apprécie les pôles, les différences de vitesse et la rotation apparente du vortex. L’essai suivant resserre le crépuscule pour que la majeure partie de la géante reste sombre à l’ouverture. Les deux couches conservent leurs densités et leurs ombres pour isoler l’effet de l’éclairage. Pour la suite, essayer des bancs inférieurs plus étendus, plus denses et teintés par les bandes sous-jacentes. Garder une transparence diffuse et des filaments plus rapides en altitude. Revoir ensuite la portée et l’intensité des ombres à éclairage fixe.
 
 Dans les anneaux, faire varier la densité des particules, les lacunes et la transparence. Utiliser le même profil radial pour le disque et son ombre sur la géante. À l’opposé de l’étoile, la géante plonge une partie des anneaux dans l’ombre. Vérifier la continuité de ces effets en faisant passer la caméra de part et d’autre du plan.
 
