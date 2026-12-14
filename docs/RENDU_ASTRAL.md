@@ -124,10 +124,12 @@ Dans les anneaux, faire varier la densité des particules, les lacunes et la tra
 
 #### Trois profils pour FL-01 d
 
-Le 14 décembre 2026, Matthieu a comparé trois réglages sur la géante annelée de First Light. **Il préfère le 2 pour FL-01 d**, avec ses bandes caramel et bleu pétrole. Les valeurs ci-dessous sont celles lues sur les curseurs après ajustement. Les altitudes sont exprimées en pourcentage du rayon visuel. Pour reproduire les essais 2 et 3, utiliser directement les altitudes du tableau. Le bouton **Altitudes ×2** a servi de point de départ.
+Le 14 décembre 2026, Matthieu a comparé trois réglages sur la géante annelée de First Light. **Le 2 est son favori des trois essais pour FL-01 d**. Après réinitialisation, il apprécie aussi le profil de démarrage, qui reste la référence pour comparer les variantes. Les altitudes sont exprimées en pourcentage du rayon visuel. Pour reproduire les essais 2 et 3, utiliser directement les altitudes du tableau. Le bouton **Altitudes ×2** a servi de point de départ.
 
 | Réglage | Couche | Opacité maximale | Couverture dense | Base | Sommet |
 |---|---|---:|---:|---:|---:|
+| Défaut | Bancs bas | 75 % | 37 % | 0,6 % | 1,4 % |
+| Défaut | Voile crème | 68 % | 13 % | 1,7 % | 2,5 % |
 | 1 | Bancs bas | 95 % | 20 % | 0,5 % | 2 % |
 | 1 | Voile crème | 95 % | 20 % | 2,5 % | 5 % |
 | 2 | Bancs bas | 95 % | 30 % | 0,5 % | 3 % |
