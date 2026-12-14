@@ -87,8 +87,11 @@ export function giantMaterial(
   const shadow = density(length(crossing))
     .mul(smoothstep(0, 0.04, t))
     .mul(0.85);
-  const day = smoothstep(-0.69, 0.45, incidence).mul(shadow.oneMinus());
-  const fill = vec3(0.03, 0.04, 0.053);
+  // Keep a narrow twilight band and let grazing light fall off across the disk.
+  const horizon = smoothstep(-0.17, 0.23, incidence);
+  const daylight = incidence.clamp().pow(0.8).mul(0.83).add(0.17);
+  const day = horizon.mul(daylight).mul(shadow.oneMinus());
+  const fill = vec3(0.006, 0.012, 0.028);
   const light = fill.add(vec3(1.75, 1.48, 1.14).mul(day));
   const haze = vec3(1, 0.57, 0.21).mul(rim.pow(4)).mul(day.add(0.02));
   material.colorNode = cloudColor(map, decks, controls, view, star).mul(light).add(haze);
