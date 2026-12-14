@@ -5,6 +5,8 @@ import {
   LinearFilter,
   LinearMipmapLinearFilter,
   MeshBasicNodeMaterial,
+  RGFormat,
+  RGBAFormat,
   RepeatWrapping,
   SRGBColorSpace,
   Vector3,
@@ -22,6 +24,7 @@ import {
   vec3,
 } from 'three/tsl';
 import { sunlight } from './geometry';
+import { cloudColor, type cloudControls } from './clouds';
 
 export const tilt = 0.39;
 export const inclination = 0.19;
@@ -38,9 +41,13 @@ const incidence = dot(normalWorld, star);
 const view = cameraPosition.sub(positionWorld).normalize();
 const rim = dot(normalWorld, view).clamp().oneMinus();
 
-export function surfaceTexture(bytes: Uint8Array, colorSpace: string = SRGBColorSpace) {
-  const width = Math.sqrt(bytes.length / 2);
-  const map = new DataTexture(bytes, width, width / 2);
+export function surfaceTexture(
+  bytes: Uint8Array,
+  colorSpace: string = SRGBColorSpace,
+  format: typeof RGFormat | typeof RGBAFormat = RGBAFormat
+) {
+  const width = Math.sqrt(bytes.length / (format === RGFormat ? 1 : 2));
+  const map = new DataTexture(bytes, width, width / 2, format);
   map.wrapS = RepeatWrapping;
   map.colorSpace = colorSpace;
   map.generateMipmaps = true;
@@ -69,7 +76,11 @@ function density(radius: Node<'float'>) {
     .clamp();
 }
 
-export function giantMaterial(map: DataTexture) {
+export function giantMaterial(
+  map: DataTexture,
+  decks: DataTexture,
+  controls: ReturnType<typeof cloudControls>
+) {
   const material = new MeshBasicNodeMaterial();
   const t = dot(positionWorld, axis).negate().div(dot(star, axis));
   const crossing = positionWorld.add(star.mul(t));
@@ -80,7 +91,7 @@ export function giantMaterial(map: DataTexture) {
   const fill = vec3(0.03, 0.04, 0.053);
   const light = fill.add(vec3(1.75, 1.48, 1.14).mul(day));
   const haze = vec3(1, 0.57, 0.21).mul(rim.pow(4)).mul(day.add(0.02));
-  material.colorNode = texture(map).rgb.mul(light).add(haze);
+  material.colorNode = cloudColor(map, decks, controls, view, star).mul(light).add(haze);
   return material;
 }
 

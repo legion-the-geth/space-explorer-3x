@@ -1,11 +1,54 @@
 import { describe, expect, it } from 'vitest';
 import { cloudMap, iceMap } from './surfaces';
 
-it('reproduces clouds independently of other texture generations', () => {
-  const pixels = cloudMap('first-light-v1:test', 64);
-  expect(pixels).toHaveLength(64 * 32 * 4);
-  expect(cloudMap('other', 64)).not.toEqual(pixels);
-  expect(cloudMap('first-light-v1:test', 64)).toEqual(pixels);
+function expectContinuousSphere(pixels: Uint8Array, width: number, stride: number, channel: number) {
+  // At the last half-texel from a pole, a full turn covers only a tiny cap.
+  function contrast(row: number, x: number) {
+    const at = (col: number) => pixels[(row * width + (col % width)) * stride + channel] ?? 0;
+    return Math.abs(at(x) - at(x + 1));
+  }
+  const ring = (row: number) =>
+    Array.from({ length: width }, (_, x) => contrast(row, x)).reduce((a, b) => a + b);
+  const equator = ring(width / 4);
+  expect(equator).toBeGreaterThan(width);
+  expect(ring(0)).toBeLessThan(equator / 10);
+  expect(ring(width / 2 - 1)).toBeLessThan(equator / 10);
+  let seam = 0;
+  let adjacent = 0;
+  for (let row = 0; row < width / 2; row++) {
+    seam += contrast(row, width - 1);
+    adjacent += contrast(row, width - 2) + contrast(row, 0);
+  }
+  expect(seam).toBeLessThan(adjacent);
+}
+
+describe('giant atmosphere', () => {
+  it('reproduces the bed and two distinct masks from one seed', () => {
+    const seed = 'first-light-v1:giant';
+    const maps = cloudMap(seed, 64);
+    expect(maps.color).toHaveLength(64 * 32 * 4);
+    expect(maps.decks).toHaveLength(64 * 32 * 2);
+    const other = cloudMap('other', 64);
+    expect(other.color).not.toEqual(maps.color);
+    expect(other.decks).not.toEqual(maps.decks);
+    expect(cloudMap(seed, 64)).toEqual(maps);
+    expect(() => cloudMap(seed, 63)).toThrow(RangeError);
+    const banks = maps.decks.filter((_, i) => i % 2 === 0);
+    const veils = maps.decks.filter((_, i) => i % 2 === 1);
+    expect(banks).not.toEqual(veils);
+    for (const mask of [banks, veils]) {
+      expect(Math.min(...mask)).toBe(0);
+      expect(Math.max(...mask)).toBeGreaterThan(220);
+    }
+  });
+
+  it('converges at both poles and wraps across the meridian on every deck', () => {
+    const width = 512;
+    const { color, decks } = cloudMap('first-light-v1:giant', width);
+    expectContinuousSphere(color, width, 4, 0);
+    expectContinuousSphere(decks, width, 2, 0);
+    expectContinuousSphere(decks, width, 2, 1);
+  });
 });
 
 describe('spherical ice', () => {
@@ -24,26 +67,7 @@ describe('spherical ice', () => {
   });
 
   it('keeps polar rings smooth and the longitude seam comparable to its neighbours', () => {
-    // At the last half-texel from a pole, a full turn covers only a tiny cap.
-    function contrast(row: number, column: number) {
-      const start = row * width * 4;
-      const here = color[start + column * 4] ?? 0;
-      const next = color[start + ((column + 1) % width) * 4] ?? 0;
-      return Math.abs(here - next);
-    }
-    const ring = (row: number) =>
-      Array.from({ length: width }, (_, i) => contrast(row, i)).reduce((a, b) => a + b, 0);
-    const equator = ring(height / 2);
-    expect(equator).toBeGreaterThan(width);
-    expect(ring(0)).toBeLessThan(equator / 10);
-    expect(ring(height - 1)).toBeLessThan(equator / 10);
-    let seam = 0;
-    let adjacent = 0;
-    for (let j = 0; j < height; j++) {
-      seam += contrast(j, width - 1);
-      adjacent += contrast(j, 0) + contrast(j, width - 2);
-    }
-    expect(seam).toBeLessThan(adjacent);
+    expectContinuousSphere(color, width, 4, 0);
   });
 
   it('encodes outward unit normals, varying slopes and polished and frosted regions', () => {

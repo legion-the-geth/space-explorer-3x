@@ -5,6 +5,10 @@
   import { observe, type Target } from './scene';
 
   const forceWebGL = new URLSearchParams(location.search).has('webgl');
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
+  let playing = $state(!reduced.matches && !new URLSearchParams(location.search).has('still'));
+  let weather = $state(2);
+  const modes = ['Base', 'Couches', 'Ombres'];
   let canvas: HTMLCanvasElement;
   let sky: HTMLCanvasElement;
   let scene: ReturnType<typeof observe> | undefined;
@@ -23,6 +27,16 @@
   function focus(id: Target) {
     target = id;
     scene?.focus(id);
+  }
+
+  function setWeather(mode: number, animate: boolean) {
+    weather = mode;
+    playing = animate;
+    scene?.setWeather(mode, animate);
+  }
+
+  function reduceMotion() {
+    if (reduced.matches) setWeather(weather, false);
   }
 
   function keyboard(event: KeyboardEvent) {
@@ -56,14 +70,21 @@
       scene = observe(
         canvas,
         forceWebGL,
-        (value) => (backend = value),
+        (value) => {
+          backend = value;
+          setWeather(weather, playing);
+        },
         (message) => (error = message)
       );
     } catch (reason) {
       console.error(reason);
       error = 'Impossible de démarrer la vue 3D dans ce navigateur.';
     }
-    return () => scene?.dispose();
+    reduced.addEventListener('change', reduceMotion);
+    return () => {
+      reduced.removeEventListener('change', reduceMotion);
+      scene?.dispose();
+    };
   });
 </script>
 
@@ -169,6 +190,18 @@
           >
         </button>
       </nav>
+      {#if target === 'giant'}
+        <div class="weather" role="group" aria-label="Atmosphère de la géante">
+          {#each modes as mode, index (mode)}
+            <button aria-pressed={weather === index} onclick={() => setWeather(index, playing)}
+              >{mode}</button
+            >
+          {/each}
+          <button class="motion" disabled={!weather} onclick={() => setWeather(weather, !playing)}>
+            {playing && weather ? 'Pause' : 'Animer'}
+          </button>
+        </div>
+      {/if}
       <div class="help">Glisser pour tourner <i></i> Molette pour zoomer</div>
       <button onclick={() => (hidden = true)}><kbd>H</kbd> Masquer l’interface</button>
     </footer>
@@ -303,9 +336,21 @@
     background: linear-gradient(transparent, #01050ada);
     gap: 30px;
   }
-  nav {
+  nav,
+  .weather {
     display: flex;
     gap: 5px;
+  }
+  .weather button {
+    padding-inline: 10px;
+    height: 36px;
+  }
+  .motion {
+    justify-content: center;
+    min-width: 70px;
+  }
+  .motion:disabled {
+    opacity: 0.45;
   }
   button {
     display: flex;
@@ -366,7 +411,7 @@
     transform: translate(-50%, -50%);
     color: var(--cyan);
   }
-  @media (max-width: 900px) {
+  @media (max-width: 1170px) {
     .help {
       display: none;
     }
@@ -400,6 +445,19 @@
     }
     footer > button {
       font-size: 0;
+    }
+  }
+  @media (max-width: 760px) {
+    .weather {
+      position: absolute;
+      bottom: 69px;
+      left: 18px;
+    }
+    .weather button {
+      padding-inline: 6px;
+    }
+    main:has(.weather) aside {
+      bottom: 121px;
     }
   }
   @media (max-height: 560px) {

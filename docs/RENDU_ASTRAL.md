@@ -69,6 +69,8 @@ Le [laboratoire des glaces](../glaces.html) permet d’isoler trois questions. C
 
 ### Sol, relief et glace
 
+**Choix du 14 décembre 2026.** Matthieu retient E ×2 pour la lune de référence de First Light. La glace fissurée de C reste la variante sobre et D permet de combiner les régions. Dans l’univers généré, réserver aux lunes rares les grands soulèvements de E. Leur signature pourrait motiver un détour sur la [carte stellaire](PROJECT.md#signaux-inexpliqués). La fréquence reste à définir.
+
 Donner à chaque famille de structures une cause et une échelle. Les continents, chaînes montagneuses et bassins définissent d’abord les grandes masses. Les failles recoupent les plaques. Les cratères d’impact associent dépression, rempart et éjectas. Une érosion approximée, les variations minéralogiques et les calottes polaires liées au climat peuvent ensuite modifier ces formes. Combiner plusieurs familles de bruits et déformer leurs coordonnées (*domain warping*) pour que la variété des mondes tienne aussi à leur géographie.
 
 | Propriété | Effet attendu sur la lune glacée |
@@ -109,6 +111,8 @@ La magnétosphère peut se manifester indirectement par des aurores polaires. La
 Les bandes suivent les latitudes, avec une rotation différentielle et des turbulences à leurs frontières. Un vortex persistant sert de repère au milieu des filaments, des tempêtes secondaires et des crêtes nuageuses cotonneuses. Des ombres entre couches suggèrent leur volume. Des éclairs occasionnels sur la face nocturne et des aurores sont des pistes pour certains mondes.
 
 Commencer par des déformations procédurales animées. Une simulation GPU locale reste envisageable après mesure du coût et du bénéfice. La simulation intégrale des fluides reste hors périmètre.
+
+**Essai du 14 décembre 2026.** Dans [First Light](ARCHITECTURE.md#essai-first-light), le grand vortex reste fixe dans le repère de la géante. Des bancs irréguliers suivent les bandes, survolés par des filaments ivoire plus rapides. Les vents changent de sens selon la latitude et tournent autour de l’œil. Pour juger la profondeur, figer le mouvement et alterner les trois modes en regardant le bord des bandes bleu pétrole. Tourner ensuite la caméra pour séparer le décalage apparent des nuages et la position de leurs ombres.
 
 Dans les anneaux, faire varier la densité des particules, les lacunes et la transparence. Utiliser le même profil radial pour le disque et son ombre sur la géante. À l’opposé de l’étoile, la géante plonge une partie des anneaux dans l’ombre. Vérifier la continuité de ces effets en faisant passer la caméra de part et d’autre du plan.
 

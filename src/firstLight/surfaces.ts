@@ -26,16 +26,39 @@ function clamp(value: number) {
   return Math.min(1, Math.max(0, value));
 }
 
+// The polar caps use a tangent disk, so all meridians meet at a single sample.
+function polarFlow(noise: ReturnType<typeof noiseField>, lon: number, lat: number) {
+  const radius = Math.cos(lat);
+  const angle = lon + Math.sign(lat) * 4.5 * Math.exp(-radius * radius * 15);
+  let x = radius * Math.sin(angle);
+  let z = radius * Math.cos(angle) + Math.sign(lat) * 4;
+  let detail = 0;
+  for (let frequency = 128; frequency >= 4; frequency /= 2) {
+    const u = x * frequency;
+    const v = z * frequency;
+    const flow = noise(u, v, 256);
+    x += (flow * 0.37) / frequency;
+    z += (noise(u + 13, v + 53, 256) * 0.37) / frequency;
+    detail = detail * 0.61 + flow;
+  }
+  return detail;
+}
+
 // Advect fine filaments through broader currents, then wind them into a storm.
 export function cloudMap(seed: string, width: number) {
+  if (!Number.isInteger(width) || width < 2 || width % 2)
+    throw new RangeError('Invalid cloud width');
   const rng = new SeededRandom(seed);
   const noise = noiseField(rng);
   const height = width / 2;
   const data = new Uint8ClampedArray(width * height * 4);
+  const decks = new Uint8ClampedArray(width * height * 2);
   const tau = 2 * Math.PI;
   for (let j = 0; j < height; j++) {
     const lat = ((j + 0.5) / height - 0.5) * Math.PI;
     const taper = Math.cos(lat);
+    const blend = clamp((Math.abs(lat) - 0.97) / 0.39);
+    const cap = blend * blend * (3 - 2 * blend);
     for (let i = 0; i < width; i++) {
       const longitude = ((i + 0.5) / width - 0.25) * tau;
       let x = longitude;
@@ -43,7 +66,7 @@ export function cloudMap(seed: string, width: number) {
       const dx = (x - 0.51) * 0.63;
       const dy = y - 0.41;
       const d = dx * dx + dy * dy;
-      const eddy = noise(x * 13, y * 24, 128) + 0.32 * noise(x * 41, y * 93, 256);
+      const eddy = d < 1 ? noise(x * 13, y * 24, 128) + 0.32 * noise(x * 41, y * 93, 256) : 0;
       const twist = (5.4 + 0.28 * eddy) * Math.exp(-d * 29);
       const c = Math.cos(twist);
       const s = Math.sin(twist);
@@ -52,6 +75,7 @@ export function cloudMap(seed: string, width: number) {
 
       // Backtrace from small to large eddies to break up the band edges.
       let detail = 0;
+      let billows = 0;
       for (let period = 2048; period >= 8; period /= 2) {
         const u = (x * period) / tau;
         const v = (y * period) / Math.PI;
@@ -60,6 +84,13 @@ export function cloudMap(seed: string, width: number) {
         x += noise(u + 13, v + 53, period) * amplitude * 2.4;
         y += flow * amplitude * 1.13;
         detail = detail * 0.82 + flow * taper;
+        if (period === 128) billows = detail;
+      }
+      if (cap > 0) {
+        const polar = polarFlow(noise, longitude, lat);
+        y += (lat + 0.042 * polar - y) * cap;
+        detail += (polar - detail) * cap;
+        billows += (polar - billows) * cap;
       }
       const stripe = Math.sin(43 * y + 1.5 * Math.sin(13 * y) + 0.75 * detail);
       const thread = Math.sin(y * 239 + 2.3 * detail);
@@ -73,7 +104,22 @@ export function cloudMap(seed: string, width: number) {
       data[k + 1] = 62 + 113 * light + 68 * cream - blue * (9 + 32 * cream);
       data[k + 2] = 29 + 55 * light + 132 * cream + blue * (33 + 14 * light);
       data[k + 3] = 255;
+
+      // Broken banks follow the warm jets. Thin, brighter wisps wrap the eye.
+      const bank = 0.35 * stripe + 0.26 * detail + 0.55 * billows + 0.28 * Math.sin(y * 99);
+      const crest = Math.sin(y * 143 + 1.65 * detail + 0.55 * billows);
+      decks[k / 2] = 255 * clamp(bank + 0.08);
+      decks[k / 2 + 1] =
+        255 *
+        clamp(
+          0.57 * crest +
+            0.23 * thread +
+            0.28 * billows +
+            0.21 * stripe +
+            0.18 * Math.exp(-d * 14) -
+            0.24
+        );
     }
   }
-  return new Uint8Array(data.buffer);
+  return { color: new Uint8Array(data.buffer), decks: new Uint8Array(decks.buffer) };
 }

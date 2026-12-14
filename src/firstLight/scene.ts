@@ -3,6 +3,7 @@ import {
   NoColorSpace,
   PerspectiveCamera,
   RingGeometry,
+  RGFormat,
   Scene,
   SphereGeometry,
   WebGPURenderer,
@@ -10,7 +11,8 @@ import {
 } from 'three/webgpu';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { firstLight, surfaceInputs } from '../simulation/firstLight';
-import type { iceMap } from './surfaces';
+import type { cloudMap, iceMap } from './surfaces';
+import { cloudControls } from './clouds';
 import { initialCamera, moonDistance, moonRadius } from './geometry';
 import {
   giantMaterial,
@@ -44,7 +46,27 @@ export function observe(
   let disposed = false;
   let initialized = false;
   let lost = false;
+  const clouds = cloudControls();
+  let playing = false;
+  let frame = 0;
+  let lastTime = 0;
   const resources: { dispose(): void }[] = [];
+
+  function tick(now: number) {
+    if (disposed || lost) return;
+    clouds.phase.value = (clouds.phase.value + Math.max(0, now - lastTime) / 16000) % 1;
+    lastTime = now;
+    draw();
+    frame = requestAnimationFrame(tick);
+  }
+
+  function syncMotion() {
+    cancelAnimationFrame(frame);
+    if (!initialized || !playing || active !== 'giant' || document.hidden || !clouds.mode.value)
+      return;
+    lastTime = performance.now();
+    frame = requestAnimationFrame(tick);
+  }
 
   function report(error: unknown) {
     if (disposed) return;
@@ -94,19 +116,21 @@ export function observe(
     if (ice) camera.position.set(0.46, 0.08, moonDistance + 0.71);
     else camera.position.set(...initialCamera);
     controls.update();
+    syncMotion();
   }
 
   async function start() {
-    const textures = new Promise<{ clouds: Uint8Array; ice: ReturnType<typeof iceMap> }>(
-      (resolve, reject) => {
-        worker.onmessage = ({ data }) => resolve(data);
-        worker.onerror = reject;
-        worker.postMessage({
-          giant: surfaceInputs(firstLight.bodies, 'giant').surfaceSeed,
-          ice: surfaceInputs(firstLight.bodies, 'ice').surfaceSeed,
-        });
-      }
-    );
+    const textures = new Promise<{
+      clouds: ReturnType<typeof cloudMap>;
+      ice: ReturnType<typeof iceMap>;
+    }>((resolve, reject) => {
+      worker.onmessage = ({ data }) => resolve(data);
+      worker.onerror = reject;
+      worker.postMessage({
+        giant: surfaceInputs(firstLight.bodies, 'giant').surfaceSeed,
+        ice: surfaceInputs(firstLight.bodies, 'ice').surfaceSeed,
+      });
+    });
     const [, maps] = await Promise.all([renderer.init(), textures]);
     worker.terminate();
     if (disposed) return;
@@ -128,11 +152,12 @@ export function observe(
           ? 'WebGL 2 forcé'
           : 'WebGL 2 · repli';
     console.info('First Light', backend);
-    const cloudMap = surfaceTexture(maps.clouds);
+    const cloudBase = surfaceTexture(maps.clouds.color);
+    const decks = surfaceTexture(maps.clouds.decks, NoColorSpace, RGFormat);
     const iceColor = surfaceTexture(maps.ice.color);
     const iceDetail = surfaceTexture(maps.ice.detail, NoColorSpace);
     const sphere = new SphereGeometry(1, 192, 128);
-    const giant = new Mesh(sphere, giantMaterial(cloudMap));
+    const giant = new Mesh(sphere, giantMaterial(cloudBase, decks, clouds));
     giant.rotation.set(inclination, 0, tilt, 'ZXY');
     const ice = new Mesh(sphere, iceMaterial(iceColor, iceDetail));
     ice.scale.setScalar(moonRadius);
@@ -146,7 +171,8 @@ export function observe(
       giant.material,
       ice.material,
       rings.material,
-      cloudMap,
+      cloudBase,
+      decks,
       iceColor,
       iceDetail
     );
@@ -158,6 +184,7 @@ export function observe(
     draw();
     controls.addEventListener('change', draw);
     window.addEventListener('resize', resize);
+    document.addEventListener('visibilitychange', syncMotion);
     ready(backend);
   }
 
@@ -167,8 +194,16 @@ export function observe(
   });
   return {
     focus,
+    setWeather(mode: number, animate: boolean) {
+      clouds.mode.value = mode;
+      playing = animate;
+      syncMotion();
+      draw();
+    },
     dispose() {
       disposed = true;
+      cancelAnimationFrame(frame);
+      document.removeEventListener('visibilitychange', syncMotion);
       worker.terminate();
       controls.removeEventListener('change', draw);
       controls.dispose();

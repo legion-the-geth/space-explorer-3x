@@ -78,6 +78,8 @@ De loin, les grandes formes se lisent d’un coup d’œil. De près, la touche 
 
 ## Signaux inexpliqués
 
+**Piste pour la carte stellaire.** Un scanner longue portée pourrait signaler par un 🔶 un système présentant une signature géologique atypique. Une lune aux [plaques de glace soulevées](RENDU_ASTRAL.md#sol-relief-et-glace) comme E ×2 serait une découverte rare de ce type. L’intérêt serait de donner envie de faire le détour en laissant au joueur le plaisir d’identifier le phénomène sur place.
+
 Après First Light, une fois les astres majeurs du système scannés, un compteur discret en haut à droite indique les signaux encore inexpliqués, sans les localiser. Il disparaît quand il n’en reste aucun. Pour deux signaux, il affiche « 2 signaux inexpliqués subsistent ».
 
 Une ceinture d’astéroïdes pourrait augmenter la probabilité de signaux dans le système. Leur emplacement reste à déterminer séparément. Même dans un système doté d’une ceinture, un signal peut provenir d’ailleurs.

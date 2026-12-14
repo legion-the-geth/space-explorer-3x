@@ -25,6 +25,8 @@ npm run dev
 
 **First Light** — Ouvrir [la géante et sa lune](http://localhost:5173/first-light.html). Glisser avec le bouton gauche pour tourner autour de la cible et utiliser la molette pour régler la distance. Choisir la géante ou la lune avec les boutons, à la souris ou avec Tab puis Entrée. La flèche circulaire réinitialise la caméra. H masque ou réaffiche l’interface. Échap réaffiche les commandes ou revient au cadrage initial de la géante.
 
+Sur la géante, **Pause** fige les vents. Comparer **Base** (bandes et vortex), **Couches** (bancs et filaments en altitude) et **Ombres** (projection de leurs ombres). **Animer** reprend au même instant. La [vue figée](http://localhost:5173/first-light.html?still) et la préférence système de réduction des mouvements démarrent en pause.
+
 Choisir **Lune** et tourner doucement autour de la frontière entre jour et nuit pour observer les reflets sur les arêtes de glace et la lueur turquoise des fractures. Le moteur actif apparaît en haut à droite. [Forcer WebGL 2](http://localhost:5173/first-light.html?webgl) permet de comparer le rendu ou de réessayer après un échec WebGPU. Les textures sont calculées sur place au chargement.
 
 **[Laboratoire des glaces](http://localhost:5173/glaces.html?mode=C)** — Avec `npm run dev`, comparer la lune du jeu (A), les blocs polis (B), la glace fissurée (C), la glace mixte (D) et les plaques planes (E). La caméra reste en place. Changer de graine pour générer une autre surface. Sur [E ×2](http://localhost:5173/glaces.html?mode=E&factor=2), seules les faces du maillage délimitent les plaques. Les boutons ×2, ×6, ×8 et ×12 règlent leur surface moyenne par rapport à B. Le laboratoire reste en dehors du build du jeu.

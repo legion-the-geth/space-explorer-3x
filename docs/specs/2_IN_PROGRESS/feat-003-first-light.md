@@ -158,13 +158,13 @@ La tentative WebGPU avec le compositeur par défaut de Chromium a perdu le péri
 
 Le 13 décembre 2026, Matthieu a manipulé la scène de `ee5386f`. Il retrouve l’esprit des planches conceptuelles et apprécie la fiche scientifique. Avec un peu plus de recul, le halo de la géante et la petite taille de la lune se lisent mieux. Le cadrage d’ouverture reste à choisir. Cette première revue porte sur deux corps. La recette des cinq astres et la décision sur le moteur restent ouvertes.
 
-**Constats** — Les textures s’étirent aux pôles. Le relief de la glace repose encore sur la couleur. Les [matériaux actuels](../../ARCHITECTURE.md#essai-first-light) utilisent les normales des sphères lisses, sans variation locale de rugosité. La géante et sa lune partagent déjà la même lumière. Les bandes et le vortex sont fixes.
+**Constats du 13 décembre** — Les textures s’étirent aux pôles. Le relief de la glace repose encore sur la couleur. Les [matériaux du premier essai](../../ARCHITECTURE.md#essai-first-light) utilisent les normales des sphères lisses, sans variation locale de rugosité. La géante et sa lune partagent déjà la même lumière. Les bandes et le vortex sont fixes.
 
 **Reprise proposée le 14 décembre 2026** — Commencer par la projection, puis éprouver la glace avant de généraliser la méthode. Ces essais guident l’itération visuelle. Le choix technique et le zoom par défaut restent à valider sur captures.
 
-- [ ] **Pôles.** Comparer les deux pôles, l’équateur et la couture à graine et caméra fixes sur les deux corps. Essayer de calculer les motifs à partir des directions XYZ locales sur la sphère, avec bruit 3D pour les turbulences et distances sphériques ou 3D pour les cellules de glace. Conserver les bandes liées à la latitude. Vérifier la continuité et la taille des motifs lors de la rotation et après rechargement. Comparer le coût de génération dans le worker. La projection triplanaire ou les faces d’un cube restent des alternatives.
+- [x] **Pôles.** Comparer les deux pôles, l’équateur et la couture à graine et caméra fixes sur les deux corps. Essayer de calculer les motifs à partir des directions XYZ locales sur la sphère, avec bruit 3D pour les turbulences et distances sphériques ou 3D pour les cellules de glace. Conserver les bandes liées à la latitude. Vérifier la continuité et la taille des motifs lors de la rotation et après rechargement. Comparer le coût de génération dans le worker. La projection triplanaire ou les faces d’un cube restent des alternatives.
 - [x] **Lune.** Utiliser les mêmes frontières de plaques pour dériver hauteurs, normales et rugosité. Comparer sous lumière rasante les arêtes, les creux et le reflet de la glace polie ou givrée. Préserver la faible émission turquoise et l’ombre indigo. Évaluer le déplacement des sommets seulement si la silhouette le justifie.
-- [ ] **Géante.** Essayer plusieurs altitudes de nuages et leurs ombres, puis des vitesses différentielles et des filaments autour du vortex. Garder les anneaux fins et les ombres réciproques. Vérifier une image figée et le mouvement réduit.
+- [x] **Géante.** Essayer plusieurs altitudes de nuages et leurs ombres, puis des vitesses différentielles et des filaments autour du vortex. Garder les anneaux fins et les ombres réciproques. Vérifier une image figée et le mouvement réduit.
 - [ ] **Cadrage et lumière.** Comparer le cadrage initial à une vue légèrement reculée, avec et sans fiche. Préserver le croissant, le halo, l’espace sombre et la lisibilité de la lune. Vérifier le retour au cadrage retenu et la cohérence entre WebGPU et WebGL 2.
 
 Pour reprendre sur `feat-003-first-light`, voir le [démarrage rapide](../../../README.md#-démarrage-rapide). Les captures de travail de `ee5386f` sont locales et hors Git dans `captures.local/` (`first-light.png`, `first-light-clean.png`, `first-light-ice.png`, `webgl-clean.png`). Elles servent de point de comparaison avec le rendu suivant. Les illustrations de référence restent séparées dans `concepts.local/`.
@@ -173,29 +173,38 @@ Pour reprendre sur `feat-003-first-light`, voir le [démarrage rapide](../../../
 
 La [glace](../../../src/firstLight/ice.ts) combine plaques sphériques, hauteur des arêtes, occlusion locale des fractures et givre. Le [matériau](../../../src/firstLight/materials.ts) utilise une normale par texel et module la largeur et l’intensité du reflet selon la rugosité. Le croissant conserve un bord circulaire. Matthieu a validé les pôles de la lune et le gain de volume. Il souhaite des ruptures plus nettes et des reflets plus francs, sans augmenter systématiquement le dénivelé.
 
-- Les captures locales `before-*` et `sculpt-*` comparent sept cadrages en WebGL 2 forcé avec la même graine et le même éclairage. Avec Vite, ouvrir `/captures.local/lune.html` sur le poste de développement. Les plaques ont changé de place avec la redistribution sphérique. Les deux pôles ont perdu leur motif radial. Le raccord, le plein jour, les fractures et le croissant ont été examinés. La case **Pôles** reste ouverte pour la géante.
+- Les captures locales `before-*` et `sculpt-*` comparent sept cadrages en WebGL 2 forcé avec la même graine et le même éclairage. Avec Vite, ouvrir `/captures.local/lune.html` sur le poste de développement. Les plaques ont changé de place avec la redistribution sphérique. Les deux pôles ont perdu leur motif radial. Le raccord, le plein jour, les fractures et le croissant ont été examinés. La comparaison de la géante suit ci-dessous.
 - Dans un Web Worker de Chromium 160 sur dev-workstation, cinq générations alternées de la lune seule donnent une médiane de 254 ms pour la texture de 1 536 × 768 et de 719 ms pour les deux textures de 2 048 × 1 024. Cette mesure exclut le transfert, le rendu et la génération de la géante.
 - Les 17 tests passent, dont la continuité polaire et méridienne, les normales, la plage de rugosité et l’alignement des fortes émissions avec les creux. Build et lint validés. Chromium 160 sous SwiftShader affiche la scène en WebGPU, WebGL 2 forcé et repli automatique. Firefox 162 sans affichage signale toujours l’indisponibilité des moteurs. Les performances sur GPU physique restent à mesurer.
 
 #### Laboratoire des glaces — 14 décembre 2026
 
-Le [laboratoire de développement](../../../glaces.html) compare les matières sur une lune isolée. Les lettres ci-dessous sont propres à cette étude, indépendante des contrôles de la rocheuse en D5. La scène jouable garde A pendant la revue.
+Le [laboratoire de développement](../../../glaces.html) compare les matières sur une lune isolée. Les lettres ci-dessous sont propres à cette étude, indépendante des contrôles de la rocheuse en D5. La scène jouable garde A en attendant l’intégration de E ×2.
 
 | Variante | Construction | Retour de Matthieu ou point à examiner |
 |---|---|---|
 | A · Glace actuelle | Rendu de `fa6d4e1` | Pôles validés, jonctions trop douces |
 | B · Blocs polis | Inclinaisons dans la carte de normales, ruptures franches et reflet blanc | À conserver. Bonne lecture de loin, joints trop réguliers de près |
 | C · Glace fissurée | Longues fractures blanchies, nuances bleues et éclats spéculaires sur une sphère opaque | Référence préférée de Matthieu, à conserver telle quelle. La profondeur perçue lui convient |
-| D · Glace mixte | La matière bleue de C recouvre des zones lisses et des régions de blocs inclinés, selon un masque local | La lecture des plaques de près et de loin reste à valider |
-| E · Plaques planes | La glace bleutée et les longues fissures de C couvrent des polygones inclinés avec biseaux et flancs. Seul le maillage délimite les plaques | Matthieu valide le relief de ×6. Il envisage ×12 pour de très petits corps. La comparaison avec ×2 reste ouverte |
+| D · Glace mixte | La matière bleue de C recouvre des zones lisses et des régions de blocs inclinés, selon un masque local | À conserver pour des reliefs régionaux |
+| E · Plaques planes | La glace bleutée et les longues fissures de C couvrent des polygones inclinés avec biseaux et flancs. Seul le maillage délimite les plaques | Matthieu valide le relief de ×6. Il envisage ×12 pour de très petits corps. Il retient ×2 pour la lune de First Light |
 
 - [x] Conserver B et C et comparer les cartes de couleur et de détail aux essais locaux. *Identiques octet par octet en 2 048 × 1 024 pour la graine d’origine, y compris A par rapport à `fa6d4e1`.*
 - [x] Essayer D et E à caméra et lumière fixes. *Surface moyenne visée par rapport à B, avec arrondi du nombre de plaques. Sur `first-light-v1:ice`, B compte 388 plaques et E en affiche 65, 49 ou 32 pour ×6, ×8 ou ×12. La géométrie change la silhouette sans modifier les mesures physiques.*
 - [x] Vérifier la planéité des plateaux, la reproductibilité, les changements de graine et le retour de caméra. *21 tests Vitest réussis et revue du laboratoire sous Chromium 160 avec SwiftShader en WebGPU et WebGL 2 forcé.*
 - [x] Retirer de E le dessin des petites plaques sous la géométrie et ajouter ×2. *Avec la graine d’origine, ×2 donne 194 plaques contre 65 en ×6. Les deux tailles conservent les mêmes fissures.*
-- [ ] Comparer E ×2 et ×6 avec Matthieu avant de choisir la représentation de la lune dans First Light.
+- [x] Comparer E ×2 et ×6 avec Matthieu. *E ×2 est retenue. Conserver C et D et réserver les forts soulèvements aux lunes rares dans le futur univers généré.*
 
 **Mesure locale indicative.** Sur `dev-workstation` (i5-9500T), médiane de cinq générations en worker à 2 048 × 1 024, 717 ms pour A et 1 728 ms pour C. Après chargement, en WebGL 2 logiciel, la médiane de dix rotations synchronisées par lecture d’un pixel atteint environ 172 ms pour C et 150 ms pour E dans un tampon de 824 × 760. Ce protocole inclut une synchronisation forcée et laisse entière la recette de phase 3 sur GPU physique.
+
+#### Nuages de la géante — 14 décembre 2026
+
+Le [matériau](../../../src/firstLight/clouds.ts) ajoute deux altitudes au fond fixe. Les modes **Base**, **Couches** et **Ombres** isolent la contribution des bancs, des filaments et de leurs ombres. Le cadrage d’ouverture reste inchangé. La direction artistique des nuages attend le retour de Matthieu.
+
+- Le comparateur local `/captures.local/nuages.html` juxtapose les deux générations à caméra, graine et lumière fixes en WebGL 2. Les tourbillons polaires remplacent les cercles concentriques grâce à une projection locale sur le plan XZ. Les tests de continuité couvrent le raccord et chaque pôle sur la base et les deux masques.
+- Sur `dev-workstation`, cinq générations alternées de la géante seule dans un worker Chromium 160 à 3 072 × 1 536 donnent une médiane de 2 810 ms auparavant et 3 631 ms avec les masques. La texture RG ajoute 9 Mio avant mipmaps. Le mouvement réutilise ces cartes.
+- Les 24 tests, le lint et le build passent. Sous Chromium 160 avec SwiftShader, le build en pause retrouve exactement les pixels du cadrage initial après rotation, zoom et réinitialisation en WebGPU, WebGL 2 forcé et repli automatique. À 1 600 × 900, l’écart absolu moyen entre WebGPU et WebGL 2 forcé vaut 0,19 sur 255 par composante RVB.
+- En WebGL 2, pause, reprise, arrêt sur la lune et réduction des mouvements au démarrage et en cours de visite ont été vérifiés. Après plusieurs changements de cible, les compteurs restent à trois géométries et six textures. La fluidité sur GPU physique reste à mesurer.
 
 **Bilan de complétion** — À renseigner après réalisation.
 
