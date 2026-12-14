@@ -239,7 +239,8 @@ Matthieu apprécie l’aspect cotonneux de `2220ae7`. Les [réglages](../../../s
 - [x] Conserver les [deux palettes au voile sombre et la variante ajustée](../../RENDU_ASTRAL.md#un-voile-sombre-sur-des-bancs-colorés). Les deux premières ont été rejouées en WebGL 2 forcé sous trois angles à phase fixe. Matthieu a essayé et apprécié les trois dans la scène interactive.
 - [x] Isoler l’eau et le reflet stellaire du [monde océanique](../../RENDU_ASTRAL.md#océans) de D1 dans le laboratoire ci-dessous.
 - [x] Revoir l’eau seule avec Matthieu. Il apprécie le scintillement et préfère les courants à 13 %, le reflet à 50 % et le scintillement à 150 %.
-- [ ] Choisir la finesse des éclats avec Matthieu. Comparer ensuite les deux intensités de D4 sur le même monde et vérifier l’ombre des nuages sur l’eau. Les plages de réglage restent à déterminer pour ce milieu.
+- [x] Matthieu retient ×4 et ajuste le contraste des courants à 15 %. Le reflet reste à 50 % et le scintillement à 150 %.
+- [ ] Revoir la stabilité du reflet en mouvement avec Matthieu. Comparer ensuite les deux intensités de D4 sur le même monde et vérifier l’ombre des nuages sur l’eau.
 
 Le choix du cadrage initial, la revue des cinq astres et la mesure sur GPU cible restent ouverts. La validation de ce premier ensemble permet de poursuivre la phase 2.
 
@@ -253,6 +254,10 @@ Le [laboratoire de développement](../../../ocean.html) présente FL-01 c sans n
 - [x] Comparer **Jour**, **Rasant** et **Croissant** sous une étoile fixe. En pause, tourner la caméra pour observer le déplacement du reflet. Modifier indépendamment le contraste des courants, le reflet et le scintillement.
 - [x] Vérifier la reproductibilité, les dimensions et la continuité du champ aux pôles et au méridien. Les 33 tests, le lint, le contrôle Svelte et le build passent. Vite signale toujours le module First Light de 892 ko.
 - [x] Dans Chromium 160 avec SwiftShader à 1 440 × 810, retrouver les pixels du globe initial après changement de vue et réinitialisation en pause, en WebGPU, WebGL 2 forcé et repli automatique. Sur les deux moteurs, vérifier aussi le zoom, les réglages extrêmes, la pause, la reprise et la réduction des mouvements. Essais logiciels, performances sur GPU physique à mesurer.
+
+**Stabilité du scintillement, 14 décembre 2026.** Matthieu remarque que l’ensemble du reflet change périodiquement de proportions. Les deux rotations orthogonales du [matériau](../../../src/firstLight/oceanMaterial.ts) remplacent le mélange qui corrélait les axes. L’ouverture et la réinitialisation reprennent le réglage 15 / 50 / 150 en ×4.
+
+En vue **Rasant** à 1 440 × 810, caméra fixe, comparer 24 phases régulièrement espacées sur un cycle. Dans la zone du reflet (x = 480, y = 50, 445 × 500 px), mesurer l’écart type des coordonnées X et Y pondérées par la partie du canal rouge au-dessus de 100 sur 255. L’amplitude crête à crête divisée par la moyenne mesure la variation d’étendue des éclats brillants. Dans Chromium 160 avec SwiftShader en WebGL 2 forcé, elle passe de 18,49 % à 1,73 % en largeur et de 11,63 % à 1,84 % en hauteur par rapport à `61dbc68`, à réglages identiques. WebGPU donne les mêmes pourcentages après correction.
 
 **Bilan de complétion** — À renseigner après réalisation.
 

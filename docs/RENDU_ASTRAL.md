@@ -96,7 +96,9 @@ Une mer peu profonde sur un plateau continental doit pouvoir se distinguer des a
 
 Les trois curseurs vont de 0 à 200 % de l’intensité d’origine. À 0 % de contraste, la teinte de l’eau est uniforme avant éclairage. À 0 % de scintillement, le reflet est lisse. À 0 % de reflet, le liseré bleu reste visible.
 
-**Finesse des éclats.** Matthieu apprécie le scintillement par variation des normales et préfère un contraste de 13 %, un reflet à 50 % et un scintillement à 150 %. Ce réglage ouvre le laboratoire. Comparer **×1** (origine), **×2** (essai initial) et **×4** sur le disque entier puis en zoomant sur la traînée dorée. L’objectif est de suggérer l’immensité de l’eau en réduisant la taille des éclats. Le choix reste ouvert avant d’essayer les nuages de D et E.
+**Finesse des éclats.** Matthieu retient **×4** pour la sensation d’immensité, avec les courants à 15 %, le reflet à 50 % et le scintillement à 150 %. Ces valeurs ouvrent le laboratoire. Le mode **×2** lui convient aussi. Les deux modes utilisent la même texture et le même nombre de lectures. Un éventuel gain de performance reste à mesurer sur le GPU cible.
+
+**Stabilité du reflet.** En vue **Rasant**, laisser la caméra immobile pendant un cycle de huit secondes environ. Les éclats individuels doivent apparaître et disparaître sans que toute la traînée alterne entre étirement en hauteur et en largeur. Mettre ensuite en pause et tourner la caméra pour suivre son déplacement sur l’eau.
 
 ### Nuages, haute atmosphère et magnétosphère
 

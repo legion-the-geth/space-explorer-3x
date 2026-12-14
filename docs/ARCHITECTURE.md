@@ -34,6 +34,8 @@ Le [matériau TSL](../src/firstLight/oceanMaterial.ts) colore les courants de l�
 
 À ×1, les pentes proviennent de la carte d’origine. Pour ×2 et ×4, le worker produit une texture 3D RGBA de 64³ texels (1 Mio), échantillonnée dans le repère local de la sphère avec répétition et filtrage linéaire. De ×2 à ×4, la fréquence spatiale double. Le shader atténue les détails fins selon la surface couverte par un pixel. Le changement de finesse conserve le maillage, la carte des courants et la phase.
 
+Pour animer les pentes, le shader applique deux rotations successives dans les plans XY et YZ. La seconde utilise la composante Y issue de la première. La longueur de chaque perturbation reste constante tandis que sa direction change. Le reflet conserve ainsi une étendue plus stable à caméra fixe.
+
 ## Vue d'ensemble du prototype
 
 L'application suit une architecture en 3 couches séparées par domaine de responsabilité :

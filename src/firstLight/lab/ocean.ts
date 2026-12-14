@@ -122,6 +122,7 @@ async function start() {
   }
 
   const settings = ['currents', 'reflection', 'shimmer'] as const;
+  const defaultScale = 4;
   const scales = form.querySelectorAll<HTMLButtonElement>('[data-scale]');
   function setScale(scale: number) {
     water.fineness.value = scale;
@@ -166,7 +167,7 @@ async function start() {
     // Apply defaults before reading the sliders back into the shader uniforms.
     event.preventDefault();
     for (const input of form.querySelectorAll('input')) input.value = input.defaultValue;
-    setScale(2);
+    setScale(defaultScale);
     water.phase.value = 0;
     adjust();
   });
@@ -191,7 +192,7 @@ async function start() {
   });
   for (const field of document.querySelectorAll('fieldset')) field.disabled = false;
   find<HTMLButtonElement>('button[type=reset]').disabled = false;
-  setScale(2);
+  setScale(defaultScale);
   resize();
   adjust();
   status.textContent = gpu ? 'WebGPU' : forced ? 'WebGL 2 forcé' : 'Repli WebGL 2';

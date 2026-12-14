@@ -44,8 +44,7 @@ export function oceanMaterial(map: DataTexture, volume: Data3DTexture, lightDire
     .add(vec3(0.15, 0.21, 0.29).mul(smoothstep(-0.35, 0.35, incidence)))
     .add(vec3(0.97, 0.86, 0.78).mul(day));
 
-  // Vary two components of the local slope. The normal distribution stays
-  // centred on the sphere and only affects the reflection of the fixed star.
+  // Sample local slopes independently of the currents and diffuse light.
   const frequency = vec3(108, 192, 116).mul(fineness);
   const uvw = positionLocal.normalize().mul(frequency).div(volume.image.width);
   const fine = texture3D(volume, uvw).rgb.mul(2).sub(1);
@@ -53,10 +52,14 @@ export function oceanMaterial(map: DataTexture, volume: Data3DTexture, lightDire
   // at random as the camera moves. Keep the original map intact at ×1.
   const resolved = smoothstep(1, 5, footprint.mul(frequency.z)).oneMinus();
   const slopes = mix(water.gba.mul(2).sub(1), fine.mul(resolved), fineness.sub(1).clamp());
-  const oscillation = slopes.x.mul(phase.cos()).add(slopes.y.mul(phase.sin()));
+  // Rotate in XY, then YZ. Orthogonal axes preserve the perturbation length
+  // and avoid a periodic stretch of the whole reflection.
+  const x = slopes.x.mul(phase.cos()).add(slopes.y.mul(phase.sin()));
+  const perpendicular = slopes.y.mul(phase.cos()).sub(slopes.x.mul(phase.sin()));
   const cross = phase.mul(1.5);
-  const second = slopes.z.mul(cross.sin()).add(slopes.y.mul(cross.cos()));
-  const normal = globe.add(vec3(oscillation, second, slopes.z).mul(shimmer.mul(0.105))).normalize();
+  const y = perpendicular.mul(cross.cos()).add(slopes.z.mul(cross.sin()));
+  const z = slopes.z.mul(cross.cos()).sub(perpendicular.mul(cross.sin()));
+  const normal = globe.add(vec3(x, y, z).mul(shimmer.mul(0.105))).normalize();
   const half = star.add(view).normalize();
   // Spread the glints along the limb as the star approaches the horizon.
   const across = dot(normal, star.cross(view));
