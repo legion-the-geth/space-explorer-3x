@@ -14,6 +14,12 @@ Vite construit deux entrées indépendantes. [first-light.html](../first-light.h
 
 **Limites actuelles.** Les deux silhouettes restent sphériques. Les normales donnent du relief à la glace sous la lumière stellaire. Les creux sont assombris localement, sans calcul d’ombres portées entre plaques. La géante conserve la texture fixe du premier rendu (`ee5386f`), ses déformations polaires et son halo dépendant de l’angle de vue. Les [couches envisagées](RENDU_ASTRAL.md) décrivent la suite.
 
+### Laboratoire des glaces
+
+Vite sert [glaces.html](../glaces.html) uniquement en développement. Le [worker du laboratoire](../src/firstLight/lab/study.worker.ts) réutilise le parcours sphérique et le calcul des normales de la lune. Les [variantes de matière](../src/firstLight/lab/study.ts) séparent la morphologie des plaques, les fractures secondaires et le masque régional.
+
+Le [matériau expérimental](../src/firstLight/lab/material.ts) projette les textures de C sur la [géométrie de E](../src/firstLight/lab/plates.ts) à partir de la direction locale. Chaque cellule est découpée dans un plan tangent, puis projetée sur un plateau incliné. Les biseaux et les flancs rendent les dénivelés visibles. C et E réutilisent les mêmes textures en mémoire pour une graine donnée. Les grandes plaques géométriques ont leur propre découpage, indépendant des fines fractures visibles dans la matière. Leur position est fixe, sans simulation dynamique de la tectonique.
+
 ## Vue d'ensemble du prototype
 
 L'application suit une architecture en 3 couches séparées par domaine de responsabilité :

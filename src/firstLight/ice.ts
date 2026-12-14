@@ -68,7 +68,7 @@ function plateField(random: SeededRandom) {
   const stride = 2 * offset;
   const buckets = new Array<typeof plates>(stride ** 3);
   const distances = new Float64Array(count);
-  return (x: number, y: number, z: number) => {
+  const nearby = (x: number, y: number, z: number) => {
     const i = Math.floor(x * scale);
     const j = Math.floor(y * scale);
     const k = Math.floor(z * scale);
@@ -92,20 +92,42 @@ function plateField(random: SeededRandom) {
     buckets[key] = nearby;
     return nearby;
   };
+  return { nearby, count: plates.length };
 }
 
+type IceSample = {
+  x: number;
+  y: number;
+  z: number;
+  grain: number;
+  drift: number;
+  fine: number;
+  edge: number;
+  tilt: number;
+  plate: { tone: number; frost: number };
+  noise: ReturnType<typeof iceNoise>;
+};
+type IceLayers = { color: Uint8ClampedArray; detail: Uint8ClampedArray; relief: Float32Array };
+
 // RGBA: sRGB ice + emission mask, linear object-space normal + roughness.
-export function iceMap(seed: string, width: number) {
+export function bakeIce(
+  seed: string,
+  width: number,
+  edges: 'natural' | 'sharp',
+  paint: (point: IceSample, layers: IceLayers, n: number) => void
+) {
   if (!Number.isInteger(width) || width < 2 || width % 2) {
     throw new RangeError('Ice map width must be a positive even integer');
   }
   const random = new SeededRandom(seed);
-  const nearby = plateField(random);
+  const { nearby, count } = plateField(random);
   const noise = iceNoise(random);
   const height = width / 2;
   const color = new Uint8ClampedArray(width * height * 4);
   const detail = new Uint8ClampedArray(color.length);
   const relief = new Float32Array(width * height);
+  const layers = { color, detail, relief };
+  const sharp = edges === 'sharp';
   const step = tau / width;
   // SphereGeometry uses -X at u=0, +Z at u=0.25 and +Y at v=1.
   const cos = Float64Array.from({ length: width }, (_, i) => Math.cos((i + 0.5) * step));
@@ -120,9 +142,11 @@ export function iceMap(seed: string, width: number) {
       const grain = noise(112 * x, 112 * y, 112 * z);
       const drift = noise(17 * x, 17 * y, 17 * z);
       const fine = noise(53 * x, 53 * y, 53 * z);
-      const px = x + 0.012 * drift + 0.003 * grain;
-      const py = y + 0.009 * fine - 0.002 * grain;
-      const pz = z + 0.013 * noise(21 * z, 21 * x, 21 * y) - 0.004 * fine;
+      const px = sharp ? x + 0.0014 * drift + 0.0007 * grain : x + 0.012 * drift + 0.003 * grain;
+      const py = sharp ? y + 0.0011 * fine - 0.0004 * grain : y + 0.009 * fine - 0.002 * grain;
+      const pz = sharp
+        ? z + 0.0016 * noise(21 * z, 21 * x, 21 * y) - 0.0006 * fine
+        : z + 0.013 * noise(21 * z, 21 * x, 21 * y) - 0.004 * fine;
       const cells = nearby(px, py, pz);
       let plate = cells[0];
       let first = Infinity;
@@ -138,12 +162,25 @@ export function iceMap(seed: string, width: number) {
 
       if (!plate || !Number.isFinite(second)) throw new Error('Missing ice plate neighbours');
       const edge = Math.sqrt(second) - Math.sqrt(first);
-      const crack = Math.exp(-edge * 285);
-      const ridge = Math.exp(-(((edge - 0.012) / 0.007) ** 2));
       const tilt =
         (x - plate.x) * plate.tiltX + (y - plate.y) * plate.tiltY + (z - plate.z) * plate.tiltZ;
+      paint({ x, y, z, grain, drift, fine, edge, tilt, plate, noise }, layers, j * width + i);
+    }
+  }
+
+  writeNormals(relief, detail, cos, sin);
+  return { count, color: new Uint8Array(color.buffer), detail: new Uint8Array(detail.buffer) };
+}
+
+export function iceMap(seed: string, width: number) {
+  const { color, detail } = bakeIce(
+    seed,
+    width,
+    'natural',
+    ({ x, y, z, grain, drift, fine, edge, tilt, plate, noise }, { color, detail, relief }, n) => {
+      const crack = Math.exp(-edge * 285);
+      const ridge = Math.exp(-(((edge - 0.012) / 0.007) ** 2));
       const frost = clamp(plate.frost + drift * 0.32 + fine * 0.12 + ridge * 0.32);
-      const n = j * width + i;
       const k = n * 4;
       relief[n] =
         tilt * smooth(clamp(edge / 0.068)) +
@@ -162,10 +199,8 @@ export function iceMap(seed: string, width: number) {
         255 * (crack + 0.11 * Math.exp(-edge * 32)) * clamp(0.18 + noise(3 * x, 3 * y, 3 * z));
       detail[k + 3] = 255 * (0.17 + 0.66 * frost);
     }
-  }
-
-  writeNormals(relief, detail, cos, sin);
-  return { color: new Uint8Array(color.buffer), detail: new Uint8Array(detail.buffer) };
+  );
+  return { color, detail };
 }
 
 function writeNormals(
