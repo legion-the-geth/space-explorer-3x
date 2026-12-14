@@ -41,6 +41,8 @@ Choisir **Lune** et tourner doucement autour de la frontière entre jour et nuit
 
 Déplier **Réglages de l’eau** pour isoler les courants (reflet à 0 %), lisser le reflet (scintillement à 0 %) ou comparer les éclats ×1, ×2 et ×4. **Réinitialiser** conserve la caméra et restaure les phases et réglages initiaux. L’eau reprend le profil validé à 15 % de contraste, 50 % de reflet et 150 % de scintillement en ×4. Le ciel retrouve ses ombres portées, 20 % de couverture, 2 % d’épaisseur, 200 % de dérive et la rotation différentielle. Les bras tournent en 300 s, le mur de l’œil en 120 s (×2,5). [Forcer WebGL 2](http://localhost:5173/ocean.html?webgl&still).
 
+Pour retrouver le [réglage retenu par Matthieu sur Nérée](docs/RENDU_ASTRAL.md#nérée-en-mouvement), choisir **Différentielle**, régler **Dérive** à **240 %**, **Tour des bras extérieurs** à **360 s** et **Près de l’œil** à **×4** (90 s). En vue **Rasant**, suivre les premières crêtes éclairées quand le cyclone sort de la nuit.
+
 **Prototype PixiJS** — Ouvrir http://localhost:5173. Utiliser la molette pour zoomer, le bouton milieu ou Espace + glisser pour se déplacer, le clic gauche pour examiner une étoile et Échap pour revenir.
 
 Les [conventions](docs/CONVENTIONS.md) détaillent le build, le formatage et les limites des contrôles actuels.

@@ -241,13 +241,14 @@ Matthieu apprécie l’aspect cotonneux de `2220ae7`. Les [réglages](../../../s
 - [x] Revoir l’eau seule avec Matthieu. Il apprécie le scintillement et préfère les courants à 13 %, le reflet à 50 % et le scintillement à 150 %.
 - [x] Matthieu retient ×4 et ajuste le contraste des courants à 15 %. Le reflet reste à 50 % et le scintillement à 150 %.
 - [x] Matthieu valide l’eau seule après stabilisation du scintillement.
-- [ ] Comparer les deux intensités de D4 avec Matthieu, vérifier les ombres et la cohérence avec la géante et sa lune, puis intégrer le monde océanique à First Light.
+- [x] Matthieu juge cohérentes les silhouettes de Nérée, d’Auréon et d’Iska. Il valide le mouvement du [cyclone de Nérée](../../RENDU_ASTRAL.md#nérée-en-mouvement) dans le laboratoire.
+- [ ] Comparer les deux intensités de D4, terminer la revue des ombres puis intégrer Nérée à First Light.
 
 Le choix du cadrage initial, la revue des cinq astres et la mesure sur GPU cible restent ouverts. La validation de ce premier ensemble permet de poursuivre la phase 2.
 
 #### Laboratoire océanique — 14 décembre 2026
 
-Le [laboratoire de développement](../../../ocean.html) présente FL-01 c sans nuages, avec la graine de la fixture. La V1 garde les courants fixes et représente l’agitation de l’eau dans le reflet. La [scène](../../ARCHITECTURE.md#laboratoire-océanique) est indépendante du gros plan de la géante.
+Le [laboratoire de développement](../../../ocean.html) a d’abord présenté Nérée (FL-01 c) sans nuages, avec la graine de la fixture. La V1 garde les courants fixes et représente l’agitation de l’eau dans le reflet. La [scène](../../ARCHITECTURE.md#laboratoire-océanique) est indépendante du gros plan de la géante.
 
 - [x] Ajouter les [trois finesses](../../RENDU_ASTRAL.md#océans) et reprendre les réglages de Matthieu à l’ouverture. En WebGL 2 forcé, ×1 reproduit exactement les pixels du globe de `267c19e` avec ces réglages à 1 440 × 810, avant et après zoom.
 - [x] Vérifier sous Chromium 160 et SwiftShader le retour à ×2 par réinitialisation en WebGPU, WebGL 2 forcé et repli automatique. Sur les deux moteurs, en pause, l’aller-retour entre les finesses conserve la phase. Les variantes donnent les mêmes pixels quand le reflet ou le scintillement est nul. Les 34 tests et le lint passent.
@@ -270,8 +271,9 @@ En vue **Rasant** à 1 440 × 810, caméra fixe, comparer 24 phases régulièrem
 - [x] Matthieu valide les noms Nérée, Auréon et Iska. Il juge la rotation rigide en 105 s trop rapide et propose 200 % de dérive pour un tour des bras en 300 s.
 - [x] Comparer les modes **Rigide** et **Différentielle** dans le [laboratoire](../../../ocean.html). Le facteur ×2,5 ramène la période du mur de l’œil à 120 s. Régler la dérive de 100 à 400 %, les bras de 120 à 600 s et le facteur de ×1 à ×4. Pouvoir arrêter séparément la dérive et la rotation.
 - [x] Vérifier sous Chromium 160 et SwiftShader le raccord du fondu, le facteur ×1 identique au mode rigide, les allers-retours en pause et la réinitialisation. Après 600 s à dérive et scintillement coupés, aucun pixel différent en WebGL 2 forcé (1 240 × 712) et un pixel à un niveau de rouge près en WebGPU (1 120 × 680). Repli automatique et extrêmes des curseurs vérifiés à 390 × 810. Les 43 tests, le lint et le build passent.
-- [ ] Revoir les [vitesses du cyclone](../../RENDU_ASTRAL.md#nuages-haute-atmosphère-et-magnétosphère) avec Matthieu et observer les ombres en vue **Rasant** et **Croissant**.
-- [ ] Essayer l’amplification progressive de 2 à 5 % selon le diamètre apparent et comparer le résultat à une épaisseur fixe.
+- [x] Le 14 décembre 2026, Matthieu valide la rotation différentielle de `ca255fd` sur son poste. Il retient [240 % de dérive, 360 s pour les bras et ×4 près de l’œil](../../RENDU_ASTRAL.md#nérée-en-mouvement), soit 90 s pour le mur. Le relais lui paraît fluide et le mouvement naturel. Cette observation qualitative laisse les mesures de la phase 3 ouvertes.
+- [ ] Examiner les ombres sur l’eau en vue **Rasant** et **Croissant** avec ce profil. Retrouver la sortie de nuit du cyclone au passage des crêtes dans la lumière orangée.
+- [ ] Essayer [l’amplification progressive de 2 à 5 %](../../RENDU_ASTRAL.md#dépenser-le-budget-graphique-là-où-le-détail-se-voit) selon le diamètre apparent et comparer le résultat à une épaisseur fixe.
 
 **Bilan de complétion** — À renseigner après réalisation.
 

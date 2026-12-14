@@ -102,15 +102,33 @@ Les trois curseurs vont de 0 à 200 % de l’intensité d’origine. À 0 % de c
 
 ### Nuages, haute atmosphère et magnétosphère
 
-**Étude de FL-01 c, 14 décembre 2026.** Après validation de l’eau seule, Matthieu souhaite commencer par le relief sculptural de l’étude E. Une couche unique combine une spirale, des fronts et des bancs isolés. Les cœurs denses masquent l’eau, les bords la laissent transparaître. La première dérive conserve les formes. Leur évolution interne dépendra de la revue en mouvement.
+#### Nérée en mouvement
 
-Dans le [laboratoire](ARCHITECTURE.md#laboratoire-océanique), Matthieu apprécie les crêtes orangées au crépuscule et les sommets qui dépassent du disque. Il juge le relief cohérent avec la géante et la lune. Pour Nérée, il retient 20 % de couverture dense et souhaite accorder la dérive au mouvement des bras extérieurs. Il préfère une épaisseur maximale de 2 % du rayon de près et de 5 % de loin. La transition progressive selon le diamètre apparent reste à essayer.
+Le 14 décembre 2026, Matthieu a validé l’eau puis le mouvement des nuages de Nérée (FL-01 c) dans le [laboratoire océanique](ARCHITECTURE.md#laboratoire-océanique). Une couche unique inspirée de l’étude E réunit une spirale, des fronts et des bancs isolés. Les cœurs denses masquent l’eau, les bords la laissent transparaître. Les trouées laissent assez de place au reflet pour donner la mesure de l’océan.
 
-**Cyclone de Nérée.** Matthieu trouve le tour en 105 s trop rapide par rapport à la dérive. Il apprécie le couple 200 % et 300 s. À la périphérie théorique de la spirale, la vitesse tangentielle de rotation est alors proche de la vitesse de déplacement de l’œil sur le globe. Les directions de ces deux mouvements peuvent se renforcer ou se contrarier. Comparer aussi 100 % et 600 s, puis 400 % et 150 s pour conserver le même rapport.
+| Réglage | Ouverture et réinitialisation de `ca255fd` | Choix de Matthieu en gros plan |
+|---|---:|---:|
+| Contraste des courants | 15 % | 15 % |
+| Reflet stellaire | 50 % | 50 % |
+| Scintillement et finesse | 150 %, ×4 | 150 %, ×4 |
+| Couverture dense | 20 % | 20 % |
+| Épaisseur maximale en proportion du rayon | 2 % | 2 % |
+| Dérive du ciel | 200 % | **240 %** |
+| Tour des bras extérieurs | 300 s | **360 s** |
+| Accélération près de l’œil en mode différentiel | ×2,5 | **×4** |
+| Tour du mur de l’œil, calculé | 120 s | **90 s** |
 
-En vue **Rasant**, décocher **Dérive**, laisser tourner quelques secondes, puis alterner entre **Rigide** et **Différentielle**. À ×2,5, le mur de l’œil tourne en 120 s pendant que les bras extérieurs gardent leur tour en 300 s. Surveiller la continuité de la spirale à la jonction et la netteté des crêtes pendant le fondu. Rétablir la dérive pour juger les vitesses ensemble. En pause, comparer **Nuages** et **Ombres** sur l’eau.
+**Équilibre du mouvement.** La première rotation rigide en 105 s donnait l’impression que le cyclone tournait trop vite par rapport au ciel. Rapprocher la vitesse en bord de spirale de la vitesse de dérive a fourni un premier repère à 200 % et 300 s. Les couples 100 % et 600 s ou 400 % et 150 s gardent ce même rapport. À l’essai, Matthieu a préféré accélérer la dérive et ralentir les bras, tout en accélérant le mur de l’œil. Avec ce réglage, le ciel fait le tour de Nérée en 500 s, les bras en 360 s et le mur en 360 ÷ 4 = 90 s. Matthieu trouve le mouvement naturel, le raccord avec les nuages voisins convaincant et le relais au centre très fluide.
 
-**Diversité à explorer.** Pour chaque famille de mondes, définir des valeurs centrales et des bornes adaptées à ses propriétés. Tirer les écarts à partir de la graine en raréfiant progressivement les extrêmes. Pour la rotation, essayer une dispersion bornée sur le logarithme de la vitesse autour d’une valeur liée aux vents. Distinguer la durée à l’écran de la période physique. Réserver les groupes de petits cyclones rapides à un régime rare qui lie nombre, taille et vitesse. Les fréquences et les liens éventuels avec l’activité interne restent à étudier.
+**Scène à retrouver.** En vue **Rasant**, conserver la dérive et regarder le cyclone sortir de la nuit. Les premières crêtes prennent une teinte orangée alors que l’eau en dessous reste sombre. C’est le moment que Matthieu a particulièrement aimé. Pour isoler le mouvement interne, décocher ensuite **Dérive**, laisser tourner et comparer **Rigide** et **Différentielle**. En pause, alterner **Nuages** et **Ombres** pour examiner leur projection sur l’eau.
+
+**Choix de rendu.** Les petites variations de la normale suffisent à suggérer l’agitation de l’eau à cette distance. Les nuages dérivent sans bourgeonnement général. Le cyclone tourne autour de son œil tout en dérivant avec le ciel. Sur les essais de [rotation différentielle](ARCHITECTURE.md#laboratoire-océanique), un cycle court appliqué à toute la spirale ramenait trop souvent le cœur à sa forme initiale. Un cycle long étirait les bras en stries. Le mur de l’œil peut désormais accomplir des tours complets, tandis que deux lectures de la texture des bras intérieurs se relaient en fondu sur 15°.
+
+#### Variété des atmosphères
+
+Pour chaque famille de mondes, définir des valeurs centrales et des bornes adaptées à ses propriétés. Tirer les écarts à partir de la graine en raréfiant progressivement les extrêmes. Pour la rotation, essayer une dispersion bornée sur le logarithme de la vitesse autour d’une valeur liée aux vents. Distinguer la durée à l’écran de la période physique. Réserver les groupes de petits cyclones rapides à un régime rare qui lie nombre, taille et vitesse. Les liens éventuels avec l’activité interne restent à étudier.
+
+Le réglage préféré sur Nérée sert de repère visuel. La fréquence de tels phénomènes dans la galaxie reste ouverte. Privilégier la génération procédurale et, si une texture externe est utile, l’employer comme matière première déclinable.
 
 Priorité aux ombres des nuages sur le sol ou l’océan, même approximées. Elles donnent à lire l’altitude et la direction de la lumière. Une éclaircie doit découvrir la surface qui lui correspond.
 
@@ -136,7 +154,9 @@ Matthieu apprécie les pôles, les deux sens de circulation, les différences de
 
 **Relief des nuages.** Le nouvel essai élargit les deux couches. Les bancs inférieurs reprennent la teinte locale des bandes et leurs crêtes se distinguent des flancs plus sombres. Le voile crème, plus rapide, laisse davantage transparaître les bancs. Distinguer la surface couverte de l’opacité maximale permet de donner de l’ampleur aux nuages tout en conservant les trouées bleu pétrole. Matthieu apprécie le relief cotonneux ainsi obtenu. Ce rendu sert de référence pour le [panneau de réglage](../src/firstLight/CloudPanel.svelte).
 
-**Plages à explorer.** Pour trouver les limites visuelles de chaque matière, faire varier séparément l’opacité, la couverture et les altitudes à caméra et vents figés. Reprendre ensuite le mouvement pour juger la séparation des couches. Sur la géante, les bancs de référence ont 75 % d’opacité maximale et environ 37 % de couverture dense. Le voile atteint 68 % d’opacité et environ 13 % de couverture dense. Le monde océanique pourra reprendre les mêmes paramètres en choisissant ses propres plages, avec un contrôle supplémentaire de la visibilité des courants et du reflet de l’étoile entre les nuages.
+**Plages à explorer.** Pour trouver les limites visuelles de chaque matière, faire varier séparément l’opacité, la couverture et les altitudes à caméra et vents figés. Reprendre ensuite le mouvement pour juger la séparation des couches. Sur la géante, les bancs de référence ont 75 % d’opacité maximale et environ 37 % de couverture dense. Le voile atteint 68 % d’opacité et environ 13 % de couverture dense.
+
+**Piste pour Auréon.** Matthieu remarque que les couches s’effacent au bord du disque, là où les sommets de Nérée se détachent sur le ciel. Essayer de prolonger les bancs au-delà du limbe en conservant les bandes fines, le voile et leurs vents distincts. Comparer les deux planètes et les plaques de glace d’Iska sous une même lumière. Évaluer séparément l’intérêt de la rotation différentielle pour le grand vortex d’Auréon.
 
 Dans les anneaux, faire varier la densité des particules, les lacunes et la transparence. Utiliser le même profil radial pour le disque et son ombre sur la géante. À l’opposé de l’étoile, la géante plonge une partie des anneaux dans l’ombre. Vérifier la continuité de ces effets en faisant passer la caméra de part et d’autre du plan.
 
@@ -190,6 +210,10 @@ La lumière stellaire éclaire les matières en tenant compte des ombres et occu
 Après First Light, les [instruments](https://github.com/legion-the-geth/space-explorer-3x/issues/5) pourraient interroger les mêmes structures avec leur propre résolution et leurs incertitudes. Sur une lune d’apparence ordinaire, l’infrarouge pourrait signaler des fissures chaudes au pôle sud. Une signature spectrométrique près de ces fissures donnerait une raison d’y envoyer une sonde. Ultraviolet, magnétométrie, radar et recherche de biosignatures ouvrent d’autres lectures. Les fausses couleurs doivent être identifiables.
 
 ## Dépenser le budget graphique là où le détail se voit
+
+**Relief à distance, essai proposé.** La [loupe procédurale](PROJECT.md#direction-artistique) fixe le caractère de chaque monde. Une correction visuelle supplémentaire pourrait maintenir la lisibilité des volumes quand le disque rétrécit. Sur Nérée, Matthieu préfère une épaisseur maximale de 2 % du rayon visuel en gros plan et de 5 % de loin. À 2 % de loin, les crêtes s’aplatissent. En gros plan, le relief modéré préserve l’impression d’immensité de l’océan.
+
+Comparer une épaisseur fixe à une transition continue pilotée par le diamètre apparent du globe à l’écran. Garder la même phase, la même lumière et la même couverture. Vérifier la silhouette et les ombres dans les deux sens du zoom. Les diamètres de début et de fin restent à déterminer. Si l’essai est concluant, examiner les couches d’Auréon, puis éventuellement les reliefs rocheux, avec des amplitudes propres à chaque matière. Conserver les dimensions physiques et les mesures de la fiche.
 
 Ordres de grandeur proposés pour le diamètre apparent. Les seuils restent à mesurer et les transitions doivent préserver les motifs reconnaissables.
 

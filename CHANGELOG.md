@@ -10,6 +10,8 @@ Tous les changements notables de ce projet sont documentés dans ce fichier.
 
 ### First Light — 14 décembre 2026
 
+- Matthieu valide le [mouvement des nuages de Nérée](docs/RENDU_ASTRAL.md#nérée-en-mouvement). Son réglage de référence associe 240 % de dérive, un tour des bras en 360 s et une vitesse quadruplée près de l’œil, soit un tour en 90 s. Les réglages de démarrage du laboratoire restent inchangés.
+
 - Sur Nérée, les modes **Rigide** et **Différentielle** permettent de comparer le mouvement des nuages. Par défaut, la dérive est à 200 %, les bras tournent en 300 s et le mur de l’œil en 120 s. Deux cases permettent de suspendre séparément la dérive et la rotation. Les ombres suivent les deux mouvements. Le laboratoire démarre à 20 % de couverture dense et 2 % d’épaisseur maximale.
 
 - Les fiches affichent les noms validés Auréon (géante annelée) et Iska (lune glacée). Le laboratoire présente Nérée (monde océanique). Les désignations FL-01 et les graines restent inchangées.
