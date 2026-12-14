@@ -228,6 +228,7 @@ Matthieu apprécie l’aspect cotonneux de `2220ae7`. Les [réglages](../../../s
 
 - [x] Régler séparément l’opacité maximale et la couverture de chaque couche entre 0 et 100 %. La couverture est une estimation de surface dense avant animation. Sur la graine de référence à 512 × 256, les consignes 0, 5, 25, 50, 90 et 100 % sont reproduites à moins d’un point sur les deux masques.
 - [x] Modifier les altitudes minimale et maximale en préservant l’ordre des couches. Doubler les altitudes de référence, puis réinitialiser sans changer la phase des vents. Conserver les réglages lors du passage sur la lune.
+- [x] Consigner les [trois profils essayés par Matthieu sur FL-01 d](../../RENDU_ASTRAL.md#trois-profils-pour-fl-01-d). Il préfère le 2 pour cette géante. Le 3 ouvre une piste de comparaison des teintes à forte couverture. Les bornes des curseurs servent à explorer les variantes par monde. Le profil de démarrage reste inchangé.
 - [x] Vérifier les extrêmes, la remise à zéro et le mode pause. Sur le build sous Chromium 160 et SwiftShader à 1 600 × 900, les deux opacités nulles donnent le mode **Base** au pixel près. Le retour aux réglages de départ est également identique en WebGPU, WebGL 2 forcé et repli automatique. La couverture maximale conserve le relief. Les 29 tests, le lint et le build passent. Les performances sur GPU physique restent à mesurer.
 
 **Bilan de complétion** — À renseigner après réalisation.

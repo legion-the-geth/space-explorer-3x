@@ -122,6 +122,23 @@ Matthieu apprécie les pôles, les deux sens de circulation, les différences de
 
 Dans les anneaux, faire varier la densité des particules, les lacunes et la transparence. Utiliser le même profil radial pour le disque et son ombre sur la géante. À l’opposé de l’étoile, la géante plonge une partie des anneaux dans l’ombre. Vérifier la continuité de ces effets en faisant passer la caméra de part et d’autre du plan.
 
+#### Trois profils pour FL-01 d
+
+Le 14 décembre 2026, Matthieu a comparé trois réglages sur la géante annelée de First Light. **Il préfère le 2 pour FL-01 d**, avec ses bandes caramel et bleu pétrole. Les valeurs ci-dessous sont celles lues sur les curseurs après ajustement. Les altitudes sont exprimées en pourcentage du rayon visuel. Pour reproduire les essais 2 et 3, utiliser directement les altitudes du tableau. Le bouton **Altitudes ×2** a servi de point de départ.
+
+| Réglage | Couche | Opacité maximale | Couverture dense | Base | Sommet |
+|---|---|---:|---:|---:|---:|
+| 1 | Bancs bas | 95 % | 20 % | 0,5 % | 2 % |
+| 1 | Voile crème | 95 % | 20 % | 2,5 % | 5 % |
+| 2 | Bancs bas | 95 % | 30 % | 0,5 % | 3 % |
+| 2 | Voile crème | 50 % | 20 % | 3,5 % | 6 % |
+| 3 | Bancs bas | 50 % | 70 % | 0,5 % | 3 % |
+| 3 | Voile crème | 50 % | 70 % | 3,5 % | 6 % |
+
+Le 1 fait ressortir les crêtes claires. Le 2 garde des bancs denses et des trouées colorées sous un voile plus transparent. Le 3 conserve les altitudes du 2 et étend les deux couches. Là où elles atteignent toutes deux 50 % d’opacité, le mélange laisse 25 % de contribution directe au fond avant éclairage. Les 70 % de couverture de chaque couche ne renseignent pas à eux seuls sur leur recouvrement. Le rendu actuel paraît très clair à Matthieu. Essayer à réglages constants des gaz ocre ou bleu ardoise pour juger la lisibilité des bandes sous les nuages.
+
+**Génération future.** Retenir les bornes du panneau comme enveloppe d’exploration initiale. L’opacité et la couverture vont de 0 à 100 %, les altitudes de 0 à 8 % du rayon visuel. Garder les quatre altitudes ordonnées, avec un écart minimal de 0,1 point. À partir des propriétés de chaque monde, choisir des plages compatibles avec sa composition, ses motifs et ses couleurs, puis faire varier les paramètres ensemble à partir de la graine. Éprouver ces combinaisons sous plusieurs éclairages avant de fixer leur fréquence. Sur un monde océanique, vérifier aussi ce qui reste visible des courants et du reflet stellaire.
+
 ## Observer une étoile
 
 La photosphère granulée et la couronne irrégulière donnent sa signature à l’étoile de First Light. À terme, faire évoluer la granulation, les taches stellaires et la rotation selon la latitude. Des arches de plasma et des éruptions localisées pourraient traduire une activité plus intense. Le joueur apprendrait à reconnaître un environnement agité avant de disposer d’une mesure du vent stellaire.
