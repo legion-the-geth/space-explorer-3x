@@ -1,6 +1,8 @@
+import { Vector3 } from 'three/webgpu';
 import { describe, expect, it } from 'vitest';
 import { firstLight, surfaceInputs } from '../simulation/firstLight';
-import { weatherField, weatherMap } from './oceanWeather';
+import { weatherMotion } from './oceanClouds';
+import { cycloneAxis, weatherField, weatherMap } from './oceanWeather';
 
 const seed = surfaceInputs(firstLight.bodies, 'ocean').surfaceSeed;
 
@@ -29,7 +31,7 @@ describe('ocean weather', () => {
   it('covers the requested fraction of the sphere with dense cloud columns', () => {
     const width = 512;
     const { bytes, shifts } = weatherMap(seed, width);
-    for (const percent of [15, 24, 30, 40]) {
+    for (const percent of [15, 20, 24, 30, 40]) {
       const shift = shifts[percent] ?? NaN;
       let dense = 0;
       let total = 0;
@@ -43,5 +45,43 @@ describe('ocean weather', () => {
       }
       expect(Math.abs((100 * dense) / total - percent)).toBeLessThan(1);
     }
+  });
+});
+
+describe('ocean cyclone motion', () => {
+  const eye = new Vector3(...cycloneAxis);
+  const east = new Vector3(0, 1, 0).cross(eye).normalize();
+
+  it('keeps the eye on the drifting sky through a longitude wrap', () => {
+    const motion = weatherMotion();
+    for (let i = 1; i <= 5; i++) {
+      motion.advance(300, 1, 105);
+      const current = eye.clone().applyAxisAngle(new Vector3(0, 1, 0), (i * Math.PI) / 2);
+      current.applyMatrix3(motion.sky).applyMatrix3(motion.cyclone);
+      expect(current.distanceTo(eye)).toBeLessThan(1e-12);
+    }
+  });
+
+  it('pauses and retimes the spin without moving the surrounding sky or losing phase', () => {
+    const motion = weatherMotion();
+    const arm = () => east.clone().applyMatrix3(motion.cyclone);
+    motion.advance(105 / 4, 0, 105);
+    const quarter = arm();
+    expect(quarter.dot(east)).toBeCloseTo(0);
+    motion.advance(60, 0, 0);
+    expect(arm()).toEqual(quarter);
+    motion.advance(90, 0, 120);
+    expect(arm().distanceTo(east)).toBeLessThan(1e-12);
+    expect(motion.sky.equals(weatherMotion().sky)).toBe(true);
+  });
+
+  it('resets both phases before the next frame', () => {
+    const motion = weatherMotion();
+    motion.advance(71, 2, 90);
+    motion.reset();
+    const fresh = weatherMotion();
+    for (const state of [motion, fresh]) state.advance(15, 1, 105);
+    expect(motion.sky).toEqual(fresh.sky);
+    expect(motion.cyclone).toEqual(fresh.cyclone);
   });
 });

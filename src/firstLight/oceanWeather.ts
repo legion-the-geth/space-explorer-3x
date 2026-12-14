@@ -4,13 +4,22 @@ import { volumeNoise } from './noise';
 
 const tau = Math.PI * 2;
 const clamp = (x: number) => Math.min(1, Math.max(0, x));
+const longitude = 0.23;
+const latitude = 0.38;
+export const cycloneAxis = [
+  Math.sin(longitude) * Math.cos(latitude),
+  Math.sin(latitude),
+  Math.cos(longitude) * Math.cos(latitude),
+] as const;
+export const cycloneEdge = 0.89;
+export const cycloneCore = cycloneEdge + 1 / 16;
 
 // One storm on the lit shoulder of FL-01 c. Project onto its tangent plane
 // so the eye and the arms have no dependency on the texture seam.
 function spiral(x: number, y: number, z: number) {
-  const east = x * Math.cos(0.23) - z * Math.sin(0.23);
-  const forward = x * Math.sin(0.23) + z * Math.cos(0.23);
-  const north = y * Math.cos(0.38) - forward * Math.sin(0.38);
+  const east = x * Math.cos(longitude) - z * Math.sin(longitude);
+  const forward = x * Math.sin(longitude) + z * Math.cos(longitude);
+  const north = y * Math.cos(latitude) - forward * Math.sin(latitude);
   const radius = Math.hypot(east, north * 1.24);
   const angle = Math.atan2(north * 1.24, east) + 8.7 * Math.exp(-radius * 5.6);
   const arms = Math.cos(2 * angle) + 0.4 * Math.sin(3 * angle + radius * 9);
@@ -38,15 +47,19 @@ export function weatherField(seed: string) {
     }
     const bend = 0.16 * noise(a * 3, b * 4, c * 3 + 15);
     const front = noise(3 * a, 7 * (b + bend), 3 * c) + 0.36 * noise(8 * a, 17 * b, 8 * c);
-    const storm = clamp((x * 0.212 + y * 0.371 + z * 0.904 - 0.89) * 16);
+    const alignment = x * cycloneAxis[0] + y * cycloneAxis[1] + z * cycloneAxis[2];
+    const storm = clamp((alignment - cycloneEdge) / (cycloneCore - cycloneEdge));
     const filament = noise(9 * a, 92 * (b + bend * 0.45), 9 * c);
     const belt =
       0.22 + 0.32 * front + 0.12 * Math.exp(-60 * (front - 0.21) ** 2) + 0.081 * filament;
-    const coverage =
-      belt +
-      (storm > 0
-        ? storm * (spiral(0.46 * x + 0.54 * a, 0.46 * y + 0.54 * b, 0.46 * z + 0.54 * c) - belt)
-        : 0);
+    let coverage = belt;
+    if (storm > 0) {
+      // Pin the eye to the rotation axis while keeping the arms turbulent.
+      const t = clamp((1 - alignment) / 0.005);
+      const warp = 0.54 * t * t * (3 - 2 * t);
+      const arms = spiral(x + warp * (a - x), y + warp * (b - y), z + warp * (c - z));
+      coverage += storm * (arms - belt);
+    }
 
     // Independent scales break a front into domed towers and fraying edges.
     const cells = noise(x * 29, y * 29, z * 29);

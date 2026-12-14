@@ -104,7 +104,11 @@ Les trois curseurs vont de 0 à 200 % de l’intensité d’origine. À 0 % de c
 
 **Étude de FL-01 c, 14 décembre 2026.** Après validation de l’eau seule, Matthieu souhaite commencer par le relief sculptural de l’étude E. Une couche unique combine une spirale, des fronts et des bancs isolés. Les cœurs denses masquent l’eau, les bords la laissent transparaître. La première dérive conserve les formes. Leur évolution interne dépendra de la revue en mouvement.
 
-Dans le [laboratoire](ARCHITECTURE.md#laboratoire-océanique), observer les sommets qui accrochent encore la lumière du crépuscule au-dessus de l’eau sombre. En pause, comparer le contour du globe et la longueur des ombres à couverture fixe. L’essai initial propose 24 % de couverture dense et 3,5 % d’épaisseur maximale. La comparaison locale avec la géante et la lune permet de juger la cohérence de la stylisation avant de retenir l’amplitude.
+Dans le [laboratoire](ARCHITECTURE.md#laboratoire-océanique), Matthieu apprécie les crêtes orangées au crépuscule et les sommets qui dépassent du disque. Il juge le relief cohérent avec la géante et la lune. Pour Nérée, il retient 20 % de couverture dense et 100 % de dérive. Il préfère une épaisseur maximale de 2 % du rayon de près et de 5 % de loin. La transition progressive selon le diamètre apparent reste à essayer.
+
+**Cyclone de Nérée.** En vue **Rasant**, couper la dérive et suivre les bras autour de l’œil. Comparer 90, 105 et 120 secondes par tour. Rétablir la dérive pour regarder passer les crêtes dans la lumière rasante. En pause, alterner **Nuages** et **Ombres** pour examiner la projection des bras sur l’eau.
+
+**Diversité à explorer.** Pour chaque famille de mondes, définir des valeurs centrales et des bornes adaptées à ses propriétés. Tirer les écarts à partir de la graine en raréfiant progressivement les extrêmes. Pour la rotation, essayer une dispersion bornée sur le logarithme de la vitesse autour d’une valeur liée aux vents. Distinguer la durée à l’écran de la période physique. Réserver les groupes de petits cyclones rapides à un régime rare qui lie nombre, taille et vitesse. Les fréquences et les liens éventuels avec l’activité interne restent à étudier.
 
 Priorité aux ombres des nuages sur le sol ou l’océan, même approximées. Elles donnent à lire l’altitude et la direction de la lumière. Une éclaircie doit découvrir la surface qui lui correspond.
 

@@ -72,6 +72,7 @@ async function start() {
   const shell = new Mesh(sphere, clouds.material);
   scene.add(new Mesh(sphere, water.material), shell);
   let speed = 1;
+  let period = 0;
   let playing = !params.has('still') && !reduced.matches;
   let frame = 0;
   let lastTime = 0;
@@ -83,7 +84,7 @@ async function start() {
   function tick(now: number) {
     const elapsed = Math.max(0, now - lastTime);
     water.phase.value = (water.phase.value + elapsed * 0.0016) % (4 * Math.PI);
-    if (shell.visible) clouds.drift.value = (clouds.drift.value + (elapsed * speed) / 1200000) % 1;
+    if (shell.visible) clouds.motion.advance(elapsed / 1000, speed, period);
     lastTime = now;
     draw();
     frame = requestAnimationFrame(tick);
@@ -92,7 +93,8 @@ async function start() {
   function syncMotion() {
     cancelAnimationFrame(frame);
     const visible =
-      (water.shimmer.value > 0 && water.reflection.value > 0) || (shell.visible && speed > 0);
+      (water.shimmer.value > 0 && water.reflection.value > 0) ||
+      (shell.visible && (speed > 0 || period > 0));
     motion.disabled = !visible || reduced.matches;
     motion.textContent = reduced.matches
       ? 'Mouvement réduit'
@@ -134,7 +136,15 @@ async function start() {
     draw();
   }
 
-  const settings = ['currents', 'reflection', 'shimmer', 'coverage', 'thickness', 'speed'] as const;
+  const settings = [
+    'currents',
+    'reflection',
+    'shimmer',
+    'coverage',
+    'thickness',
+    'speed',
+    'period',
+  ] as const;
   const modes = form.querySelectorAll<HTMLButtonElement>('[data-weather]');
   function setWeather(mode: string) {
     shell.visible = mode !== 'clear';
@@ -170,9 +180,16 @@ async function start() {
     for (const name of settings) {
       const input = find<HTMLInputElement>('#' + name);
       const value = input.valueAsNumber;
-      input.style.setProperty('--fill', (value / Number(input.max)) * 100 + '%');
-      find<HTMLOutputElement>('output[for="' + name + '"]').value =
-        value.toLocaleString('fr-FR') + ' %';
+      const min = Number(input.min);
+      input.style.setProperty('--fill', ((value - min) / (Number(input.max) - min)) * 100 + '%');
+      const output = find<HTMLOutputElement>('output[for="' + name + '"]');
+      if (name === 'period') {
+        period = value;
+        output.value = period ? period + ' s' : 'Arrêt';
+        input.setAttribute('aria-valuetext', output.value);
+        continue;
+      }
+      output.value = value.toLocaleString('fr-FR') + ' %';
       if (name === 'coverage') {
         const shift = data.weather.shifts[value];
         if (shift === undefined) throw new RangeError('Invalid cloud coverage');
@@ -208,7 +225,7 @@ async function start() {
     for (const input of form.querySelectorAll('input')) input.value = input.defaultValue;
     setScale(defaultScale);
     setWeather('shadows');
-    clouds.drift.value = 0;
+    clouds.motion.reset();
     water.phase.value = 0;
     adjust();
   });

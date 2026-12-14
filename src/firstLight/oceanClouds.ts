@@ -1,4 +1,11 @@
-import { type DataTexture, MeshBasicNodeMaterial, type Node, type Vector3 } from 'three/webgpu';
+import {
+  type DataTexture,
+  Matrix3,
+  Matrix4,
+  MeshBasicNodeMaterial,
+  type Node,
+  Vector3,
+} from 'three/webgpu';
 import {
   Break,
   Fn,
@@ -19,24 +26,68 @@ import {
   vec3,
   vec4,
 } from 'three/tsl';
+import { cycloneAxis, cycloneCore, cycloneEdge } from './oceanWeather';
 
 const tau = 2 * Math.PI;
 const base = 1.004;
+const eye = new Vector3(...cycloneAxis);
+
+// Inverse rotations for sampling the baked map. Spin in the drifting frame
+// so the eye travels with the fronts, even across the longitude seam.
+export function weatherMotion() {
+  const sky = new Matrix3();
+  const cyclone = new Matrix3();
+  const rotation = new Matrix4();
+  let drift = 0;
+  let spin = 0;
+
+  function advance(seconds: number, speed: number, period: number) {
+    drift = (drift + (seconds * speed) / 1200) % 1;
+    if (period > 0) spin = (spin + seconds / period) % 1;
+    sky.setFromMatrix4(rotation.makeRotationY(-tau * drift));
+    cyclone.setFromMatrix4(rotation.makeRotationAxis(eye, tau * spin));
+  }
+
+  function reset() {
+    drift = spin = 0;
+    sky.identity();
+    cyclone.identity();
+  }
+
+  return { sky, cyclone, advance, reset };
+}
 
 export function oceanClouds(map: DataTexture, direction: Vector3) {
   const star = vec3(direction);
-  const thickness = uniform(0.035);
+  const thickness = uniform(0.02);
   const shift = uniform(0);
-  const drift = uniform(0);
+  const motion = weatherMotion();
+  const sky = uniform(motion.sky);
+  const cyclone = uniform(motion.cyclone);
   const shadows = uniform(1);
   const material = new MeshBasicNodeMaterial({ transparent: true, depthWrite: false });
 
-  // One rigid rotation for the camera rays, self-shading and the shadow on water.
-  function sample(p: Node<'vec3'>, mip: Node<'float'>) {
-    const n = p.normalize();
-    const u = n.z.atan(n.x.negate()).div(tau).sub(drift);
+  function lookup(n: Node<'vec3'>, mip: Node<'float'>) {
+    const u = n.z.atan(n.x.negate()).div(tau);
     const v = n.y.clamp(-1, 1).asin().div(Math.PI).add(0.5);
-    const field = texture(map, vec2(u, v)).level(mip);
+    return texture(map, vec2(u, v)).level(mip);
+  }
+
+  // Blend samples only in the outer arms. Blending angles would wind up
+  // the boundary and snap back on every revolution.
+  function sample(p: Node<'vec3'>, mip: Node<'float'>) {
+    const n = sky.mul(p.normalize()).toVar();
+    const alignment = dot(n, vec3(eye));
+    const field = vec4(0).toVar();
+    If(alignment.greaterThan(cycloneEdge), () => {
+      field.assign(lookup(cyclone.mul(n), mip));
+      If(alignment.lessThan(cycloneCore), () => {
+        const weight = smoothstep(cycloneEdge, cycloneCore, alignment);
+        field.assign(mix(lookup(n, mip), field, weight));
+      });
+    }).Else(() => {
+      field.assign(lookup(n, mip));
+    });
     const mask = field.r.add(shift);
     const core = smoothstep(0.425, 0.84, mask);
     const top = core.mul(field.g.mul(0.85).add(0.18)).add(0.105).clamp();
@@ -137,5 +188,5 @@ export function oceanClouds(map: DataTexture, direction: Vector3) {
     return vec4(ambient.add(direct), opacity.mul(1.003).clamp());
   })();
 
-  return { material, shadow, drift, shift, shadows, thickness, base };
+  return { material, shadow, motion, shift, shadows, thickness, base };
 }

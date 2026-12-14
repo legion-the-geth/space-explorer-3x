@@ -265,7 +265,10 @@ En vue **Rasant** à 1 440 × 810, caméra fixe, comparer 24 phases régulièrem
 - [x] Viser l’étude E avec une [enveloppe à épaisseur variable](../../ARCHITECTURE.md#laboratoire-océanique). Conserver le mode **Eau seule**, ajouter **Nuages** et **Ombres**. Dérive régulière, sans déformation des formations. Les réglages de l’eau restent accessibles.
 - [x] Tester la reproductibilité, les pôles, le méridien et la couverture dense à 15, 24, 30 et 40 % à moins d’un point sur la carte de test. Les 37 tests, le lint et le build passent.
 - [x] Vérifier sous Chromium 160 avec SwiftShader les extrêmes, la remise à zéro, les changements de mode, la dérive seule, le scintillement seul et la réduction des mouvements en WebGPU et WebGL 2 forcé. À 1 440 × 810 en WebGL 2 forcé, le mode **Eau seule** en pause retrouve les pixels de `4bede4f`. Repli automatique, changement d’épaisseur et accès aux réglages de l’eau sur écran étroit vérifiés. Performances à mesurer sur GPU physique.
-- [ ] Revoir avec Matthieu la silhouette et les ombres en vue **Rasant** et **Croissant**. Le [laboratoire](../../../ocean.html) démarre à 24 % de couverture dense et 3,5 % d’épaisseur maximale. La planche locale `/captures.local/relief-ocean.html` compare 1 %, 3,5 % et 5 % à la géante et à la lune E ×2, avec des cadrages indépendants.
+- [x] Matthieu juge les trois astres cohérents et apprécie les sommets au crépuscule. Il préfère 20 % de couverture, 100 % de dérive et 2 % d’épaisseur de près, 5 % de loin. La planche locale `/captures.local/relief-ocean.html` conserve les essais initiaux.
+- [x] Animer le [cyclone de Nérée](../../RENDU_ASTRAL.md#nuages-haute-atmosphère-et-magnétosphère) indépendamment de la dérive et garder les ombres synchronisées. En WebGPU et WebGL 2 forcé sous Chromium 160 avec SwiftShader, après 105 secondes sans dérive ni scintillement, le globe retrouve ses pixels de départ à 1 440 × 810. Réinitialisation, arrêt indépendant, réduction des mouvements et repli automatique vérifiés. Les 40 tests, le lint et le build passent.
+- [ ] Revoir avec Matthieu la rotation du cyclone entre 90 et 120 secondes et les ombres en vue **Rasant** et **Croissant**.
+- [ ] Essayer l’amplification progressive de 2 à 5 % selon le diamètre apparent et comparer le résultat à une épaisseur fixe.
 
 **Bilan de complétion** — À renseigner après réalisation.
 

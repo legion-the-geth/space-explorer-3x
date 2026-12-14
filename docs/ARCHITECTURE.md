@@ -40,7 +40,9 @@ Pour animer les pentes, le shader applique deux rotations successives dans les p
 
 Le [shader TSL](../src/firstLight/oceanClouds.ts) parcourt une enveloppe sphérique dont la base se situe à 0,4 % du rayon au-dessus de l’eau. La silhouette peut dépasser le disque. Chaque rayon accumule l’opacité sur 12 à 64 pas selon la longueur traversée, avec arrêt anticipé dans les cœurs opaques. Trois sondages vers l’étoile depuis la profondeur moyenne visible approchent les ombres internes. Cinq sondages depuis l’eau atténuent la lumière et le reflet sous les bancs.
 
-La dérive déplace la longitude de toutes les lectures de la même quantité. À 100 %, elle fait un tour en 20 minutes de lecture visible des nuages. L’animation continue tant que le scintillement ou la dérive est actif, sous réserve de la pause, de la visibilité de l’onglet et de la préférence de mouvement réduit. Le laboratoire reste hors build.
+**Mouvement du ciel.** Le laboratoire calcule deux matrices de rotation à partir de phases indépendantes. La première ramène les directions dans le repère du ciel en dérive (un tour en 20 minutes à 100 %). La seconde tourne autour de l’axe qui sert à générer la spirale. Le générateur atténue les déformations près de l’œil pour le garder sur cet axe. Le shader interpole les deux lectures de la carte uniquement à la périphérie du cyclone. Ce raccord reste continu au passage d’un tour complet. La couverture dense est calibrée sur la carte initiale et peut varier légèrement dans cette zone.
+
+Les rayons de la caméra, l’ombrage interne et les ombres sur l’eau utilisent le même échantillonnage. Régler la période conserve la phase. En mode **Eau seule**, les deux phases du ciel restent figées. La pause, les onglets masqués et la préférence de mouvement réduit suspendent l’animation. Le laboratoire reste hors build.
 
 ## Vue d'ensemble du prototype
 
