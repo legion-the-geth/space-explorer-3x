@@ -26,6 +26,12 @@ First Light et le laboratoire partagent le [matériau de glace](../src/firstLigh
 
 E garde les longues fractures de C et neutralise les contributions des petites plaques à la couleur, aux normales, à la rugosité et à la lueur. Le générateur conserve le nombre de cellules de référence et la séquence de tirages de la matière. Passer de C à E recalcule les textures. Changer la taille des plaques de E réutilise ces textures et reconstruit uniquement le maillage.
 
+### Laboratoire océanique
+
+Vite sert [ocean.html](../ocean.html) uniquement en développement. Le [worker](../src/firstLight/lab/ocean.worker.ts) reçoit la graine de surface de la fixture. Le [générateur](../src/firstLight/ocean.ts) déforme un champ de bruit 3D autour d’axes locaux sur la sphère. La texture linéaire de 2 048 × 1 024 contient le motif des courants dans le canal rouge et trois échantillons de pente dans les autres canaux.
+
+Le [matériau TSL](../src/firstLight/oceanMaterial.ts) colore les courants de l’indigo au bleu pétrole. La normale lisse du globe porte le jour et la nuit. Une normale perturbée anime le reflet de l’étoile. La caméra tourne dans un repère local à éclairage fixe. La boucle s’arrête en pause, quand le reflet ou le scintillement est nul, dans un onglet masqué et en mouvement réduit. Aucun calcul de dynamique des fluides ne fait avancer la simulation.
+
 ## Vue d'ensemble du prototype
 
 L'application suit une architecture en 3 couches séparées par domaine de responsabilité :

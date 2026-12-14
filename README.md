@@ -35,6 +35,8 @@ Choisir **Lune** et tourner doucement autour de la frontière entre jour et nuit
 
 **[Laboratoire des glaces](http://localhost:5173/glaces.html?mode=C)** — Avec `npm run dev`, comparer la glace initiale (A), les blocs polis (B), la glace fissurée (C), la glace mixte (D) et les plaques planes (E). La caméra reste en place. Changer de graine pour générer une autre surface. Sur [E ×2](http://localhost:5173/glaces.html?mode=E&factor=2), seules les faces du maillage délimitent les plaques. Les boutons ×2, ×6, ×8 et ×12 règlent leur surface moyenne par rapport à B. Le laboratoire reste en dehors du build du jeu.
 
+**[Laboratoire océanique](http://localhost:5173/ocean.html)** — En développement, observer FL-01 c sans nuages. Comparer **Jour**, **Rasant** et **Croissant**, glisser pour tourner et zoomer à la molette. En [pause](http://localhost:5173/ocean.html?still), le reflet suit encore la caméra. Régler le scintillement à 0 % pour lisser le reflet ou le reflet à 0 % pour isoler les courants. **Réinitialiser** restaure les trois curseurs et la phase du scintillement en gardant la caméra. [Forcer WebGL 2](http://localhost:5173/ocean.html?webgl&still).
+
 **Prototype PixiJS** — Ouvrir http://localhost:5173. Utiliser la molette pour zoomer, le bouton milieu ou Espace + glisser pour se déplacer, le clic gauche pour examiner une étoile et Échap pour revenir.
 
 Les [conventions](docs/CONVENTIONS.md) détaillent le build, le formatage et les limites des contrôles actuels.

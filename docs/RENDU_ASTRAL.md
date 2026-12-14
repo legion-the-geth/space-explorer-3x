@@ -92,6 +92,10 @@ Une mer peu profonde sur un plateau continental doit pouvoir se distinguer des a
 
 **Scène à rechercher** — Sur un monde océanique en croissant, une longue traînée de lumière stellaire scintille entre deux bancs de nuages. Quand la caméra tourne, le reflet spéculaire glisse sur l’eau tandis que les hauts-fonds restent reconnaissables.
 
+**Premier essai sans nuages, 14 décembre 2026.** Dans le [laboratoire océanique](ARCHITECTURE.md#laboratoire-océanique), choisir **Jour** pour repérer les tourbillons. Passer en **Rasant** et en pause, puis tourner lentement la caméra. Le reflet doré doit traverser les volutes bleues. Reprendre le mouvement à caméra fixe pour juger le scintillement. À cette distance, les petites pentes de la surface se lisent dans la lumière. La silhouette reste lisse et les courants gardent leur position.
+
+Les trois curseurs vont de 0 à 200 % du réglage d’essai. À 0 % de contraste, la teinte de l’eau est uniforme avant éclairage. À 0 % de scintillement, le reflet est lisse. À 0 % de reflet, le liseré bleu reste visible. Les amplitudes et la matière restent à valider avant d’essayer la couverture nuageuse de D et E.
+
 ### Nuages, haute atmosphère et magnétosphère
 
 Priorité aux ombres des nuages sur le sol ou l’océan, même approximées. Elles donnent à lire l’altitude et la direction de la lumière. Une éclaircie doit découvrir la surface qui lui correspond.

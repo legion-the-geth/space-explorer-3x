@@ -10,6 +10,8 @@ Tous les changements notables de ce projet sont documentés dans ce fichier.
 
 ### First Light — 14 décembre 2026
 
+- [Laboratoire océanique](ocean.html) en développement ([#1](https://github.com/legion-the-geth/space-explorer-3x/issues/1)). Trois cadrages de FL-01 c sans nuages permettent de comparer les courants bleus, le reflet stellaire et le scintillement réglable.
+
 - La géante annelée et sa lune glacée E ×2 constituent la première référence visuelle retenue pour [First Light](docs/specs/2_IN_PROGRESS/feat-003-first-light.md#référence-visuelle-et-prochaine-observation). Les [essais au voile sombre](docs/RENDU_ASTRAL.md#un-voile-sombre-sur-des-bancs-colorés) sont reproductibles depuis le panneau Nuages.
 
 - Trois sélecteurs de couleur dans **Nuages** permettent de teinter les bancs et le voile en direct. **Palette d’origine** restaure les couleurs sans toucher aux autres réglages.

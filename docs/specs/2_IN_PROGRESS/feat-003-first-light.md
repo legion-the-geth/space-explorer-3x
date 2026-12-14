@@ -237,9 +237,18 @@ Matthieu apprécie l’aspect cotonneux de `2220ae7`. Les [réglages](../../../s
 
 - [x] Le 14 décembre 2026, Matthieu retient la géante annelée et sa lune E ×2 comme première référence visuelle de First Light. Le [panneau de réglage](../../../src/firstLight/CloudPanel.svelte) de `276fc6a` conserve le profil initial au démarrage et à la réinitialisation.
 - [x] Conserver les [deux palettes au voile sombre et la variante ajustée](../../RENDU_ASTRAL.md#un-voile-sombre-sur-des-bancs-colorés). Les deux premières ont été rejouées en WebGL 2 forcé sous trois angles à phase fixe. Matthieu a essayé et apprécié les trois dans la scène interactive.
-- [ ] Prochaine observation en phase 2, le [monde océanique](../../RENDU_ASTRAL.md#océans) de D1. Comparer les deux intensités de D4 sur le même monde. Vérifier la lisibilité des volutes bleues, le déplacement du reflet stellaire avec la caméra et l’ombre des nuages sur l’eau. Les plages de réglage restent à déterminer pour ce milieu.
+- [x] Isoler l’eau et le reflet stellaire du [monde océanique](../../RENDU_ASTRAL.md#océans) de D1 dans le laboratoire ci-dessous.
+- [ ] Valider avec Matthieu les volutes bleues et la lumière sur l’eau seule. Comparer ensuite les deux intensités de D4 sur le même monde et vérifier l’ombre des nuages sur l’eau. Les plages de réglage restent à déterminer pour ce milieu.
 
 Le choix du cadrage initial, la revue des cinq astres et la mesure sur GPU cible restent ouverts. La validation de ce premier ensemble permet de poursuivre la phase 2.
+
+#### Laboratoire océanique — 14 décembre 2026
+
+Le [laboratoire de développement](../../../ocean.html) présente FL-01 c sans nuages, avec la graine de la fixture. La V1 garde les courants fixes et représente l’agitation de l’eau dans le reflet. La [scène](../../ARCHITECTURE.md#laboratoire-océanique) est indépendante du gros plan de la géante.
+
+- [x] Comparer **Jour**, **Rasant** et **Croissant** sous une étoile fixe. En pause, tourner la caméra pour observer le déplacement du reflet. Modifier indépendamment le contraste des courants, le reflet et le scintillement.
+- [x] Vérifier la reproductibilité, les dimensions et la continuité du champ aux pôles et au méridien. Les 33 tests, le lint, le contrôle Svelte et le build passent. Vite signale toujours le module First Light de 892 ko.
+- [x] Dans Chromium 160 avec SwiftShader à 1 440 × 810, retrouver les pixels du globe initial après changement de vue et réinitialisation en pause, en WebGPU, WebGL 2 forcé et repli automatique. Sur les deux moteurs, vérifier aussi le zoom, les réglages extrêmes, la pause, la reprise et la réduction des mouvements. Essais logiciels, performances sur GPU physique à mesurer.
 
 **Bilan de complétion** — À renseigner après réalisation.
 

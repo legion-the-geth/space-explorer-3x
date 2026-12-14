@@ -1,4 +1,5 @@
 import { SeededRandom } from '../game/generation/SeededRandom';
+import { volumeNoise } from './noise';
 
 const tau = Math.PI * 2;
 const clamp = (x: number) => Math.min(1, Math.max(0, x));
@@ -8,26 +9,6 @@ function sample(values: ArrayLike<number>, index: number) {
   const value = values[index];
   if (value === undefined) throw new RangeError('Invalid ice sample index');
   return value;
-}
-
-// Interpolate lattice values in local XYZ so the field has no polar axis.
-function iceNoise(random: SeededRandom) {
-  const values = Float32Array.from({ length: 65536 }, () => random.random() * 2 - 1);
-  const at = (i: number) => values[i & 65535] ?? 0;
-  const row = (k: number, u: number) => at(k) * (1 - u) + at(k + 1) * u;
-  return (x: number, y: number, z: number) => {
-    const ix = Math.floor(x);
-    const iy = Math.floor(y);
-    const iz = Math.floor(z);
-    const u = smooth(x - ix);
-    const v = smooth(y - iy);
-    const w = smooth(z - iz);
-    const i = ix + iy * 157 + iz * 7919;
-    return (
-      (row(i, u) * (1 - v) + row(i + 157, u) * v) * (1 - w) +
-      (row(i + 7919, u) * (1 - v) + row(i + 7919 + 157, u) * v) * w
-    );
-  };
 }
 
 function plateField(random: SeededRandom) {
@@ -105,7 +86,7 @@ type IceSample = {
   edge: number;
   tilt: number;
   plate: { tone: number; frost: number };
-  noise: ReturnType<typeof iceNoise>;
+  noise: ReturnType<typeof volumeNoise>;
 };
 type IceLayers = { color: Uint8ClampedArray; detail: Uint8ClampedArray; relief: Float32Array };
 
@@ -123,7 +104,7 @@ export function bakeIce(
   // Keep the reference count and noise sequence even when geometry supplies the plates.
   const { nearby, count } = plateField(random);
   const neutral = { tone: 0.5, frost: 0.5 };
-  const noise = iceNoise(random);
+  const noise = volumeNoise(random);
   const height = width / 2;
   const color = new Uint8ClampedArray(width * height * 4);
   const detail = new Uint8ClampedArray(color.length);

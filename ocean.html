@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Océan · First Light</title>
+    <link rel="stylesheet" href="/src/firstLight/lab/ocean.css" />
+  </head>
+  <body>
+    <main>
+      <section aria-label="Observation">
+        <canvas aria-label="Monde océanique en trois dimensions"></canvas>
+        <header>
+          <a href="/first-light.html">←　First Light</a>
+          <span id="status" role="status">Calcul des courants…</span>
+        </header>
+        <footer>Glisser pour tourner　·　Molette pour zoomer</footer>
+      </section>
+      <aside>
+        <small>FL-01 c　 /　 Laboratoire</small>
+        <h1>Monde océanique</h1>
+        <fieldset disabled>
+          <legend>Point de vue</legend>
+          <nav aria-label="Cadrages">
+            <button id="day">Jour</button>
+            <button id="initial">Rasant</button>
+            <button id="crescent">Croissant</button>
+          </nav>
+        </fieldset>
+        <form>
+          <fieldset disabled>
+            <legend>Surface</legend>
+            <label for="currents">Contraste des courants <output for="currents"></output></label>
+            <input id="currents" type="range" min="0" max="200" value="100" />
+            <label for="reflection">Reflet de l’étoile <output for="reflection"></output></label>
+            <input id="reflection" type="range" min="0" max="200" value="100" />
+            <label for="shimmer">Scintillement <output for="shimmer"></output></label>
+            <input id="shimmer" type="range" min="0" max="200" value="100" />
+          </fieldset>
+          <div>
+            <button id="motion" type="button" disabled>Pause</button>
+            <button type="reset" disabled>Réinitialiser</button>
+          </div>
+        </form>
+        <p>
+          Pour isoler les courants, coupe le reflet. En pause, tourne autour du globe pour suivre la
+          lumière sur l’eau.
+        </p>
+      </aside>
+    </main>
+    <script type="module" src="/src/firstLight/lab/ocean.ts"></script>
+  </body>
+</html>
