@@ -63,7 +63,7 @@ Un profil de glace pourrait borner la densité et l’irrégularité des plaques
 
 Sur une même lune, une vieille région opaque et cratérisée peut côtoyer une plaine bleutée, une bande de blocs soulevés et un pôle couvert de givre. Un masque régional pondère les contributions des matières. La même frontière de plaque guide la hauteur, la pente, les bords blanchis et la lueur éventuelle. Le calcul du relief précède celui des normales. La lumière se calcule ensuite, une fois pour la surface composée.
 
-Le [laboratoire des glaces](../glaces.html) permet d’isoler trois questions. Changer la graine à matière constante montre la diversité de la famille. Garder la graine et passer de B ou C à D montre une cohabitation régionale. Passer de C à E conserve les textures et isole l’effet de grandes plaques planes. Les différences de relief observées dans ces études ne modifient aucune mesure de la simulation.
+Le [laboratoire des glaces](../glaces.html) permet d’isoler trois questions. Changer la graine à matière constante montre la diversité de la famille. Garder la graine et passer de B ou C à D montre une cohabitation régionale. Comparer les tailles de E conserve la matière bleutée et ses longues fractures. Le maillage seul délimite les blocs pour éviter deux réseaux de joints superposés. Les différences de relief observées dans ces études ne modifient aucune mesure de la simulation.
 
 ## Composer une planète
 

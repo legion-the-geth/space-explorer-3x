@@ -23,7 +23,7 @@ export function studyMap(seed: string, width: number, mode: IceMode) {
   return bakeIce(
     seed,
     width,
-    'sharp',
+    mode === 'E' ? 'none' : 'sharp',
     ({ x, y, z, grain, drift, fine, edge, tilt, plate, noise }, { color, detail, relief }, n) => {
       const k = n * 4;
       const strata = noise(4 * x, 4 * y, 4 * z);

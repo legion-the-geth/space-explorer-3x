@@ -18,7 +18,9 @@ Vite construit deux entrées indépendantes. [first-light.html](../first-light.h
 
 Vite sert [glaces.html](../glaces.html) uniquement en développement. Le [worker du laboratoire](../src/firstLight/lab/study.worker.ts) réutilise le parcours sphérique et le calcul des normales de la lune. Les [variantes de matière](../src/firstLight/lab/study.ts) séparent la morphologie des plaques, les fractures secondaires et le masque régional.
 
-Le [matériau expérimental](../src/firstLight/lab/material.ts) projette les textures de C sur la [géométrie de E](../src/firstLight/lab/plates.ts) à partir de la direction locale. Chaque cellule est découpée dans un plan tangent, puis projetée sur un plateau incliné. Les biseaux et les flancs rendent les dénivelés visibles. C et E réutilisent les mêmes textures en mémoire pour une graine donnée. Les grandes plaques géométriques ont leur propre découpage, indépendant des fines fractures visibles dans la matière. Leur position est fixe, sans simulation dynamique de la tectonique.
+Le [matériau expérimental](../src/firstLight/lab/material.ts) projette la glace bleutée sur la [géométrie de E](../src/firstLight/lab/plates.ts) à partir de la direction locale. Chaque cellule est découpée dans un plan tangent, puis projetée sur un plateau incliné. Les biseaux et les flancs rendent les dénivelés visibles. Leur position est fixe, sans simulation dynamique de la tectonique.
+
+E garde les longues fractures de C et neutralise les contributions des petites plaques à la couleur, aux normales, à la rugosité et à la lueur. Le générateur conserve le nombre de cellules de référence et la séquence de tirages de la matière. Passer de C à E recalcule les textures. Changer la taille des plaques de E réutilise ces textures et reconstruit uniquement le maillage.
 
 ## Vue d'ensemble du prototype
 

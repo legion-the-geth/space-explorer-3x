@@ -10,6 +10,7 @@ Tous les changements notables de ce projet sont documentés dans ce fichier.
 
 ### First Light — 14 décembre 2026
 
+- Les plaques planes de E gagnent un réglage ×2. La géométrie dessine seule les bords des blocs sur la glace fissurée, sans second réseau de joints.
 - [Laboratoire des glaces](glaces.html) en développement ([#1](https://github.com/legion-the-geth/space-explorer-3x/issues/1)). Cinq études de matière à graine et caméra contrôlables, dont une glace mixte et de grandes plaques planes. La [génération par régions](docs/RENDU_ASTRAL.md#de-la-graine-aux-régions) précise la direction du futur simulateur.
 
 - [#1](https://github.com/legion-the-geth/space-explorer-3x/issues/1) — Les plaques de la lune glacée gardent leur forme aux pôles. La lumière accroche les arêtes et se reflète différemment sur la glace polie et le givre. Les fractures turquoise suivent le relief.

@@ -187,12 +187,13 @@ Le [laboratoire de développement](../../../glaces.html) compare les matières s
 | B · Blocs polis | Inclinaisons dans la carte de normales, ruptures franches et reflet blanc | À conserver. Bonne lecture de loin, joints trop réguliers de près |
 | C · Glace fissurée | Longues fractures blanchies, nuances bleues et éclats spéculaires sur une sphère opaque | Référence préférée de Matthieu, à conserver telle quelle. La profondeur perçue lui convient |
 | D · Glace mixte | La matière bleue de C recouvre des zones lisses et des régions de blocs inclinés, selon un masque local | La lecture des plaques de près et de loin reste à valider |
-| E · Plaques planes | Les textures de C couvrent des polygones plans inclinés, à hauteurs variables, avec biseaux et flancs | Comparer le relief et la perte de rondeur du limbe |
+| E · Plaques planes | La glace bleutée et les longues fissures de C couvrent des polygones inclinés avec biseaux et flancs. Seul le maillage délimite les plaques | Matthieu valide le relief de ×6. Il envisage ×12 pour de très petits corps. La comparaison avec ×2 reste ouverte |
 
 - [x] Conserver B et C et comparer les cartes de couleur et de détail aux essais locaux. *Identiques octet par octet en 2 048 × 1 024 pour la graine d’origine, y compris A par rapport à `fa6d4e1`.*
 - [x] Essayer D et E à caméra et lumière fixes. *Surface moyenne visée par rapport à B, avec arrondi du nombre de plaques. Sur `first-light-v1:ice`, B compte 388 plaques et E en affiche 65, 49 ou 32 pour ×6, ×8 ou ×12. La géométrie change la silhouette sans modifier les mesures physiques.*
 - [x] Vérifier la planéité des plateaux, la reproductibilité, les changements de graine et le retour de caméra. *21 tests Vitest réussis et revue du laboratoire sous Chromium 160 avec SwiftShader en WebGPU et WebGL 2 forcé.*
-- [ ] Recueillir le retour de Matthieu sur D et E avant de choisir la représentation de la lune dans First Light.
+- [x] Retirer de E le dessin des petites plaques sous la géométrie et ajouter ×2. *Avec la graine d’origine, ×2 donne 194 plaques contre 65 en ×6. Les deux tailles conservent les mêmes fissures.*
+- [ ] Comparer E ×2 et ×6 avec Matthieu avant de choisir la représentation de la lune dans First Light.
 
 **Mesure locale indicative.** Sur `dev-workstation` (i5-9500T), médiane de cinq générations en worker à 2 048 × 1 024, 717 ms pour A et 1 728 ms pour C. Après chargement, en WebGL 2 logiciel, la médiane de dix rotations synchronisées par lecture d’un pixel atteint environ 172 ms pour C et 150 ms pour E dans un tampon de 824 × 760. Ce protocole inclut une synchronisation forcée et laisse entière la recette de phase 3 sur GPU physique.
 

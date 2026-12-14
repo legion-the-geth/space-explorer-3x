@@ -5,16 +5,28 @@ import { studyMap } from './study';
 
 const seed = 'first-light-v1:ice';
 
-it('keeps the same ice on the sphere and on large slabs, independently of other studies', () => {
+it('reproduces mixed ice independently of other studies', () => {
   const c = studyMap(seed, 64, 'C');
   const mixed = studyMap(seed, 64, 'D');
   expect(mixed.detail).not.toEqual(c.detail);
   expect(mixed.color).not.toEqual(studyMap(seed, 64, 'B').color);
-  expect(studyMap(seed, 64, 'E')).toEqual(c);
   expect(studyMap(seed, 64, 'D')).toEqual(mixed);
 });
 
-it.each([6, 8, 12])(
+it('keeps the long fractures on E while dropping the underlying plate network', () => {
+  const c = studyMap(seed, 128, 'C');
+  const e = studyMap(seed, 128, 'E');
+  expect(e.count).toBe(c.count);
+  expect(e.detail).not.toEqual(c.detail);
+  // Emission in E can only come from fractures already present in C.
+  const mask = e.color.filter((_, i) => i % 4 === 3);
+  const original = c.color.filter((_, i) => i % 4 === 3);
+  expect(mask.some((value) => value > 0)).toBe(true);
+  expect(mask.some((value, i) => value < (original[i] ?? 0))).toBe(true);
+  expect(mask.every((value, i) => value <= (original[i] ?? 0))).toBe(true);
+});
+
+it.each([2, 6, 8, 12])(
   'builds tilted planar tops at approximately %d times the mean area',
   (factor) => {
     const reference = studyMap(seed, 32, 'B').count;

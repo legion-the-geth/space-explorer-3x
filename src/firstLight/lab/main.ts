@@ -18,10 +18,10 @@ const descriptions = {
   B: 'Plaques inclinées, arêtes fines et reflets blancs plus francs.',
   C: 'De longues fractures blanchies coupent la glace bleutée. La transparence est suggérée par la couleur.',
   D: 'La glace de C alterne entre des plaines lisses et des régions où les blocs de B se soulèvent.',
-  E: 'La matière de C sur de vraies faces planes. Le multiplicateur indique la surface moyenne par rapport à B.',
+  E: 'La glace bleutée de C garde ses longues fissures. Seule la géométrie dessine les plaques. Surface moyenne par rapport à B.',
 };
 const names = ['first-light-v1:ice', 'banquise:02', 'banquise:03'] as const;
-const factors = [6, 8, 12] as const;
+const factors = [2, 6, 8, 12] as const;
 const modes: IceMode[] = ['A', 'B', 'C', 'D', 'E'];
 function find<T extends Element>(selector: string) {
   const element = document.querySelector<T>(selector);
@@ -34,7 +34,12 @@ const input = find<HTMLInputElement>('#seed');
 const sizes = find<HTMLElement>('#sizes');
 const nav = document.querySelectorAll<HTMLButtonElement>('nav button');
 const seeds = document.querySelectorAll<HTMLButtonElement>('#seeds button');
-const area = sizes.querySelectorAll('button');
+const area = factors.map((factor) => {
+  const button = document.createElement('button');
+  button.textContent = '×' + factor;
+  sizes.append(button);
+  return button;
+});
 
 function error(e: unknown) {
   console.error(e);
@@ -74,7 +79,7 @@ async function start() {
   let resources: ReturnType<typeof createMoon> | undefined;
   let mode = modes.find((m) => m === params.get('mode')) ?? 'A';
   let seed: string = names[0];
-  let factor = 8;
+  let factor = factors.find((value) => value === Number(params.get('factor'))) ?? 8;
   let worker: Worker | undefined;
   let current: { seed: string; mode: IceMode; count: number } | undefined;
   const reset = () => {
@@ -124,11 +129,8 @@ async function start() {
     sizes.hidden = mode !== 'E';
     find('#info').textContent = descriptions[mode];
     input.value = seed;
-    // C and E differ only in geometry and how it carries the same maps.
-    if (
-      current?.seed === seed &&
-      (current.mode === mode || (['C', 'E'].includes(current.mode) && ['C', 'E'].includes(mode)))
-    ) {
+    // Resizing E's slabs only changes the mesh. Its maps are distinct from C's.
+    if (current?.seed === seed && current.mode === mode) {
       show(current.count);
       return;
     }

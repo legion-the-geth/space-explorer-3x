@@ -27,7 +27,7 @@ npm run dev
 
 Choisir **Lune** et tourner doucement autour de la frontière entre jour et nuit pour observer les reflets sur les arêtes de glace et la lueur turquoise des fractures. Le moteur actif apparaît en haut à droite. [Forcer WebGL 2](http://localhost:5173/first-light.html?webgl) permet de comparer le rendu ou de réessayer après un échec WebGPU. Les textures sont calculées sur place au chargement.
 
-**[Laboratoire des glaces](http://localhost:5173/glaces.html?mode=C)** — Avec `npm run dev`, comparer la lune du jeu (A), les blocs polis (B), la glace fissurée (C), la glace mixte (D) et les plaques planes (E). La caméra reste en place. Changer de graine pour générer une autre surface. Passer de C à E conserve les textures. Les boutons ×6, ×8 et ×12 règlent la surface moyenne des plaques par rapport à B. Le laboratoire reste en dehors du build du jeu.
+**[Laboratoire des glaces](http://localhost:5173/glaces.html?mode=C)** — Avec `npm run dev`, comparer la lune du jeu (A), les blocs polis (B), la glace fissurée (C), la glace mixte (D) et les plaques planes (E). La caméra reste en place. Changer de graine pour générer une autre surface. Sur [E ×2](http://localhost:5173/glaces.html?mode=E&factor=2), seules les faces du maillage délimitent les plaques. Les boutons ×2, ×6, ×8 et ×12 règlent leur surface moyenne par rapport à B. Le laboratoire reste en dehors du build du jeu.
 
 **Prototype PixiJS** — Ouvrir http://localhost:5173. Utiliser la molette pour zoomer, le bouton milieu ou Espace + glisser pour se déplacer, le clic gauche pour examiner une étoile et Échap pour revenir.
 

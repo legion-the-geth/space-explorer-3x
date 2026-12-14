@@ -113,14 +113,16 @@ type IceLayers = { color: Uint8ClampedArray; detail: Uint8ClampedArray; relief: 
 export function bakeIce(
   seed: string,
   width: number,
-  edges: 'natural' | 'sharp',
+  edges: 'natural' | 'sharp' | 'none',
   paint: (point: IceSample, layers: IceLayers, n: number) => void
 ) {
   if (!Number.isInteger(width) || width < 2 || width % 2) {
     throw new RangeError('Ice map width must be a positive even integer');
   }
   const random = new SeededRandom(seed);
+  // Keep the reference count and noise sequence even when geometry supplies the plates.
   const { nearby, count } = plateField(random);
+  const neutral = { tone: 0.5, frost: 0.5 };
   const noise = iceNoise(random);
   const height = width / 2;
   const color = new Uint8ClampedArray(width * height * 4);
@@ -142,6 +144,15 @@ export function bakeIce(
       const grain = noise(112 * x, 112 * y, 112 * z);
       const drift = noise(17 * x, 17 * y, 17 * z);
       const fine = noise(53 * x, 53 * y, 53 * z);
+      if (edges === 'none') {
+        // Infinite edge distance makes the ridge, occlusion and emission masks vanish.
+        paint(
+          { x, y, z, grain, drift, fine, edge: Infinity, tilt: 0, plate: neutral, noise },
+          layers,
+          j * width + i
+        );
+        continue;
+      }
       const px = sharp ? x + 0.0014 * drift + 0.0007 * grain : x + 0.012 * drift + 0.003 * grain;
       const py = sharp ? y + 0.0011 * fine - 0.0004 * grain : y + 0.009 * fine - 0.002 * grain;
       const pz = sharp
