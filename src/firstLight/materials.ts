@@ -22,7 +22,7 @@ import {
   vec3,
 } from 'three/tsl';
 import { sunlight } from './geometry';
-import { cloudColor, type cloudControls } from './clouds';
+import { bedColor, cloudColor, type cloudControls } from './clouds';
 
 export const tilt = 0.39;
 export const inclination = 0.19;
@@ -33,11 +33,14 @@ export const ringAxis = new Vector3(
 );
 export const inner = 1.16;
 export const outer = 1.94;
-const star = vec3(...sunlight);
+export const star = vec3(...sunlight);
 const axis = vec3(ringAxis);
 const incidence = dot(normalWorld, star);
 const view = cameraPosition.sub(positionWorld).normalize();
 const rim = dot(normalWorld, view).clamp().oneMinus();
+export const nightFill = vec3(0.006, 0.012, 0.028);
+export const starColor = vec3(1.75, 1.48, 1.14);
+export const hazeColor = vec3(1, 0.57, 0.21);
 
 export function surfaceTexture(bytes: Uint8Array, colorSpace: string = SRGBColorSpace) {
   const width = Math.sqrt(bytes.length / 2);
@@ -52,7 +55,7 @@ export function surfaceTexture(bytes: Uint8Array, colorSpace: string = SRGBColor
 }
 
 // One radial profile for the ring itself and its shadow on the clouds.
-function density(radius: Node<'float'>) {
+export function density(radius: Node<'float'>) {
   const edge = smoothstep(inner, inner + 0.04, radius).mul(
     smoothstep(outer - 0.08, outer, radius).oneMinus()
   );
@@ -70,25 +73,37 @@ function density(radius: Node<'float'>) {
     .clamp();
 }
 
+// Shadow of the rings where the star ray from this point crosses their plane.
+export function ringShadow(point: Node<'vec3'>) {
+  const t = dot(point, axis).negate().div(dot(star, axis));
+  const crossing = point.add(star.mul(t));
+  return density(length(crossing))
+    .mul(smoothstep(0, 0.04, t))
+    .mul(0.85);
+}
+
+// Keep a narrow twilight band and let grazing light fall off across the disk.
+export function daylight(incidence: Node<'float'>, shadow: Node<'float'>) {
+  const horizon = smoothstep(-0.17, 0.23, incidence);
+  const direct = incidence.clamp().pow(0.8).mul(0.83).add(0.17);
+  return horizon.mul(direct).mul(shadow.oneMinus());
+}
+
+// In relief mode the decks float in their own shell above the shaded bands.
 export function giantMaterial(
   map: DataTexture,
   decks: DataTexture,
-  controls: ReturnType<typeof cloudControls>
+  controls: ReturnType<typeof cloudControls>,
+  relief = false
 ) {
   const material = new MeshBasicNodeMaterial();
-  const t = dot(positionWorld, axis).negate().div(dot(star, axis));
-  const crossing = positionWorld.add(star.mul(t));
-  const shadow = density(length(crossing))
-    .mul(smoothstep(0, 0.04, t))
-    .mul(0.85);
-  // Keep a narrow twilight band and let grazing light fall off across the disk.
-  const horizon = smoothstep(-0.17, 0.23, incidence);
-  const daylight = incidence.clamp().pow(0.8).mul(0.83).add(0.17);
-  const day = horizon.mul(daylight).mul(shadow.oneMinus());
-  const fill = vec3(0.006, 0.012, 0.028);
-  const light = fill.add(vec3(1.75, 1.48, 1.14).mul(day));
-  const haze = vec3(1, 0.57, 0.21).mul(rim.pow(4)).mul(day.add(0.02));
-  material.colorNode = cloudColor(map, decks, controls, view, star).mul(light).add(haze);
+  const day = daylight(incidence, ringShadow(positionWorld));
+  const light = nightFill.add(starColor.mul(day));
+  const haze = hazeColor.mul(rim.pow(4)).mul(day.add(0.02));
+  const color = relief
+    ? bedColor(map, decks, controls, star)
+    : cloudColor(map, decks, controls, view, star);
+  material.colorNode = color.mul(light).add(haze);
   return material;
 }
 
@@ -127,12 +142,17 @@ export function iceMaterial(map: DataTexture, detailMap: DataTexture) {
   return material;
 }
 
-export function ringMaterial() {
+// The rings never cross the cloud shell, so each ring point lies entirely in front
+// of it or behind it. Beyond the closest approach to the centre means behind.
+// Draw the far half before the shell and the near half after it.
+export function ringMaterial(half: 'far' | 'near') {
   const material = new MeshBasicNodeMaterial({
     transparent: true,
     depthWrite: false,
     side: DoubleSide,
   });
+  const far = dot(positionWorld, positionWorld.sub(cameraPosition)).greaterThan(0);
+  const keep = half === 'far' ? far : far.not();
   const radius = length(positionWorld);
   const behind = dot(positionWorld, star).negate();
   const impact = length(positionWorld.add(star.mul(behind)));
@@ -143,6 +163,6 @@ export function ringMaterial() {
   material.colorNode = mix(vec3(0.074, 0.086, 0.11), vec3(0.73, 0.42, 0.23), bronze).mul(
     shadow.mul(0.96).oneMinus()
   );
-  material.opacityNode = density(radius);
+  material.opacityNode = keep.select(density(radius), 0);
   return material;
 }

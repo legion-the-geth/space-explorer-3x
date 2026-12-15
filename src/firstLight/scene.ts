@@ -15,7 +15,9 @@ import { glossyIceMaterial } from './glossyIce';
 import { plateGeometry } from './plates';
 import { cloudControls } from './clouds';
 import type { CloudProfile } from './cloudSettings';
+import { giantShell } from './giantShell';
 import { initialCamera, moonDistance, moonRadius } from './geometry';
+import { giantViews, type GiantView } from './views';
 import {
   giantMaterial,
   inclination,
@@ -28,6 +30,7 @@ import {
 } from './materials';
 
 export type Target = 'giant' | 'ice';
+export type Relief = 'actuel' | 'enveloppe';
 
 export function observe(
   canvas: HTMLCanvasElement,
@@ -51,6 +54,11 @@ export function observe(
   let playing = false;
   let frame = 0;
   let lastTime = 0;
+  let view: GiantView = 'ouverture';
+  let relief: Relief = 'actuel';
+  let limb = true;
+  let shellTop = 0;
+  let applyRelief = () => {};
   const resources: { dispose(): void }[] = [];
 
   function tick(now: number) {
@@ -115,7 +123,7 @@ export function observe(
     controls.minDistance = ice ? 0.22 : 4;
     controls.maxDistance = ice ? 4 : 60;
     if (ice) camera.position.set(0.46, 0.08, moonDistance + 0.71);
-    else camera.position.set(...initialCamera);
+    else camera.position.copy(giantViews[view]);
     controls.update();
     syncMotion();
   }
@@ -160,24 +168,49 @@ export function observe(
     const iceColor = surfaceTexture(maps.ice.color);
     const iceDetail = surfaceTexture(maps.ice.detail, NoColorSpace);
     const sphere = new SphereGeometry(1, 192, 128);
-    const giant = new Mesh(sphere, giantMaterial(cloudBase, decks, clouds));
+    const reference = giantMaterial(cloudBase, decks, clouds);
+    const bed = giantMaterial(cloudBase, decks, clouds, true);
+    const giant = new Mesh(sphere, reference);
     giant.rotation.set(inclination, 0, tilt, 'ZXY');
+    // A child shares the giant's frame, so both decks keep their winds and masks.
+    const atmosphere = giantShell(cloudBase, decks, clouds);
+    const envelope = new Mesh(sphere, atmosphere.material);
+    envelope.renderOrder = 2;
+    giant.add(envelope);
+    applyRelief = () => {
+      giant.material = relief === 'enveloppe' ? bed : reference;
+      envelope.visible = relief === 'enveloppe' && clouds.mode.value > 0;
+      // Room for the highest column of the veil and its soft top.
+      envelope.scale.setScalar(1 + clouds.veil.top.value + 0.004);
+      atmosphere.limb.value = limb ? 1 : 0;
+      shellTop = clouds.veil.top.value;
+    };
+    applyRelief();
     const ice = new Mesh(
       plateGeometry(iceSeed, maps.ice.plateCount),
       glossyIceMaterial(iceColor, iceDetail, true)
     );
     ice.scale.setScalar(moonRadius);
     ice.position.z = moonDistance;
-    const rings = new Mesh(new RingGeometry(inner, outer, 512), ringMaterial());
-    rings.quaternion.setFromUnitVectors(new Vector3(0, 0, 1), ringAxis);
-    scene.add(giant, ice, rings);
+    const ring = new RingGeometry(inner, outer, 512);
+    const farRing = new Mesh(ring, ringMaterial('far'));
+    const nearRing = new Mesh(ring, ringMaterial('near'));
+    farRing.renderOrder = 1;
+    nearRing.renderOrder = 3;
+    for (const half of [farRing, nearRing]) {
+      half.quaternion.setFromUnitVectors(new Vector3(0, 0, 1), ringAxis);
+    }
+    scene.add(giant, ice, farRing, nearRing);
     resources.push(
       sphere,
       ice.geometry,
-      rings.geometry,
-      giant.material,
+      ring,
+      reference,
+      bed,
+      atmosphere.material,
       ice.material,
-      rings.material,
+      farRing.material,
+      nearRing.material,
       cloudBase,
       decks,
       iceColor,
@@ -185,6 +218,15 @@ export function observe(
     );
     focus(active);
     resize();
+    // Compile both giant materials and the shell before the first comparison.
+    const shown = { relief, mode: clouds.mode.value };
+    relief = 'enveloppe';
+    clouds.mode.value = 2;
+    applyRelief();
+    await renderer.compileAsync(scene, camera);
+    relief = shown.relief;
+    clouds.mode.value = shown.mode;
+    applyRelief();
     await renderer.compileAsync(scene, camera);
     if (disposed || lost) return;
     initialized = true;
@@ -203,13 +245,30 @@ export function observe(
     focus,
     setCloudProfile(profile: CloudProfile) {
       clouds.apply(profile);
+      if (clouds.veil.top.value !== shellTop) applyRelief();
       draw();
     },
     setWeather(mode: number, animate: boolean) {
       clouds.mode.value = mode;
       playing = animate;
+      applyRelief();
       syncMotion();
       draw();
+    },
+    setRelief(next: Relief, withLimb: boolean) {
+      relief = next;
+      limb = withLimb;
+      applyRelief();
+      draw();
+    },
+    // Seconds on the 16 s loop of the winds. The blend repeats every 8 s.
+    setPhase(seconds: number) {
+      clouds.phase.value = (((seconds / 16) % 1) + 1) % 1;
+      draw();
+    },
+    setView(next: GiantView) {
+      view = next;
+      if (active === 'giant') focus('giant');
     },
     dispose() {
       disposed = true;

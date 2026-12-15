@@ -4,6 +4,7 @@
     altitudeLimits,
     higherClouds,
     referenceClouds,
+    secondProfile,
     type CloudDeck,
     type CloudLayer,
     type CloudProfile,
@@ -116,6 +117,10 @@
     <button
       onclick={() => onchange(higherClouds(profile))}
       title="Doubler les altitudes de référence des deux couches">Altitudes ×2</button
+    >
+    <button
+      onclick={() => onchange(secondProfile)}
+      title="Profil 2 du 14 décembre : bancs de 0,5 à 3 %, voile de 3,5 à 6 %">Profil 2</button
     >
     <button
       onclick={() => onchange(referenceClouds)}

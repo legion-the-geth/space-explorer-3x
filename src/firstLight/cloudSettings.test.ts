@@ -1,6 +1,6 @@
 import { Color } from 'three/webgpu';
 import { expect, it } from 'vitest';
-import { altitudeLimits, higherClouds, referenceClouds } from './cloudSettings';
+import { altitudeLimits, higherClouds, referenceClouds, secondProfile } from './cloudSettings';
 import { cloudControls } from './clouds';
 
 it('doubles both reference heights without overwriting the chosen opacity, coverage or colors', () => {
@@ -63,4 +63,15 @@ it('tunes independent uniforms and restores the original masks without restartin
   expect(clouds.veil.base.value).toBe(0.017);
   expect(clouds.veil.opacity.value).toBe(0.68);
   expect(clouds.phase.value).toBe(0.3);
+});
+
+it('keeps the favourite profile of 14 December inside the panel limits', () => {
+  expect(secondProfile.banks).toEqual({ opacity: 95, coverage: 30, base: 5, top: 30 });
+  expect(secondProfile.veil).toEqual({ opacity: 50, coverage: 20, base: 35, top: 60 });
+  expect(secondProfile.palette).toBe(referenceClouds.palette);
+  for (const id of ['banks', 'veil'] as const) {
+    const limits = altitudeLimits(secondProfile, id);
+    expect(secondProfile[id].base).toBeGreaterThanOrEqual(limits.minBase);
+    expect(secondProfile[id].top).toBeLessThanOrEqual(limits.maxTop);
+  }
 });

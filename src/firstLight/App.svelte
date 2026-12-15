@@ -2,9 +2,15 @@
   import { onMount } from 'svelte';
   import { SeededRandom } from '../game/generation/SeededRandom';
   import { firstLight, measurementsFor } from '../simulation/firstLight';
-  import { observe, type Target } from './scene';
+  import { observe, type Relief, type Target } from './scene';
   import CloudPanel from './CloudPanel.svelte';
-  import { referenceClouds, type CloudDeck, type CloudProfile } from './cloudSettings';
+  import {
+    referenceClouds,
+    secondProfile,
+    type CloudDeck,
+    type CloudProfile,
+  } from './cloudSettings';
+  import { isGiantView } from './views';
 
   const params = new URLSearchParams(location.search);
   const forceWebGL = params.has('webgl');
@@ -12,13 +18,26 @@
   let playing = $state(!reduced.matches && !params.has('still'));
   let tuning = $state(params.has('clouds'));
   let selected = $state<CloudDeck>('banks');
-  let profile = $state.raw(referenceClouds);
+  let profile = $state.raw(params.get('profil') === '2' ? secondProfile : referenceClouds);
+  // Comparison links: relief=enveloppe, limbe=0, vue=<name>, t=<seconds> and profil=2.
+  let relief = $state<Relief>(params.get('relief') === 'enveloppe' ? 'enveloppe' : 'actuel');
+  let limb = $state(params.get('limbe') !== '0');
+  const view = params.get('vue');
+  const seconds = Number(params.get('t') ?? 0);
+
+  function setRelief(next: Relief, withLimb: boolean) {
+    relief = next;
+    limb = withLimb;
+    scene?.setRelief(next, withLimb);
+  }
 
   function setProfile(next: CloudProfile) {
     profile = next;
     scene?.setCloudProfile(next);
   }
-  let weather = $state(2);
+  // mode=0, 1 or 2 opens on Base, Couches or Ombres.
+  const openingMode = ['0', '1', '2'].indexOf(params.get('mode') ?? '');
+  let weather = $state(openingMode < 0 ? 2 : openingMode);
   const modes = ['Base', 'Couches', 'Ombres'];
   let canvas: HTMLCanvasElement;
   let sky: HTMLCanvasElement;
@@ -85,10 +104,15 @@
         forceWebGL,
         (value) => {
           backend = value;
+          if (profile !== referenceClouds) scene?.setCloudProfile(profile);
+          if (Number.isFinite(seconds) && seconds) scene?.setPhase(seconds);
+          scene?.setRelief(relief, limb);
           setWeather(weather, playing);
         },
         (message) => (error = message)
       );
+      if (isGiantView(view)) scene.setView(view);
+      else if (view) console.warn('First Light · vue inconnue', view);
     } catch (reason) {
       console.error(reason);
       error = 'Impossible de démarrer la vue 3D dans ce navigateur.';
@@ -212,6 +236,18 @@
               >{mode}</button
             >
           {/each}
+          <button
+            aria-pressed={relief === 'enveloppe'}
+            title="Bancs et voile en relief dans une enveloppe, à la manière de Nérée"
+            onclick={() => setRelief(relief === 'enveloppe' ? 'actuel' : 'enveloppe', limb)}
+            >Relief</button
+          >
+          <button
+            aria-pressed={limb}
+            disabled={relief !== 'enveloppe' || !weather}
+            title="Laisser les crêtes dépasser du disque"
+            onclick={() => setRelief(relief, !limb)}>Limbe</button
+          >
           <button class="motion" disabled={!weather} onclick={() => setWeather(weather, !playing)}>
             {playing && weather ? 'Pause' : 'Animer'}
           </button>

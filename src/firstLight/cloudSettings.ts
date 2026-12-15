@@ -17,6 +17,13 @@ export const referenceClouds: CloudProfile = {
   },
 };
 
+// Matthieu's favourite of the three profiles tried on FL-01 d on 14 December 2026.
+export const secondProfile: CloudProfile = {
+  ...referenceClouds,
+  banks: { opacity: 95, coverage: 30, base: 5, top: 30 },
+  veil: { opacity: 50, coverage: 20, base: 35, top: 60 },
+};
+
 export function higherClouds(profile: CloudProfile): CloudProfile {
   const raise = (id: CloudDeck) => ({
     ...profile[id],
