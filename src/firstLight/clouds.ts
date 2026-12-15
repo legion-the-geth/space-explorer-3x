@@ -28,10 +28,10 @@ function layerControls(id: CloudDeck) {
     opacity,
     shift,
     shadow: opacity.div(initial.opacity / 100),
-    apply(profile: CloudProfile, curve: Float32Array) {
+    apply(profile: CloudProfile, curve: Float32Array, scale: number) {
       const layer = profile[id];
-      base.value = layer.base / 1000;
-      top.value = layer.top / 1000;
+      base.value = (layer.base * scale) / 1000;
+      top.value = (layer.top * scale) / 1000;
       opacity.value = layer.opacity / 100;
       // The reference percentages round to whole numbers in the inspector.
       const offset = curve[layer.coverage];
@@ -57,9 +57,9 @@ export function cloudControls() {
     setCoverageCurves(value: typeof curves) {
       curves = value;
     },
-    apply(profile: CloudProfile) {
-      banks.apply(profile, curves.banks);
-      veil.apply(profile, curves.veil);
+    apply(profile: CloudProfile, scale = 1) {
+      banks.apply(profile, curves.banks, scale);
+      veil.apply(profile, curves.veil, scale);
       warm.value.copy(profile.palette.warm);
       cool.value.copy(profile.palette.cool);
       cream.value.copy(profile.palette.veil);

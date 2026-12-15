@@ -24,6 +24,13 @@ export const secondProfile: CloudProfile = {
   veil: { opacity: 50, coverage: 20, base: 35, top: 60 },
 };
 
+// Lower the two decks without changing the coverage or colours of profile 2.
+export const cottonClouds: CloudProfile = {
+  ...secondProfile,
+  banks: { ...secondProfile.banks, base: 3, top: 10 },
+  veil: { ...secondProfile.veil, base: 15, top: 20 },
+};
+
 export function higherClouds(profile: CloudProfile): CloudProfile {
   const raise = (id: CloudDeck) => ({
     ...profile[id],

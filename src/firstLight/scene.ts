@@ -14,7 +14,8 @@ import type { cloudMap, moonMap } from './surfaces';
 import { glossyIceMaterial } from './glossyIce';
 import { plateGeometry } from './plates';
 import { cloudControls } from './clouds';
-import type { CloudProfile } from './cloudSettings';
+import { referenceClouds, type CloudProfile } from './cloudSettings';
+import { giantReliefScale, globeDiameter, globeDistance } from './relief';
 import { giantShell } from './giantShell';
 import { initialCamera, moonDistance, moonRadius } from './geometry';
 import { giantViews, type GiantView } from './views';
@@ -30,13 +31,14 @@ import {
 } from './materials';
 
 export type Target = 'giant' | 'ice';
-export type Relief = 'actuel' | 'enveloppe';
+export type Relief = 'actuel' | 'enveloppe' | 'adaptatif';
 
 export function observe(
   canvas: HTMLCanvasElement,
   forceWebGL: boolean,
   ready: (backend: string) => void,
-  failed: (message: string) => void
+  failed: (message: string) => void,
+  onProjection: (diameter: number, scale: number) => void
 ) {
   const scene = new Scene();
   const camera = new PerspectiveCamera(6.7, 1, 0.003, 150);
@@ -57,7 +59,9 @@ export function observe(
   let view: GiantView = 'ouverture';
   let relief: Relief = 'actuel';
   let limb = true;
-  let shellTop = 0;
+  let profile = referenceClouds;
+  let scale = 1;
+  let focalLength = 0;
   let applyRelief = () => {};
   const resources: { dispose(): void }[] = [];
 
@@ -86,6 +90,22 @@ export function observe(
     );
   }
 
+  function projectClouds() {
+    // The view offset only changes the framing. Use the vertical scale of
+    // the actual projection in CSS pixels, independently of the GPU buffer.
+    const diameter = globeDiameter(controls.getDistance(), focalLength);
+    const next =
+      relief === 'adaptatif' && clouds.mode.value > 0
+        ? giantReliefScale(diameter, profile.veil.top)
+        : 1;
+    if (scale !== next) {
+      scale = next;
+      clouds.apply(profile, scale);
+      applyRelief();
+    }
+    onProjection(Math.round(diameter), scale);
+  }
+
   function draw() {
     if (!initialized || disposed || lost) return;
     const { clientWidth: width, clientHeight: height } = canvas;
@@ -103,6 +123,17 @@ export function observe(
       width,
       height
     );
+    if (active === 'giant') {
+      focalLength = (height * camera.projectionMatrix.elements[5]) / 2;
+      controls.minDistance = Math.max(2.1, Math.min(4, globeDistance(700, focalLength)));
+      controls.maxDistance = Math.max(60, globeDistance(280, focalLength));
+      const far = Math.max(150, controls.maxDistance + 3, controls.getDistance() + 3);
+      if (camera.far !== far) {
+        camera.far = far;
+        camera.updateProjectionMatrix();
+      }
+      projectClouds();
+    }
     renderer.render(scene, camera);
   }
 
@@ -178,12 +209,11 @@ export function observe(
     envelope.renderOrder = 2;
     giant.add(envelope);
     applyRelief = () => {
-      giant.material = relief === 'enveloppe' ? bed : reference;
-      envelope.visible = relief === 'enveloppe' && clouds.mode.value > 0;
+      giant.material = relief === 'actuel' ? reference : bed;
+      envelope.visible = relief !== 'actuel' && clouds.mode.value > 0;
       // Room for the highest column of the veil and its soft top.
       envelope.scale.setScalar(1 + clouds.veil.top.value + 0.004);
       atmosphere.limb.value = limb ? 1 : 0;
-      shellTop = clouds.veil.top.value;
     };
     applyRelief();
     const ice = new Mesh(
@@ -229,12 +259,14 @@ export function observe(
     applyRelief();
     await renderer.compileAsync(scene, camera);
     if (disposed || lost) return;
+    // Apply the requested profile, phase and relief before the first frame.
+    ready(backend);
     initialized = true;
     draw();
+    syncMotion();
     controls.addEventListener('change', draw);
     window.addEventListener('resize', resize);
     document.addEventListener('visibilitychange', syncMotion);
-    ready(backend);
   }
 
   start().catch((error) => {
@@ -243,9 +275,15 @@ export function observe(
   });
   return {
     focus,
-    setCloudProfile(profile: CloudProfile) {
-      clouds.apply(profile);
-      if (clouds.veil.top.value !== shellTop) applyRelief();
+    setDiameter(diameter: number) {
+      if (active !== 'giant' || !focalLength) return;
+      camera.position.setLength(globeDistance(diameter, focalLength));
+      controls.update();
+    },
+    setCloudProfile(next: CloudProfile) {
+      profile = next;
+      clouds.apply(profile, scale);
+      applyRelief();
       draw();
     },
     setWeather(mode: number, animate: boolean) {

@@ -2,6 +2,7 @@
   import { Color } from 'three/webgpu';
   import {
     altitudeLimits,
+    cottonClouds,
     higherClouds,
     referenceClouds,
     secondProfile,
@@ -10,8 +11,15 @@
     type CloudProfile,
   } from './cloudSettings';
 
+  import type { Relief } from './scene';
+
   let {
     profile,
+    relief,
+    diameter,
+    scale,
+    ondiameter,
+    onrelief,
     selected,
     onchange,
     onselect,
@@ -19,6 +27,11 @@
     visible,
   }: {
     profile: CloudProfile;
+    relief: Relief;
+    diameter: number;
+    scale: number;
+    ondiameter: (pixels: number) => void;
+    onrelief: (mode: Relief) => void;
     selected: CloudDeck;
     onchange: (next: CloudProfile) => void;
     onselect: (id: CloudDeck) => void;
@@ -29,6 +42,13 @@
   const names = { banks: 'Bancs bas', veil: 'Voile haut' };
   const ids = ['banks', 'veil'] as const;
   const height = new Intl.NumberFormat('fr-FR', { minimumFractionDigits: 1 });
+  const ratio = new Intl.NumberFormat('fr-FR', {
+    minimumFractionDigits: 2,
+    maximumFractionDigits: 2,
+  });
+  function shownAltitude(value: number) {
+    return height.format(Math.round(value * scale * 10) / 100);
+  }
   let layer = $derived(profile[selected]);
   let limits = $derived(altitudeLimits(profile, selected));
   function adjust(key: keyof CloudLayer, value: number) {
@@ -80,19 +100,45 @@
     <span>FL-01 d　/　Atmosphère</span>
     <button class="close" aria-label="Fermer les réglages" onclick={onclose}>×</button>
   </div>
+  <div class="projection">
+    <strong>Diamètre du globe</strong><output>{diameter} px</output>
+  </div>
+  <div class="choices">
+    {#each [700, 500, 280] as pixels (pixels)}
+      <button aria-pressed={pixels === diameter} onclick={() => ondiameter(pixels)}
+        >{pixels} px</button
+      >
+    {/each}
+  </div>
+  <div class="choices">
+    <button aria-pressed={relief === 'enveloppe'} onclick={() => onrelief('enveloppe')}
+      >Relief fixe</button
+    >
+    <button aria-pressed={relief === 'adaptatif'} onclick={() => onrelief('adaptatif')}
+      >Adaptatif</button
+    >
+  </div>
+  <p class="factor">
+    {#if !visible}
+      Mode Base · Choisis Couches ou Ombres.
+    {:else if relief === 'actuel'}
+      Relief désactivé · Rendu initial
+    {:else if relief === 'adaptatif' && profile.veil.top >= 50}
+      ×1,00 · Voile déjà à 5 % ou plus
+    {:else}
+      Altitudes affichées ×{ratio.format(scale)}
+    {/if}
+  </p>
   <div class="tabs">
     {#each ids as id (id)}
       <button aria-pressed={selected === id} onclick={() => onselect(id)}>
         {names[id]}
         <small aria-hidden="true"
-          >{height.format(profile[id].base / 10)} – {height.format(profile[id].top / 10)} %</small
+          >{shownAltitude(profile[id].base)} – {shownAltitude(profile[id].top)} %</small
         >
       </button>
     {/each}
   </div>
-  {#if !visible}
-    <p role="status">Mode Base · Choisis Couches ou Ombres pour voir les nuages.</p>
-  {/if}
   <div class="palette">
     {#if selected === 'banks'}
       {@render picker('warm', 'Tons chauds')}
@@ -109,18 +155,25 @@
   {@render slider('opacity', 'Opacité maximale')}
   {@render slider('coverage', 'Couverture')}
   <p>Surface estimée des nuages denses.</p>
-  <h2>Altitude <span>en % du rayon</span></h2>
+  <h2>Altitude de référence <span>en % du rayon</span></h2>
   {@render slider('base', 'Base des nuages', limits.minBase, limits.maxBase)}
   {@render slider('top', 'Sommet', limits.minTop, limits.maxTop)}
   <p>Le voile reste au-dessus des bancs.</p>
   <div class="actions">
     <button
-      onclick={() => onchange(higherClouds(profile))}
-      title="Doubler les altitudes de référence des deux couches">Altitudes ×2</button
+      aria-pressed={profile === cottonClouds}
+      onclick={() => onchange(cottonClouds)}
+      title="Bancs de 0,3 à 1 %, voile de 1,5 à 2 %, couverture et opacité du profil 2"
+      >Coton</button
     >
     <button
+      aria-pressed={profile === secondProfile}
       onclick={() => onchange(secondProfile)}
-      title="Profil 2 du 14 décembre : bancs de 0,5 à 3 %, voile de 3,5 à 6 %">Profil 2</button
+      title="Profil 2 du 14 décembre, bancs de 0,5 à 3 %, voile de 3,5 à 6 %">Profil 2</button
+    >
+    <button
+      onclick={() => onchange(higherClouds(profile))}
+      title="Doubler les altitudes de référence des deux couches">Altitudes ×2</button
     >
     <button
       onclick={() => onchange(referenceClouds)}
@@ -150,7 +203,8 @@
   }
   .heading,
   .tabs,
-  .actions,
+  .projection,
+  .choices,
   h2 {
     display: flex;
     align-items: center;
@@ -198,8 +252,21 @@
     margin-top: 3px;
     opacity: 0.85;
   }
+  .projection {
+    margin: 6px 0;
+  }
+  .choices {
+    margin-top: 5px;
+  }
   .actions {
-    margin-top: 16px;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 5px;
+    margin-top: 12px;
+  }
+  .factor {
+    margin: 6px 0;
+    font-variant-numeric: tabular-nums;
   }
   label {
     display: grid;
@@ -270,8 +337,24 @@
     color: #aec1cd;
     margin: 0;
   }
-  p[role='status'] {
-    color: #ffd69e;
+  @media (max-height: 890px) {
+    section {
+      padding: 8px 16px 12px;
+      max-height: calc(100% - 155px);
+    }
+    label {
+      margin-top: 6px;
+    }
+    h2 {
+      margin-top: 8px;
+      padding-top: 8px;
+    }
+    .tabs {
+      margin: 6px 0;
+    }
+    .actions {
+      margin-top: 7px;
+    }
   }
   @media (max-width: 820px) {
     section {
@@ -296,6 +379,12 @@
     }
     h2 {
       padding-top: 8px;
+    }
+  }
+  @media (max-width: 470px) {
+    section {
+      bottom: 160px;
+      max-height: min(35vh, calc(100% - 225px));
     }
   }
   @media (max-height: 560px) and (min-width: 821px) {

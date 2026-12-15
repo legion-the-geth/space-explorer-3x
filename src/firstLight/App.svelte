@@ -5,6 +5,7 @@
   import { observe, type Relief, type Target } from './scene';
   import CloudPanel from './CloudPanel.svelte';
   import {
+    cottonClouds,
     referenceClouds,
     secondProfile,
     type CloudDeck,
@@ -18,14 +19,23 @@
   let playing = $state(!reduced.matches && !params.has('still'));
   let tuning = $state(params.has('clouds'));
   let selected = $state<CloudDeck>('banks');
-  let profile = $state.raw(params.get('profil') === '2' ? secondProfile : referenceClouds);
-  // Comparison links: relief=enveloppe, limbe=0, vue=<name>, t=<seconds> and profil=2.
-  let relief = $state<Relief>(params.get('relief') === 'enveloppe' ? 'enveloppe' : 'actuel');
+  const preset = params.get('profil');
+  let profile = $state.raw(
+    preset === 'coton' ? cottonClouds : preset === '2' ? secondProfile : referenceClouds
+  );
+  const initialRelief = params.get('relief');
+  let relief = $state<Relief>(
+    initialRelief === 'adaptatif' || initialRelief === 'enveloppe' ? initialRelief : 'actuel'
+  );
+  let previousRelief: Relief = 'enveloppe';
+  let diameter = $state(0);
+  let scale = $state(1);
   let limb = $state(params.get('limbe') !== '0');
   const view = params.get('vue');
   const seconds = Number(params.get('t') ?? 0);
 
-  function setRelief(next: Relief, withLimb: boolean) {
+  function setRelief(next: Relief, withLimb = limb) {
+    if (relief !== 'actuel') previousRelief = relief;
     relief = next;
     limb = withLimb;
     scene?.setRelief(next, withLimb);
@@ -109,7 +119,11 @@
           scene?.setRelief(relief, limb);
           setWeather(weather, playing);
         },
-        (message) => (error = message)
+        (message) => (error = message),
+        (pixels, factor) => {
+          diameter = pixels;
+          scale = factor;
+        }
       );
       if (isGiantView(view)) scene.setView(view);
       else if (view) console.warn('First Light · vue inconnue', view);
@@ -237,14 +251,14 @@
             >
           {/each}
           <button
-            aria-pressed={relief === 'enveloppe'}
+            aria-pressed={relief !== 'actuel'}
             title="Bancs et voile en relief dans une enveloppe, à la manière de Nérée"
-            onclick={() => setRelief(relief === 'enveloppe' ? 'actuel' : 'enveloppe', limb)}
+            onclick={() => setRelief(relief === 'actuel' ? previousRelief : 'actuel')}
             >Relief</button
           >
           <button
             aria-pressed={limb}
-            disabled={relief !== 'enveloppe' || !weather}
+            disabled={relief === 'actuel' || !weather}
             title="Laisser les crêtes dépasser du disque"
             onclick={() => setRelief(relief, !limb)}>Limbe</button
           >
@@ -281,6 +295,11 @@
       <CloudPanel
         {profile}
         {selected}
+        {relief}
+        {diameter}
+        {scale}
+        ondiameter={(pixels) => scene?.setDiameter(pixels)}
+        onrelief={setRelief}
         visible={weather > 0}
         onchange={setProfile}
         onselect={(id) => (selected = id)}
@@ -558,6 +577,16 @@
     }
     main:has(.weather) aside {
       bottom: 121px;
+    }
+  }
+  @media (max-width: 470px) {
+    .weather {
+      right: 18px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+    main:has(.weather) aside {
+      bottom: 160px;
     }
   }
   @media (max-width: 370px) {

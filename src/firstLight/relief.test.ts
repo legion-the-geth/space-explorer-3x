@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
-import { adaptiveThickness, globeDiameter, globeDistance } from './relief';
+import { adaptiveThickness, giantReliefScale, globeDiameter, globeDistance } from './relief';
 
-describe('ocean relief in screen space', () => {
+describe('cloud relief in screen space', () => {
   it('projects the silhouette at the tangent to the sea, ignoring the cloud shell', () => {
     expect(globeDiameter(2, 300)).toBeCloseTo(600 * Math.tan(Math.PI / 6), 10);
   });
@@ -29,6 +29,24 @@ describe('ocean relief in screen space', () => {
     expect(adaptiveThickness(90)).toBe(0.05);
     for (let d = 280; d <= 700; d++) {
       expect(Math.abs((adaptiveThickness(d) * d) / 2 - 7)).toBeLessThan(0.12);
+    }
+  });
+
+  it('magnifies the two giant decks together with the same smooth zoom as the ocean', () => {
+    for (const diameter of [1400, 700, 683, 500, 300, 280, 100]) {
+      expect(giantReliefScale(diameter, 20) * 0.02).toBeCloseTo(adaptiveThickness(diameter), 12);
+    }
+    expect(giantReliefScale(500, 20)).toBeCloseTo(1.4, 12);
+    expect(giantReliefScale(280, 20)).toBe(2.5);
+  });
+
+  it('caps the boost without compressing tall custom profiles', () => {
+    for (const top of [10, 20, 25, 45, 50, 60, 80]) {
+      expect(giantReliefScale(700, top)).toBe(1);
+      expect(giantReliefScale(280, top) * top).toBeCloseTo(Math.max(top, Math.min(50, top * 2.5)));
+      for (let d = 280; d < 700; d += 10) {
+        expect(giantReliefScale(d, top)).toBeGreaterThanOrEqual(giantReliefScale(d + 10, top));
+      }
     }
   });
 

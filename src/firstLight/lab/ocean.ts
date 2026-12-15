@@ -17,7 +17,7 @@ import { slopeSize } from '../ocean';
 import { oceanMaterial } from '../oceanMaterial';
 import { oceanClouds } from '../oceanClouds';
 import type { weatherMap } from '../oceanWeather';
-import { adaptiveThickness, globeDiameter, globeDistance } from './relief';
+import { adaptiveThickness, globeDiameter, globeDistance } from '../relief';
 
 function find<T extends Element>(selector: string) {
   const element = document.querySelector<T>(selector);
