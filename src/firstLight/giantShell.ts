@@ -56,13 +56,18 @@ export function giantShell(
     const mid = dot(positionWorld, ray).negate();
     const nearestSq = dot(positionWorld, positionWorld).sub(mid.mul(mid));
     const hits = nearestSq.lessThan(1);
-    const bedHit = mid.sub(nearestSq.oneMinus().max(0).sqrt());
     // The bands are a cloud floor, not a solid ground with clear air above it.
     // Beyond the silhouette, extend them up to the base of the banks.
     const floor = banks.base.add(1);
     const grounded = nearestSq.lessThan(floor.mul(floor)).and(hits.not());
     const floorHit = mid.sub(floor.mul(floor).sub(nearestSq).max(0).sqrt());
-    const distance = hits.select(bedHit, grounded.select(floorHit, mid.mul(2))).max(0);
+    // Nothing below the banks absorbs light. Stop there even on rays that hit
+    // the opaque disk. A grazing ray may cross both decks a second time.
+    const distance = nearestSq.lessThan(floor.mul(floor)).select(floorHit, mid.mul(2)).max(0);
+    const bankRadius = banks.top.add(1);
+    const bankHalf = bankRadius.mul(bankRadius).sub(nearestSq).max(0).sqrt();
+    const enter = mid.sub(bankHalf);
+    const exit = mid.add(bankHalf);
     // Filter by the lateral size of a pixel, not by the stretched footprint of
     // the shell, which would blur the decks exactly where they meet the sky.
     const spread = length(ray.dFdx()).max(length(ray.dFdy()));
@@ -76,7 +81,9 @@ export function giantShell(
     const thinnest = banks.top.sub(banks.base).min(veil.top.sub(veil.base));
     const rise = thinnest.div(7);
     const reach = distance.div(maxSteps - 20).max(0.0035);
-    const split = banks.top;
+    // Even a very thin veil must leave enough steps for the banks. Reserve
+    // two shorter steps exactly at their boundaries, plus rounding headroom.
+    const minStep = distance.div(maxSteps - 4);
     const t = float(0).toVar();
     // Per deck: its own opacity, its visible share and the depth of that share.
     function accumulate(layer: Layer, channel: 'r' | 'g') {
@@ -135,13 +142,16 @@ export function giantShell(
       });
       const here = positionWorld.add(ray.mul(t));
       const slope = dot(ray, here.normalize()).abs().toVar();
+      const before = t.lessThan(enter);
+      const inside = before.not().and(t.lessThan(exit));
+      const stop = before.select(enter, inside.select(exit, distance)).min(distance);
       const dt = rise
         .div(slope.max(rise.div(reach)))
-        .min(distance.sub(t))
-        .max(0.00005)
+        .max(minStep)
+        .min(stop.sub(t))
         .toVar();
       const p = here.add(ray.mul(dt.mul(0.5))).toVar();
-      If(length(p).sub(1).lessThan(split), () => {
+      If(inside, () => {
         absorb(low, high, p, dt, slope);
       }).Else(() => {
         absorb(high, low, p, dt, slope);
