@@ -63,7 +63,7 @@ La démonstration utilise Three.js `WebGPURenderer`, des matériaux et effets no
 
 ### D4 — Odyssée pour les astres, Cartographe pour les instruments
 
-Le 13 décembre 2026, Matthieu a retenu **la variante D de la géante et de sa lune** comme référence de départ pour leurs matières. Le rendu pourra évoluer lors des essais dans le moteur.
+Le 13 décembre 2026, Matthieu a retenu **la variante D de la géante et de sa lune** comme référence de départ pour leurs matières. Le 15 décembre, la revue du trio précise la [direction artistique](../../PROJECT.md#direction-artistique). Les reliefs peuvent être très accentués tandis que les textures et les effets atmosphériques gardent leur finesse.
 
 - **Géante** — Les crêtes crème du vortex ont un aspect cotonneux. Leurs volumes doux se défont en fins filaments dans les bandes nuageuses. Les anneaux restent fins et translucides, dans des tons bronze et ardoise.
 - **Lune** — Des plaques de glace irrégulières forment des facettes lisibles jusque dans l’ombre indigo. Au bord du croissant, les fractures donnent l’impression qu’une faible lueur turquoise filtre sous la croûte.
@@ -85,7 +85,7 @@ Parmi les six [références visuelles](../../PROJECT.md#direction-artistique), q
 | Couleur | Une dominante par scène, un accent coloré local, ombres nuancées et fond calme | Éviter la saturation globale, le halo qui efface les reliefs et les nébuleuses systématiques |
 | Interface | Texte blanc cassé, traits fins, cyan de navigation, ambre d’alerte, unités explicites | Les libellés restent distincts des matières. L’astre reste lisible sans légende |
 
-**Référence de ton** — Suivre le [curseur de stylisation de SE3X](../../PROJECT.md#direction-artistique) pour les teintes et la touche peinte des matières. Dans SE3X, le contraste maximal appartient au sujet observé. La composition et les textures sont originales.
+**Référence de ton** — Suivre les [repères de stylisation de SE3X](../../PROJECT.md#direction-artistique) pour les teintes et la touche peinte des matières. Dans SE3X, le contraste maximal appartient au sujet observé. La composition et les textures sont originales.
 
 Le principe de [rendu des astres par couches](../../RENDU_ASTRAL.md) est retenu pour les planètes et les étoiles. Les techniques avancées et les seuils de détail y restent exploratoires. Les livrables de First Light sont ceux du § 4.
 
@@ -244,7 +244,9 @@ Matthieu apprécie l’aspect cotonneux de `2220ae7`. Les [réglages](../../../s
 - [x] Le 14 décembre 2026, Matthieu compare les silhouettes de Nérée, d’Auréon et d’Iska. Il valide le mouvement du [cyclone de Nérée](../../RENDU_ASTRAL.md#nérée-en-mouvement) dans le laboratoire.
 - [ ] Après la revue du relief et des ombres ci-dessous, intégrer Nérée à First Light.
 - [x] **Auréon, 15 décembre 2026.** [Adapter le relief de Nérée à Auréon](../../RENDU_ASTRAL.md#géantes-gazeuses-et-anneaux) en gardant les bandes fines, les deux couches, leurs vents, les ombres et les occultations avec les anneaux. Matthieu confirme le gain de cohérence avec Iska et Nérée.
-- [ ] Valider en mouvement le [relief adaptatif d’Auréon](#relief-dauréon--15-décembre-2026) et choisir le profil à l’ouverture.
+- [x] Matthieu valide le [profil Coton avec loupe adaptative et limbe visible](#relief-dauréon--15-décembre-2026) comme référence artistique d’Auréon.
+- [ ] Choisir le cadrage et les réglages à l’ouverture de First Light. Le témoin historique reste en place.
+- [ ] Étudier les [anneaux d’Auréon et la ceinture de FL-01](../../RENDU_ASTRAL.md#anneaux-planétaires-et-ceintures-dastéroïdes) ensemble, avant ou après l’étoile. Comparer les densités, les lacunes, la poussière et les occultations aux deux échelles. La prospection reste hors périmètre.
 
 Le choix du cadrage initial, la revue des cinq astres et la mesure sur GPU cible restent ouverts. La validation de ce premier ensemble permet de poursuivre la phase 2.
 
@@ -296,7 +298,7 @@ En animation avec ombres à 350 px, après 11,6 s de chauffe, 19 intervalles ent
 
 #### Relief d’Auréon — 15 décembre 2026
 
-Essai de l’[enveloppe à deux étages](../../ARCHITECTURE.md#essai-first-light), conduit en relais de Codex. Sur [`/first-light.html?clouds&still`](http://localhost:5173/first-light.html?clouds&still), **Relief** place les bancs et le voile dans une enveloppe transparente parcourue comme celle de Nérée. **Limbe** laisse les crêtes dépasser du disque. Sans **Relief**, le rendu actuel sert de témoin. **Profil 2** reprend le réglage préféré du [14 décembre](../../RENDU_ASTRAL.md#trois-profils-pour-fl-01-d).
+Essai de l’[enveloppe à deux étages](../../ARCHITECTURE.md#essai-first-light), conduit [en relais entre Codex et Claude Code](../../ETUDES_3D.md#relais-entre-codex-et-claude-code). Sur [`/first-light.html?clouds&still`](http://localhost:5173/first-light.html?clouds&still), **Relief** place les bancs et le voile dans une enveloppe transparente parcourue comme celle de Nérée. **Limbe** laisse les crêtes dépasser du disque. Sans **Relief**, le rendu actuel sert de témoin. **Profil 2** reprend le réglage préféré du [14 décembre](../../RENDU_ASTRAL.md#trois-profils-pour-fl-01-d).
 
 - [x] Conserver le témoin. En pause à 1 440 × 810, l’ouverture reste identique au pixel près à `52b0af5` en WebGL 2 forcé et en WebGPU.
 - [x] Éclairer chaque couche au centre optique de sa propre partie visible. Un centre commun pourrait tomber dans l’intervalle entre les bancs et le voile. Les crêtes voient l’étoile au-delà du terminateur du fond et prennent une teinte orangée au crépuscule. En mode **Ombres**, trois sondages vers l’étoile séparent les faces éclairées des flancs.
@@ -307,9 +309,10 @@ Essai de l’[enveloppe à deux étages](../../ARCHITECTURE.md#essai-first-light
 - [x] Revoir le trio et comparer le limbe masqué aux crêtes visibles avec des altitudes réduites. Matthieu apprécie le relief cotonneux d’Auréon et le raccord des vents du vortex aux bandes. Garder les mouvements actuels pour cette comparaison.
 - [x] Proposer le [profil Coton en pause](http://localhost:5173/first-light.html?clouds&still&profil=coton&relief=adaptatif&vue=recul), les trois raccourcis de diamètre et la bascule entre relief fixe et adaptatif. Les [quatre altitudes](../../RENDU_ASTRAL.md#dépenser-le-budget-graphique-là-où-le-détail-se-voit) suivent le même facteur. Comparer les modes à phase et caméra fixes.
 - [x] Corriger la perte des bancs lorsque le voile très fin épuise les 160 pas. Cas de régression à 280 px en relief fixe, mode **Couches**, bancs à 0,3–1 %, voile à 3,5–3,6 % et opacité du voile à zéro. Passer les bancs de 0 à 95 % doit changer l’image au centre. Répéter avec le sommet du voile à 4 %. Vérifié en WebGL 2 forcé.
-- [ ] Sur le poste de Matthieu, vérifier la discrétion du changement au zoom continu dans les deux sens, puis juger le vortex en mouvement. Confirmer les opacités et couvertures reprises du profil 2 et le choix d’ouverture.
+- [x] Matthieu retient Coton avec la loupe adaptative. Les opacités et couvertures du profil 2 sont conservées. Les altitudes plus basses permettent de garder le limbe visible en gros plan. Le profil 2 accentué sert de repère pour les extrêmes, par exemple sur un petit monde de très faible gravité.
+- [ ] À la recette en mouvement sur le poste de Matthieu, surveiller la discrétion de la transition dans les deux sens du zoom et le cycle du vortex.
 
-Les liens de comparaison combinent `relief=enveloppe`, `limbe=0`, `profil=2`, `mode=0`, `1` ou `2`, `t=` en secondes et `vue=ouverture`, `pres`, `recul`, `aube`, `anneaux-nord` ou `anneaux-sud`. Par exemple, le [terminateur rasant au profil 2](http://localhost:5173/first-light.html?clouds&still&vue=aube&profil=2&relief=enveloppe). La planche compare chaque vue en **Actuel**, **Enveloppe sans limbe** et **Enveloppe**, ainsi que les quatre phases et le mode **Couches**.
+Les liens de comparaison acceptent `relief=enveloppe` ou `relief=adaptatif`, `limbe=0`, `profil=2` ou `profil=coton`, `mode=0`, `1` ou `2`, `t=` en secondes et `vue=ouverture`, `pres`, `recul`, `aube`, `anneaux-nord` ou `anneaux-sud`. Par exemple, le [terminateur rasant au profil 2](http://localhost:5173/first-light.html?clouds&still&vue=aube&profil=2&relief=enveloppe). La planche compare chaque vue en **Actuel**, **Enveloppe sans limbe** et **Enveloppe**, ainsi que les quatre phases et le mode **Couches**.
 
 **Constats pour la revue.** Avec les altitudes par défaut, les crêtes dépassent de 8 à 14 px à l’ouverture. Au terminateur, la hauteur sépare l’éclairement des crêtes et des creux d’environ 0,06, contre 0,24 sur Nérée. L’effet reste discret. Le profil 2 relève les sommets à 3 et 6 % et montre des sommets orangés qui avancent dans la nuit. Sur ce cadrage, la correction à distance du profil Coton agit en recul. Auréon mesure environ 1 130 px à l’ouverture et 630 px en vue reculée, contre 280 à 700 px pour Nérée.
 
@@ -318,6 +321,31 @@ Les liens de comparaison combinent `relief=enveloppe`, `limbe=0`, `profil=2`, `m
 **Contrôles du comparateur.** Les 53 tests, le lint, le formatage, le contrôle Svelte et le build passent. Avertissement de taille à 902 ko pour First Light. Sous Chromium 160 et SwiftShader, retour du relief fixe à l’adaptatif à 500 px identique au pixel près à phase figée en WebGPU et en WebGL 2 forcé. À 500 px en mode adaptatif, l’écart absolu moyen entre les deux moteurs est de 0,27 sur 255 par composante RVB sur l’image entière à 1 440 × 810. Égalité des deux modes à 700 px en WebGL 2. Contrôle du zoom au bouton du milieu, du retour d’Iska, du redimensionnement, de l’animation et de la pause. Retour à Nérée et raccourci 280 px vérifiés.
 
 **Cycle des vents du profil Coton.** Avec le repli automatique WebGL 2, en vue reculée à 500 px de diamètre sur 1 440 × 810, comparer les captures avec et sans limbe à phase identique. Un pixel compte si au moins une composante RVB diffère de plus de 4 sur 255. À 0, 2, 4, 6 et 8 s, le limbe modifie respectivement 8 634, 8 567, 8 527, 8 562 et 8 634 pixels. La baisse à 4 s atteint 1,24 % sur cette mesure qui inclut le plancher. Elle ne se compare pas directement à l’aire des seules crêtes des premiers essais. Les images avec limbe à 0 et 8 s sont identiques.
+
+#### Captures sur Intel UHD 630 — 15 décembre 2026
+
+Sur le code de `f190fb2`, [Chromium hors écran](../../ETUDES_3D.md#capturer-hors-écran-sur-intel-uhd-630) 160.0.8195.19, i915, Mesa 25.0.7, fenêtre de 1 440 × 810 en DPR 1. ANGLE identifie l’UHD 630 via Vulkan. Le périphérique WebGPU de la scène est fourni par Intel Gen 9 sans repli. Le contexte WebGL 2 forcé rapporte la même carte.
+
+- [x] **Auréon et Iska.** Coton adaptatif en pause, vue reculée. Sur chaque moteur, la série 500 → 280 → 700 → 500 px restitue exactement la première image à 500 px. Aller-retour sur Iska effectué. À 500 px, écart absolu moyen sur l’image entière de 0,011 sur 255 par composante RVB entre WebGPU et WebGL 2 sur Intel, de 0,047 entre WebGPU sur Intel et WebGPU sous SwiftShader.
+- [x] **Nérée.** Capturer le laboratoire en WebGPU et reprendre en WebGL 2 forcé le [protocole de dessin synchronisé sur CPU](#comparateur-de-relief-de-nérée--15-décembre-2026). Vue rasante à 480 s, relief adaptatif, tampon de 1 066 × 810 sans anticrénelage. Durées médianes de douze dessins par mode et diamètre, lecture d’un pixel comprise.
+
+| Diamètre CSS | Eau seule | Nuages | Ombres | Baisse de durée en coupant les ombres sur l’eau |
+|---|---:|---:|---:|---:|
+| 280 px | 5,10 ms | 30,35 ms | 31,85 ms | 4,7 % |
+| 350 px | 5,20 ms | 32,10 ms | 33,60 ms | 4,5 % |
+| 500 px | 5,70 ms | 36,50 ms | 38,20 ms | 4,5 % |
+| 700 px | 6,20 ms | 44,60 ms | 47,05 ms | 5,2 % |
+
+**Animation à 350 px.** Ombres sur l’eau actives, épaisseur de 4 %. Après 10 s de chauffe, relever les intervalles entre rappels de `requestAnimationFrame` pendant au moins 30 s, sans lecture de pixel dans cette fenêtre. Les quatre pauses de plus de 500 ms de chaque passage sont incluses dans la moyenne.
+
+| Passage | Intervalles | Durée | Cadence moyenne | Médiane | 95ᵉ percentile | Maximum |
+|---|---:|---:|---:|---:|---:|---:|
+| 1 | 881 | 30,80 s | 28,6/s | 33,4 ms | 35,3 ms | 1 523,5 ms |
+| 2 | 891 | 30,03 s | 29,7/s | 33,4 ms | 34,9 ms | 1 458,6 ms |
+
+Sur cette scène, Chromium appelle la boucle d’animation environ 48 fois plus souvent que sous SwiftShader (0,60/s). La lecture synchrone d’un pixel après la pause prend encore 641 puis 1 801 ms, sans erreur WebGL. La cause des interruptions reste à établir. Ces intervalles hors écran ne mesurent pas la présentation effective sur un moniteur.
+
+Le passage de l’eau seule aux nuages domine le coût. À 350 px, retirer les ombres économise 1,50 ms sur le dessin synchronisé. Le [fondu envisagé](../../RENDU_ASTRAL.md#dépenser-le-budget-graphique-là-où-le-détail-se-voit) reste une étude de lisibilité. La recette complète de phase 3 sur GPU cible reste ouverte.
 
 **Bilan de complétion** — À renseigner après réalisation.
 

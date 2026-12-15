@@ -4,7 +4,7 @@ Le [cap du jeu](PROJECT.md) guide ces jalons. Les priorités et les tâches vive
 
 ## Point de départ
 
-En décembre 2026, `dev` repart du prototype PixiJS de `main`. Les travaux de janvier sur la découverte, les sauts et les orbites restent consultables sur [feat-002](https://github.com/legion-the-geth/space-explorer-3x/tree/9b1a4409109489e71742c8c0f1eb731b739f7c12). First Light est en cours. La référence physique est testée sous Node. Le 14 décembre, Matthieu a retenu la géante annelée et sa lune glacée comme [première référence visuelle](specs/2_IN_PROGRESS/feat-003-first-light.md#référence-visuelle-et-prochaine-observation). Le prochain gros plan portera sur le monde océanique.
+En décembre 2026, `dev` repart du prototype PixiJS de `main`. Les travaux de janvier sur la découverte, les sauts et les orbites restent consultables sur [feat-002](https://github.com/legion-the-geth/space-explorer-3x/tree/9b1a4409109489e71742c8c0f1eb731b739f7c12). First Light est en cours. La référence physique est testée sous Node. Le 14 décembre, Matthieu a retenu la géante annelée et sa lune glacée comme [première référence visuelle](specs/2_IN_PROGRESS/feat-003-first-light.md#référence-visuelle-et-prochaine-observation). Le 15 décembre, il a validé le relief adaptatif de Nérée puis le profil Coton adaptatif d’Auréon. L’intégration du monde océanique reste ouverte. L’[étude commune des anneaux et des ceintures](RENDU_ASTRAL.md#anneaux-planétaires-et-ceintures-dastéroïdes) pourra précéder ou suivre celle de l’étoile.
 
 | Jalon | Expérience visée | Question décisive |
 |---|---|---|

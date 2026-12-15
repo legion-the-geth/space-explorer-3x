@@ -10,6 +10,9 @@ Tous les changements notables de ce projet sont documentés dans ce fichier.
 
 ### First Light — 15 décembre 2026
 
+- Matthieu retient [Coton avec le limbe visible et la loupe adaptative](docs/RENDU_ASTRAL.md#géantes-gazeuses-et-anneaux) comme référence artistique d’Auréon. L’ouverture conserve le témoin historique.
+- [Captures hors écran sur Intel UHD 630](docs/specs/2_IN_PROGRESS/feat-003-first-light.md#captures-sur-intel-uhd-630--15-décembre-2026) en WebGPU et WebGL 2. La [méthode d’étude 3D](docs/ETUDES_3D.md) détaille les comparaisons et la revue croisée avec Claude Code.
+
 - [Comparateur de relief d’Auréon](docs/RENDU_ASTRAL.md#dépenser-le-budget-graphique-là-où-le-détail-se-voit) dans **Nuages**. Le profil **Coton** permet de comparer les altitudes fixes ou adaptatives à 700, 500 et 280 px. Correction de la disparition des bancs sous un voile très mince.
 
 - Essai du relief d’Auréon dans First Light. **Relief** place les bancs et le voile dans une enveloppe éclairée à leur altitude, à la manière de Nérée. **Limbe** laisse leurs crêtes dépasser du disque, devant ou derrière les anneaux. Le rendu actuel reste le témoin et **Profil 2** reprend le réglage préféré du 14 décembre.

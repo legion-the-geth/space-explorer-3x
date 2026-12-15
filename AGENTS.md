@@ -10,6 +10,7 @@
 - [Architecture du prototype](docs/ARCHITECTURE.md), [conventions](docs/CONVENTIONS.md) et [publication](docs/RELEASE.md).
 - La refonte part de `dev`. Les branches historiques servent de référence. Les DEC de janvier ci-dessous décrivent les choix du prototype. Pour la refonte, suivre [ADR-001](docs/adr/001-simulation-independante.md) et la spec du chantier.
 - Pour toute intervention sur le rendu Three.js, consulter le [skill du projet](.claude/skills/threejs/SKILL.md).
+- Pour une étude de matière, voir la [méthode de comparaison](docs/ETUDES_3D.md), le relais facultatif entre Codex et Claude Code et les captures hors écran.
 
 ## 🎯 Méthodologie de développement
 

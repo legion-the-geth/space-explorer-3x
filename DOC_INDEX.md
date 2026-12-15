@@ -42,6 +42,7 @@
 
 - [First Light](docs/specs/2_IN_PROGRESS/feat-003-first-light.md) — premier système observable
 - [Rendu des astres par couches](docs/RENDU_ASTRAL.md) — graines, bibliothèque de matières, régions, lumière, instruments et niveaux de détail envisagés
+- [Études 3D](docs/ETUDES_3D.md) — revue croisée Codex et Claude Code, témoins visuels et captures sur GPU Intel
 
 - [ADR-001](docs/adr/001-simulation-independante.md) — indépendance de la simulation
 - [Skill Three.js](.claude/skills/threejs/SKILL.md) — versions, moteurs, shaders et mesures GPU

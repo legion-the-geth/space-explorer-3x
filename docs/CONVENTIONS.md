@@ -7,6 +7,8 @@
 
 ## Développement
 
+Les [études 3D](ETUDES_3D.md) décrivent la comparaison des matières à conditions constantes, le relais avec Claude Code et la vérification du GPU utilisé pour les captures.
+
 La base de travail est `dev`. Une branche dédiée par chantier, `main` réservé aux releases. Les [issues](https://github.com/legion-the-geth/space-explorer-3x/issues) portent les priorités. Le numéro des specs est global aux quatre dossiers, avec 001 et 002 réservés aux essais de janvier.
 
 Le projet conserve npm et `package-lock.json`. Depuis la racine :

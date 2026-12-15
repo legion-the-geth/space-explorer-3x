@@ -53,16 +53,10 @@ On pourrait essayer une limite de dix marqueurs actifs. Au onzième, le joueur c
 | Monde océanique | D et E | Deux intensités de la loupe sur les nuages |
 | Carte régionale | D et E | Même région en mode Exploration puis Cartographe |
 
-**Odyssée pour les astres.** Sur le curseur de stylisation, SE3X se place juste après *Everspace 2*, un petit pas vers *No Man’s Sky*.
+**Odyssée pour les astres.** Les essais d’Iska, de Nérée et d’Auréon ont fait apparaître deux critères indépendants. Notre premier repère entre *Everspace 2* et *No Man’s Sky* décrivait mal leur combinaison.
 
-```text
-Photoréalisme                              Stylisation forte
-     │                                              │
-SpaceEngine     Everspace 2      No Man’s Sky    Outer Wilds
-     ●───────────────●────────────────●─────────────●
-                        ▲
-                      SE3X
-```
+- **Exagération des volumes.** Pour la silhouette des nuages et le soulèvement des plaques, le parti pris se rapproche de celui d’*Outer Wilds*. Les grandes formes donnent à chaque monde une physique reconnaissable jusque dans ses mouvements.
+- **Finesse des matières.** De près, conserver les filaments pris dans les vents, les stries de la glace et les nuances d’éclairage des atmosphères. Sur Auréon, les bandes restent continues jusque dans le vortex, même quand les crêtes se détachent sur le ciel.
 
 Le degré de stylisation varie selon la matière. Les fluides et les atmosphères gardent des formes organiques jusque dans les fines turbulences. Sur la glace et la roche, des facettes plus franches font ressortir les cassures du relief. Une même lumière donne du volume à l’ensemble.
 
@@ -72,7 +66,7 @@ Le degré de stylisation varie selon la matière. Les fluides et les atmosphère
 
 **Loupe procédurale.** Selon le monde et la matière, le rendu peut accentuer légèrement la taille apparente ou le relief de certains motifs. Sur un monde océanique, quelques bancs de nuages peuvent ainsi prendre du volume tout en laissant visibles les courants de surface. Certains mondes gardent des proportions naturelles. Le réglage reste stable d’une visite à l’autre, indépendamment du zoom de la caméra. Les dimensions et les mesures scientifiques restent inchangées.
 
-**Lisibilité à distance.** Sur [Nérée](RENDU_ASTRAL.md#dépenser-le-budget-graphique-là-où-le-détail-se-voit), Matthieu a validé une correction liée au diamètre apparent du globe qui garde les silhouettes nuageuses lisibles de loin. Sur [Auréon](RENDU_ASTRAL.md#géantes-gazeuses-et-anneaux), le comparateur applique cette correction aux deux étages nuageux. Le profil de chaque monde reste stable et la correction s’efface en gros plan.
+**Lisibilité à distance.** Sur [Nérée](RENDU_ASTRAL.md#dépenser-le-budget-graphique-là-où-le-détail-se-voit), Matthieu a validé une correction liée au diamètre apparent du globe qui garde les silhouettes nuageuses lisibles de loin. Sur [Auréon](RENDU_ASTRAL.md#géantes-gazeuses-et-anneaux), il retient le profil **Coton** avec cette même correction appliquée aux deux étages nuageux. Le profil de chaque monde reste stable et la correction s’efface en gros plan.
 
 De loin, les grandes formes se lisent d’un coup d’œil. De près, la touche peinte invite à s’attarder sur le bleu pétrole d’un tourbillon ou les stries de la glace. De vastes zones sombres, quelques étoiles et de rares accents colorés donnent la mesure des distances et de la solitude du scientifique.
 
