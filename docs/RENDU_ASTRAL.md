@@ -213,7 +213,7 @@ Après First Light, les [instruments](https://github.com/legion-the-geth/space-e
 
 ## Dépenser le budget graphique là où le détail se voit
 
-**Relief à distance, essai du 15 décembre 2026.** La [loupe procédurale](PROJECT.md#direction-artistique) fixe le caractère de chaque monde. Une correction visuelle supplémentaire pourrait maintenir la lisibilité des volumes quand le disque rétrécit. Sur Nérée, Matthieu préfère une épaisseur maximale de 2 % du rayon visuel en gros plan et de 5 % de loin. À 2 % de loin, les crêtes s’aplatissent. En gros plan, le relief modéré préserve l’impression d’immensité de l’océan.
+**Relief de Nérée, validé le 15 décembre 2026.** Matthieu a testé le mode **Adaptatif** au zoom continu dans les deux sens. La transition passe inaperçue en mouvement et la différence se sent immédiatement au retour à 2 % fixe. Il retient la courbe et son amplitude. De près, le relief modéré préserve l’impression d’immensité de l’océan. De loin, les crêtes restent lisibles. Cette correction d’affichage complète la [loupe procédurale](PROJECT.md#direction-artistique) propre au monde.
 
 Dans le [laboratoire à l’aube](http://localhost:5173/ocean.html?still&dawn), comparer les deux épaisseurs fixes au mode **Adaptatif**. Le calcul vise une épaisseur maximale projetée d’environ 7 px CSS au bord du globe, au-dessus de la base des nuages. Le relief de chaque colonne dépend ensuite de sa densité et de sa hauteur locale. Le profil de référence à l’ouverture reste à 2 % fixe.
 
@@ -223,7 +223,19 @@ Dans le [laboratoire à l’aube](http://localhost:5173/ocean.html?still&dawn), 
 | 500 px | 2,8 % |
 | 280 px et moins | 5 % |
 
-Entre les bornes, l’épaisseur suit l’inverse du diamètre, avec un raccord progressif de 2 à 2,2 % et de 4,5 à 5 %. À phase fixe, regarder les crêtes orangées en **Rasant** puis le bord éclairé en **Croissant**. Alterner **Nuages** et **Ombres** pour juger la projection sur l’eau. Refaire le trajet à la molette dans les deux sens et vérifier que les bancs ne semblent pas gonfler. L’amplitude et les diamètres restent à valider avec Matthieu. Pour Auréon, évaluer le relief et la compensation de distance séparément, avec des amplitudes propres à ses deux couches.
+Entre les bornes, l’épaisseur suit l’inverse du diamètre, avec un raccord progressif de 2 à 2,2 % et de 4,5 à 5 %. Pour Auréon, évaluer le relief et la compensation de distance séparément, avec des amplitudes propres à ses deux couches.
+
+**Plage proposée pour le simulateur.** Matthieu envisage 1 à 5 % du rayon visuel pour l’épaisseur maximale des nuages. Le plafond de 5 % est celui des essais actuels. Les valeurs supérieures restent inexplorées. Choisir les deux extrêmes par monde permettrait à un ciel discret de rester discret à distance. Le 1 % concerne le relief maximal d’une couche présente. Il reste à préciser comment appliquer cette plage aux atmosphères à plusieurs couches, dont les altitudes de base et de sommet sont réglées séparément.
+
+**Ombres sur l’eau, proposition à essayer.** Pour Matthieu, les ombres restent utiles à 500 px et pourraient disparaître vers 350 px. Le fondu doit être progressif dans les deux sens du zoom. Premier essai proposé sur le diamètre du disque d’eau en pixels CSS, à comparer aux témoins **Nuages** et **Ombres** en vue rasante et en croissant.
+
+| Diamètre | Part de l’ombre portée sur l’eau |
+|---|---|
+| 450 px et plus | 100 % |
+| 400 px | 50 % |
+| 350 px et moins | 0 % |
+
+Appliquer une interpolation douce (`smoothstep`) à l’atténuation de l’eau et du reflet, avec une pente nulle aux extrémités. Conserver l’ombrage interne des crêtes. Le gain de calcul arrive quand le poids atteint zéro et que le shader peut sauter les cinq sondages vers l’étoile. Vérifier en particulier que le reflet ne s’éclaircit pas brusquement. Le laboratoire conserve ses témoins actuels sans fondu.
 
 Ordres de grandeur proposés pour le diamètre apparent. Les seuils restent à mesurer et les transitions doivent préserver les motifs reconnaissables.
 

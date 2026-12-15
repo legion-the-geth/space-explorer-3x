@@ -279,7 +279,19 @@ En vue **Rasant** à 1 440 × 810, caméra fixe, comparer 24 phases régulièrem
 - [x] Reprendre le profil de mouvement validé au démarrage et à la réinitialisation. Retrouver la sortie de nuit du cyclone en [vue rasante à 480 s](http://localhost:5173/ocean.html?still&dawn).
 - [x] Comparer à phase fixe deux intensités de relief sur la même carte de nuages et [l’amplification progressive de 2 à 5 %](../../RENDU_ASTRAL.md#dépenser-le-budget-graphique-là-où-le-détail-se-voit) selon le diamètre apparent. La planche locale `/captures.local/relief-adaptatif.html` compare 2 % fixe, 5 % fixe et le mode adaptatif sous trois angles à 700, 500 et 280 px CSS. Les six vues supplémentaires isolent les ombres sur l’eau en **Rasant** et **Croissant**.
 - [x] Sous Chromium 160 et SwiftShader, les vues à 700 et 280 px en adaptatif retrouvent les pixels des réglages fixes à 2 et 5 % respectivement, sous les trois angles en WebGL 2 forcé et en vue rasante en WebGPU. En pause à 500 px, les deux moteurs retrouvent l’image initiale après passage à 400 px par redimensionnement, puis après réinitialisation et retour en adaptatif. Reprise du mouvement vérifiée. Repli automatique à 390 × 810 en DPR 2 et mouvement réduit. Les 47 tests, le lint, le formatage, le contrôle Svelte et le build passent. Avertissement de taille à 892 ko pour First Light.
-- [ ] Avec Matthieu, confronter le résultat aux études D et E de D4. Revoir la silhouette, le mouvement au zoom dans les deux sens et les ombres sur l’eau à l’aube. Décider si le gain de lisibilité justifie la correction et quelles bornes retenir pour Nérée.
+- [x] Le 15 décembre, Matthieu valide le [relief adaptatif de Nérée](../../RENDU_ASTRAL.md#dépenser-le-budget-graphique-là-où-le-détail-se-voit) de 2 à 5 % et la fluidité de la transition au zoom continu dans les deux sens. Il apprécie la différence avec le témoin à 2 % fixe. Sur son PC équipé d’une RTX 5090, il ne constate pas de problème de fluidité. Les mesures de la phase 3 restent ouvertes.
+- [ ] Terminer la revue des ombres sur l’eau à l’aube. À 500 px, Matthieu souhaite les conserver. Il propose une disparition progressive vers 350 px. Le premier essai envisagé de 450 à 350 px est consigné dans le rendu astral.
+
+**Coût indicatif sur CPU, 15 décembre 2026.** Sur `593679b`, Chromium 160.0.8195.19 sans affichage, WebGL 2 forcé sous SwiftShader, i5-9500T dans le LXC de développement (5 processeurs logiques accessibles). Fenêtre de 1 440 × 810, tampon de 1 066 × 810, DPR 1. Vue **Rasant** à 480 s, profil de référence et relief adaptatif. Chaque changement de mode déclenche un dessin en pause suivi de la lecture synchrone d’un pixel. Après deux dessins de chauffe par mode et par diamètre, les six ordres possibles sont joués deux fois. Les durées médianes de ces douze dessins incluent la synchronisation.
+
+| Diamètre CSS | Eau seule | Nuages | Ombres | Baisse de durée en coupant les ombres sur l’eau |
+|---|---:|---:|---:|---:|
+| 280 px | 197 ms | 1 455 ms | 1 520 ms | 4,3 % |
+| 350 px | 211 ms | 1 572 ms | 1 662 ms | 5,4 % |
+| 500 px | 245 ms | 1 969 ms | 2 095 ms | 6,0 % |
+| 700 px | 287 ms | 2 550 ms | 2 730 ms | 6,6 % |
+
+En animation avec ombres à 350 px, après 11,6 s de chauffe, 19 intervalles entre rappels de `requestAnimationFrame` couvrent 31,5 s, soit 0,60 image/s en moyenne et un intervalle médian de 1 658 ms. Aucune lecture de pixel pendant cette fenêtre. Ces résultats caractérisent le rendu logiciel à cet angle. Le passage de **Eau seule** à **Nuages** domine le coût. La recette de phase 3 sur GPU physique reste à faire.
 
 **Bilan de complétion** — À renseigner après réalisation.
 

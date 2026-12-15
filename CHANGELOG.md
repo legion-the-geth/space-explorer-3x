@@ -10,6 +10,8 @@ Tous les changements notables de ce projet sont documentés dans ce fichier.
 
 ### First Light — 15 décembre 2026
 
+- Matthieu valide le [relief adaptatif de Nérée](docs/RENDU_ASTRAL.md#dépenser-le-budget-graphique-là-où-le-détail-se-voit) de 2 à 5 % au zoom continu. Le fondu des ombres sur l’eau reste à essayer.
+
 - Le [laboratoire de Nérée](ocean.html) compare le relief fixe à 2 % ou 5 % et un relief adaptatif selon le diamètre du globe. Les raccourcis 700, 500 et 280 px conservent l’angle de vue. Le lien **Cyclone à l’aube** fige la sortie de nuit à 480 s pour examiner les sommets et les ombres sur l’eau.
 - L’ouverture et la réinitialisation reprennent le mouvement validé par Matthieu, avec 240 % de dérive, 360 s pour les bras et 90 s près de l’œil. Le relief de référence reste à 2 % fixe.
 
