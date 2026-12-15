@@ -72,7 +72,7 @@ Le degré de stylisation varie selon la matière. Les fluides et les atmosphère
 
 **Loupe procédurale.** Selon le monde et la matière, le rendu peut accentuer légèrement la taille apparente ou le relief de certains motifs. Sur un monde océanique, quelques bancs de nuages peuvent ainsi prendre du volume tout en laissant visibles les courants de surface. Certains mondes gardent des proportions naturelles. Le réglage reste stable d’une visite à l’autre, indépendamment du zoom de la caméra. Les dimensions et les mesures scientifiques restent inchangées.
 
-**Lisibilité à distance.** Sur [Nérée](RENDU_ASTRAL.md#dépenser-le-budget-graphique-là-où-le-détail-se-voit), Matthieu a validé une correction liée au diamètre apparent du globe qui garde les silhouettes nuageuses lisibles de loin. Il reste à l’éprouver sur d’autres mondes. Le profil de chaque monde reste stable et la correction s’efface en gros plan.
+**Lisibilité à distance.** Sur [Nérée](RENDU_ASTRAL.md#dépenser-le-budget-graphique-là-où-le-détail-se-voit), Matthieu a validé une correction liée au diamètre apparent du globe qui garde les silhouettes nuageuses lisibles de loin. Sur [Auréon](RENDU_ASTRAL.md#géantes-gazeuses-et-anneaux), le comparateur applique cette correction aux deux étages nuageux. Le profil de chaque monde reste stable et la correction s’efface en gros plan.
 
 De loin, les grandes formes se lisent d’un coup d’œil. De près, la touche peinte invite à s’attarder sur le bleu pétrole d’un tourbillon ou les stries de la glace. De vastes zones sombres, quelques étoiles et de rares accents colorés donnent la mesure des distances et de la solitude du scientifique.
 

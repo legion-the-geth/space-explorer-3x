@@ -10,6 +10,8 @@ Tous les changements notables de ce projet sont documentés dans ce fichier.
 
 ### First Light — 15 décembre 2026
 
+- [Comparateur de relief d’Auréon](docs/RENDU_ASTRAL.md#dépenser-le-budget-graphique-là-où-le-détail-se-voit) dans **Nuages**. Le profil **Coton** permet de comparer les altitudes fixes ou adaptatives à 700, 500 et 280 px. Correction de la disparition des bancs sous un voile très mince.
+
 - Essai du relief d’Auréon dans First Light. **Relief** place les bancs et le voile dans une enveloppe éclairée à leur altitude, à la manière de Nérée. **Limbe** laisse leurs crêtes dépasser du disque, devant ou derrière les anneaux. Le rendu actuel reste le témoin et **Profil 2** reprend le réglage préféré du 14 décembre.
 
 - Matthieu valide le [relief adaptatif de Nérée](docs/RENDU_ASTRAL.md#dépenser-le-budget-graphique-là-où-le-détail-se-voit) de 2 à 5 % au zoom continu. Le fondu des ombres sur l’eau reste à essayer.

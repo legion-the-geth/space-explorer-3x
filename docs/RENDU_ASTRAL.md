@@ -158,9 +158,13 @@ Matthieu apprécie les pôles, les deux sens de circulation, les différences de
 
 **Plages à explorer.** Pour trouver les limites visuelles de chaque matière, faire varier séparément l’opacité, la couverture et les altitudes à caméra et vents figés. Reprendre ensuite le mouvement pour juger la séparation des couches. Sur la géante, les bancs de référence ont 75 % d’opacité maximale et environ 37 % de couverture dense. Le voile atteint 68 % d’opacité et environ 13 % de couverture dense.
 
-**Direction pour Auréon, 15 décembre 2026.** Matthieu prend Nérée et Iska comme repères pour la stylisation. Auréon lui paraît encore un peu trop réaliste. La cohérence d’ensemble reste à confirmer après le travail sur les crêtes. Matthieu remarque que les couches s’effacent au bord du disque, là où les sommets de Nérée se détachent sur le ciel. Essayer de prolonger les bancs au-delà du limbe en conservant les bandes fines, le voile et leurs vents distincts. Comparer les deux planètes et les plaques de glace d’Iska sous une même lumière. Évaluer séparément l’intérêt de la rotation différentielle pour le grand vortex d’Auréon.
+**Avant l’essai du 15 décembre 2026.** Matthieu prend Nérée et Iska comme repères pour la stylisation. Auréon lui paraissait encore un peu trop réaliste avant le travail sur les crêtes. Matthieu remarque que les couches s’effacent au bord du disque, là où les sommets de Nérée se détachent sur le ciel. Essayer de prolonger les bancs au-delà du limbe en conservant les bandes fines, le voile et leurs vents distincts. Comparer les deux planètes et les plaques de glace d’Iska sous une même lumière. Évaluer séparément l’intérêt de la rotation différentielle pour le grand vortex d’Auréon.
 
 **Essai du 15 décembre 2026, l’enveloppe de Nérée à deux étages.** Les bancs et le voile deviennent des champs de hauteur dans une enveloppe transparente. Le fond de bandes sert de plancher nuageux, prolongé jusqu’à la base des bancs au bord du disque. Le relief se lit là où le regard rase, au limbe, et là où la lumière rase, au terminateur. Les bancs gardent des dômes nets. Le voile se comporte comme une brume d’altitude aux bords adoucis et garde au limbe l’aspect tacheté qu’il a vu de face. Chaque couche s’éclaire à sa propre altitude. Avec les altitudes par défaut, l’effet de crépuscule reste discret. Il dépend de la racine de la hauteur, qui sépare peu les crêtes des creux dans des couches de 0,8 % d’épaisseur. Le profil 2 montre des sommets orangés qui avancent dans la nuit. La [spec](specs/2_IN_PROGRESS/feat-003-first-light.md#relief-dauréon--15-décembre-2026) détaille les comparaisons et les mesures.
+
+**Revue du trio, 15 décembre 2026.** Matthieu retrouve la cohérence recherchée entre la glace facettée d’Iska, les nuages de Nérée et les bandes cotonneuses d’Auréon. Il apprécie particulièrement les crêtes qui dépassent du disque à basse altitude. Le [profil Coton](http://localhost:5173/first-light.html?clouds&still&profil=coton&relief=adaptatif&vue=recul) reprend ces altitudes et les opacités et couvertures du profil 2. Le témoin reste disponible à l’ouverture.
+
+**Continuité des vents.** Sur Auréon, la [génération](../src/firstLight/surfaces.ts) enroule les bandes autour de l’œil avant de calculer les deux masques. Le [vent](../src/firstLight/clouds.ts) raccorde progressivement la rotation locale aux courants de latitude. L’œil reste en place. Le voile défile environ 2,4 fois plus vite que les bancs. Matthieu apprécie la continuité des filaments entre le vortex et le reste du globe. La sensation que les gaz sortent de l’œil est un effet de la spirale en mouvement. Aucun flux vertical n’est simulé. Sur Nérée, l’œil dérive avec le ciel et les bras accomplissent des tours complets. Conserver les deux mouvements pour les comparaisons.
 
 Dans les anneaux, faire varier la densité des particules, les lacunes et la transparence. Utiliser le même profil radial pour le disque et son ombre sur la géante. À l’opposé de l’étoile, la géante plonge une partie des anneaux dans l’ombre. Vérifier la continuité de ces effets en faisant passer la caméra de part et d’autre du plan.
 
@@ -225,7 +229,17 @@ Dans le [laboratoire à l’aube](http://localhost:5173/ocean.html?still&dawn), 
 | 500 px | 2,8 % |
 | 280 px et moins | 5 % |
 
-Entre les bornes, l’épaisseur suit l’inverse du diamètre, avec un raccord progressif de 2 à 2,2 % et de 4,5 à 5 %. Pour Auréon, évaluer le relief et la compensation de distance séparément, avec des amplitudes propres à ses deux couches.
+Entre les bornes, l’épaisseur suit l’inverse du diamètre, avec un raccord progressif de 2 à 2,2 % et de 4,5 à 5 %.
+
+**Auréon en mode adaptatif.** Le profil Coton multiplie les quatre altitudes par le même facteur. La distance entre les deux couches suit donc la même courbe que leur épaisseur. Les curseurs conservent leurs valeurs de référence.
+
+| Diamètre du disque | Facteur | Bancs bas | Voile haut |
+|---|---:|---:|---:|
+| 700 px et plus | ×1 | 0,3–1 % | 1,5–2 % |
+| 500 px | ×1,4 | 0,42–1,4 % | 2,1–2,8 % |
+| 280 px et moins | ×2,5 | 0,75–2,5 % | 3,75–5 % |
+
+Pour les autres profils, la progression garde les mêmes bornes en pixels. Le facteur maximal est limité à ×2,5 et l’accentuation s’arrête au plus à 5 % pour le sommet du voile. Les réglages manuels à 5 % ou plus restent inchangés.
 
 **Plage proposée pour le simulateur.** Matthieu envisage 1 à 5 % du rayon visuel pour l’épaisseur maximale des nuages. Le plafond de 5 % est celui des essais actuels. Les valeurs supérieures restent inexplorées. Choisir les deux extrêmes par monde permettrait à un ciel discret de rester discret à distance. Le 1 % concerne le relief maximal d’une couche présente. Il reste à préciser comment appliquer cette plage aux atmosphères à plusieurs couches, dont les altitudes de base et de sommet sont réglées séparément.
 
