@@ -243,7 +243,7 @@ Matthieu apprécie l’aspect cotonneux de `2220ae7`. Les [réglages](../../../s
 - [x] Matthieu valide l’eau seule après stabilisation du scintillement.
 - [x] Le 14 décembre 2026, Matthieu compare les silhouettes de Nérée, d’Auréon et d’Iska. Il valide le mouvement du [cyclone de Nérée](../../RENDU_ASTRAL.md#nérée-en-mouvement) dans le laboratoire.
 - [ ] Après la revue du relief et des ombres ci-dessous, intégrer Nérée à First Light.
-- [ ] **Auréon, direction précisée le 15 décembre 2026.** La cohérence du trio dépend en partie du relief de la géante, que Matthieu juge encore trop réaliste. [Adapter le relief de Nérée à Auréon](../../RENDU_ASTRAL.md#géantes-gazeuses-et-anneaux) pour faire dépasser les crêtes du disque en gardant les bandes fines, les deux couches, leurs vents, les ombres et les occultations avec les anneaux. Comparer à phase fixe le rendu actuel, le relief puis sa correction à distance. Revoir la géante avec Iska et Nérée avant de retenir un profil.
+- [ ] **Auréon, direction précisée le 15 décembre 2026.** La cohérence du trio dépend en partie du relief de la géante, que Matthieu juge encore trop réaliste. [Adapter le relief de Nérée à Auréon](../../RENDU_ASTRAL.md#géantes-gazeuses-et-anneaux) pour faire dépasser les crêtes du disque en gardant les bandes fines, les deux couches, leurs vents, les ombres et les occultations avec les anneaux. Comparer à phase fixe le rendu actuel, le relief puis sa correction à distance. Revoir la géante avec Iska et Nérée avant de retenir un profil. *Premier essai le 15 décembre, voir [Relief d’Auréon](#relief-dauréon--15-décembre-2026).*
 
 Le choix du cadrage initial, la revue des cinq astres et la mesure sur GPU cible restent ouverts. La validation de ce premier ensemble permet de poursuivre la phase 2.
 
@@ -292,6 +292,24 @@ En vue **Rasant** à 1 440 × 810, caméra fixe, comparer 24 phases régulièrem
 | 700 px | 287 ms | 2 550 ms | 2 730 ms | 6,6 % |
 
 En animation avec ombres à 350 px, après 11,6 s de chauffe, 19 intervalles entre rappels de `requestAnimationFrame` couvrent 31,5 s, soit 0,60 image/s en moyenne et un intervalle médian de 1 658 ms. Aucune lecture de pixel pendant cette fenêtre. Ces résultats caractérisent le rendu logiciel à cet angle. Le passage de **Eau seule** à **Nuages** domine le coût. La recette de phase 3 sur GPU physique reste à faire.
+
+#### Relief d’Auréon — 15 décembre 2026
+
+Essai de l’[enveloppe à deux étages](../../ARCHITECTURE.md#essai-first-light), conduit en relais de Codex. Sur [`/first-light.html?clouds&still`](http://localhost:5173/first-light.html?clouds&still), **Relief** place les bancs et le voile dans une enveloppe transparente parcourue comme celle de Nérée. **Limbe** laisse les crêtes dépasser du disque. Sans **Relief**, le rendu actuel sert de témoin. **Profil 2** reprend le réglage préféré du [14 décembre](../../RENDU_ASTRAL.md#trois-profils-pour-fl-01-d).
+
+- [x] Conserver le témoin. En pause à 1 440 × 810, l’ouverture reste identique au pixel près à `52b0af5` en WebGL 2 forcé et en WebGPU.
+- [x] Éclairer chaque couche au centre optique de sa propre partie visible. Un centre commun pourrait tomber dans l’intervalle entre les bancs et le voile. Les crêtes voient l’étoile au-delà du terminateur du fond et prennent une teinte orangée au crépuscule. En mode **Ombres**, trois sondages vers l’étoile séparent les faces éclairées des flancs.
+- [x] Tirer la hauteur des colonnes de la densité et de son dépassement conservé dans les canaux B et A. Les cœurs gardent un dôme. Un champ de relief indépendant reste possible si cette forme ne suffit pas.
+- [x] Prolonger le fond jusqu’à la base des bancs au-delà de la silhouette. Garder les dômes nets des bancs, adoucir le sommet et la base du voile et traiter les fines nappes comme des pellicules. Sans ces trois traitements, un liseré sombre et un anneau détaché apparaissaient au-dessus du limbe.
+- [x] Dessiner les anneaux en deux moitiés, avant et après l’enveloppe. Les occultations restent cohérentes de part et d’autre de leur plan, à 4° au nord et au sud.
+- [x] Mesurer la respiration des crêtes à 0, 2, 4 et 6 s. Le mélange des vents se répète toutes les 8 s. À 4 s, l’aire des crêtes hors du disque baissait de 22 % avec le profil par défaut et de 26 % avec le profil 2. Rétablir le contraste du mélange pour les hauteurs ramène ces baisses à 16 et 18 %.
+- [ ] Revoir Auréon avec Nérée et Iska sur la planche locale `/captures.local/relief-aureon.html`, puis en 3D. Choisir le profil et décider de la suite : correction à distance, crépuscule plus marqué ou champ de relief indépendant.
+
+Les liens de comparaison combinent `relief=enveloppe`, `limbe=0`, `profil=2`, `mode=0`, `1` ou `2`, `t=` en secondes et `vue=ouverture`, `pres`, `recul`, `aube`, `anneaux-nord` ou `anneaux-sud`. Par exemple, le [terminateur rasant au profil 2](http://localhost:5173/first-light.html?clouds&still&vue=aube&profil=2&relief=enveloppe). La planche compare chaque vue en **Actuel**, **Enveloppe sans limbe** et **Enveloppe**, ainsi que les quatre phases et le mode **Couches**.
+
+**Constats pour la revue.** Avec les altitudes par défaut, les crêtes dépassent de 8 à 14 px à l’ouverture. Au terminateur, la hauteur sépare l’éclairement des crêtes et des creux d’environ 0,06, contre 0,24 sur Nérée. L’effet reste discret. Le profil 2 double les altitudes et montre des sommets orangés qui avancent dans la nuit. La correction à distance n’agirait qu’en recul. Auréon mesure environ 1 130 px à l’ouverture et 630 px en vue reculée, contre 280 à 700 px pour Nérée.
+
+**Contrôles.** Les 50 tests, le lint, le formatage, le contrôle Svelte et le build passent. Avertissement de taille à 899 ko pour First Light. Sous Chromium 160 et SwiftShader, les bascules, le profil 2 par bouton et par lien, un sommet du voile à 8 %, le mouvement, la pause et l’aller-retour sur la lune sont vérifiés en WebGL 2 forcé, WebGPU et repli automatique. En relief, l’écart absolu moyen entre WebGPU et WebGL 2 forcé vaut 0,20 sur 255 par composante, comme le témoin (0,21). En rendu logiciel, une capture de l’ouverture passe d’environ 9 à 14 s, génération des textures et compilation comprises. Ce repère ne remplace pas la mesure sur GPU de la phase 3.
 
 **Bilan de complétion** — À renseigner après réalisation.
 
