@@ -48,6 +48,10 @@ Le mode rigide et le facteur ×1 utilisent le même chemin sans déformation. Le
 
 Les rayons de la caméra, l’ombrage interne et les ombres sur l’eau utilisent le même échantillonnage. Régler la période conserve la phase. En mode **Eau seule**, toutes les phases du ciel restent figées. La pause, les onglets masqués et la préférence de mouvement réduit suspendent l’animation. Le laboratoire reste hors build.
 
+**Comparateur de relief.** La [projection](../src/firstLight/lab/relief.ts) utilise le disque de l’eau, centré sur l’axe de la caméra. Pour une sphère unité à la distance `d` et une focale verticale `f` en pixels CSS, les rayons tangents donnent le diamètre `2f / √(d² − 1)`. Les trois raccourcis inversent cette relation. La focale tient compte du champ vertical et de la hauteur CSS du canvas. Le ratio de pixels du tampon reste indépendant.
+
+Au zoom et au redimensionnement, le [laboratoire](../src/firstLight/lab/ocean.ts) applique la même épaisseur à l’échelle de l’enveloppe et à l’uniforme partagé par les nuages et leurs ombres. Seul l’affichage du curseur est arrondi. Le paramètre `dawn` avance les phases de l’eau et du ciel de 480 s à partir des réglages initiaux. La carte météo, la graine et les mesures de la simulation restent inchangées.
+
 ## Vue d'ensemble du prototype
 
 L'application suit une architecture en 3 couches séparées par domaine de responsabilité :

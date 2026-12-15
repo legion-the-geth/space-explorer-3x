@@ -6,7 +6,7 @@ complexity: high
 branch: feat-003-first-light
 depends-on: []
 created: 2026-12-13
-updated: 2026-12-14
+updated: 2026-12-15
 ---
 
 # feat-003 — First Light, observer le système d’arrivée
@@ -241,8 +241,9 @@ Matthieu apprécie l’aspect cotonneux de `2220ae7`. Les [réglages](../../../s
 - [x] Revoir l’eau seule avec Matthieu. Il apprécie le scintillement et préfère les courants à 13 %, le reflet à 50 % et le scintillement à 150 %.
 - [x] Matthieu retient ×4 et ajuste le contraste des courants à 15 %. Le reflet reste à 50 % et le scintillement à 150 %.
 - [x] Matthieu valide l’eau seule après stabilisation du scintillement.
-- [x] Matthieu juge cohérentes les silhouettes de Nérée, d’Auréon et d’Iska. Il valide le mouvement du [cyclone de Nérée](../../RENDU_ASTRAL.md#nérée-en-mouvement) dans le laboratoire.
-- [ ] Comparer les deux intensités de D4, terminer la revue des ombres puis intégrer Nérée à First Light.
+- [x] Le 14 décembre 2026, Matthieu compare les silhouettes de Nérée, d’Auréon et d’Iska. Il valide le mouvement du [cyclone de Nérée](../../RENDU_ASTRAL.md#nérée-en-mouvement) dans le laboratoire.
+- [ ] Après la revue du relief et des ombres ci-dessous, intégrer Nérée à First Light.
+- [ ] **Auréon, direction précisée le 15 décembre 2026.** La cohérence du trio dépend en partie du relief de la géante, que Matthieu juge encore trop réaliste. [Adapter le relief de Nérée à Auréon](../../RENDU_ASTRAL.md#géantes-gazeuses-et-anneaux) pour faire dépasser les crêtes du disque en gardant les bandes fines, les deux couches, leurs vents, les ombres et les occultations avec les anneaux. Comparer à phase fixe le rendu actuel, le relief puis sa correction à distance. Revoir la géante avec Iska et Nérée avant de retenir un profil.
 
 Le choix du cadrage initial, la revue des cinq astres et la mesure sur GPU cible restent ouverts. La validation de ce premier ensemble permet de poursuivre la phase 2.
 
@@ -266,14 +267,19 @@ En vue **Rasant** à 1 440 × 810, caméra fixe, comparer 24 phases régulièrem
 - [x] Viser l’étude E avec une [enveloppe à épaisseur variable](../../ARCHITECTURE.md#laboratoire-océanique). Conserver le mode **Eau seule**, ajouter **Nuages** et **Ombres**. Dérive régulière, sans déformation des formations. Les réglages de l’eau restent accessibles.
 - [x] Tester la reproductibilité, les pôles, le méridien et la couverture dense à 15, 24, 30 et 40 % à moins d’un point sur la carte de test. Les 37 tests, le lint et le build passent.
 - [x] Vérifier sous Chromium 160 avec SwiftShader les extrêmes, la remise à zéro, les changements de mode, la dérive seule, le scintillement seul et la réduction des mouvements en WebGPU et WebGL 2 forcé. À 1 440 × 810 en WebGL 2 forcé, le mode **Eau seule** en pause retrouve les pixels de `4bede4f`. Repli automatique, changement d’épaisseur et accès aux réglages de l’eau sur écran étroit vérifiés. Performances à mesurer sur GPU physique.
-- [x] Matthieu juge les trois astres cohérents et apprécie les sommets au crépuscule. Il préfère 20 % de couverture, 100 % de dérive et 2 % d’épaisseur de près, 5 % de loin. La planche locale `/captures.local/relief-ocean.html` conserve les essais initiaux.
+- [x] Matthieu apprécie les sommets au crépuscule. La réserve sur la géante est précisée dans la [revue du trio](#référence-visuelle-et-prochaine-observation). Il préfère 20 % de couverture, 100 % de dérive et 2 % d’épaisseur de près, 5 % de loin. La planche locale `/captures.local/relief-ocean.html` conserve les essais initiaux.
 - [x] Animer le [cyclone de Nérée](../../RENDU_ASTRAL.md#nuages-haute-atmosphère-et-magnétosphère) indépendamment de la dérive et garder les ombres synchronisées. En WebGPU et WebGL 2 forcé sous Chromium 160 avec SwiftShader, après 105 secondes sans dérive ni scintillement, le globe retrouve ses pixels de départ à 1 440 × 810. Réinitialisation, arrêt indépendant, réduction des mouvements et repli automatique vérifiés. Les 40 tests, le lint et le build passent.
 - [x] Matthieu valide les noms Nérée, Auréon et Iska. Il juge la rotation rigide en 105 s trop rapide et propose 200 % de dérive pour un tour des bras en 300 s.
 - [x] Comparer les modes **Rigide** et **Différentielle** dans le [laboratoire](../../../ocean.html). Le facteur ×2,5 ramène la période du mur de l’œil à 120 s. Régler la dérive de 100 à 400 %, les bras de 120 à 600 s et le facteur de ×1 à ×4. Pouvoir arrêter séparément la dérive et la rotation.
 - [x] Vérifier sous Chromium 160 et SwiftShader le raccord du fondu, le facteur ×1 identique au mode rigide, les allers-retours en pause et la réinitialisation. Après 600 s à dérive et scintillement coupés, aucun pixel différent en WebGL 2 forcé (1 240 × 712) et un pixel à un niveau de rouge près en WebGPU (1 120 × 680). Repli automatique et extrêmes des curseurs vérifiés à 390 × 810. Les 43 tests, le lint et le build passent.
 - [x] Le 14 décembre 2026, Matthieu valide la rotation différentielle de `ca255fd` sur son poste. Il retient [240 % de dérive, 360 s pour les bras et ×4 près de l’œil](../../RENDU_ASTRAL.md#nérée-en-mouvement), soit 90 s pour le mur. Le relais lui paraît fluide et le mouvement naturel. Cette observation qualitative laisse les mesures de la phase 3 ouvertes.
-- [ ] Examiner les ombres sur l’eau en vue **Rasant** et **Croissant** avec ce profil. Retrouver la sortie de nuit du cyclone au passage des crêtes dans la lumière orangée.
-- [ ] Essayer [l’amplification progressive de 2 à 5 %](../../RENDU_ASTRAL.md#dépenser-le-budget-graphique-là-où-le-détail-se-voit) selon le diamètre apparent et comparer le résultat à une épaisseur fixe.
+
+#### Comparateur de relief de Nérée — 15 décembre 2026
+
+- [x] Reprendre le profil de mouvement validé au démarrage et à la réinitialisation. Retrouver la sortie de nuit du cyclone en [vue rasante à 480 s](http://localhost:5173/ocean.html?still&dawn).
+- [x] Comparer à phase fixe deux intensités de relief sur la même carte de nuages et [l’amplification progressive de 2 à 5 %](../../RENDU_ASTRAL.md#dépenser-le-budget-graphique-là-où-le-détail-se-voit) selon le diamètre apparent. La planche locale `/captures.local/relief-adaptatif.html` compare 2 % fixe, 5 % fixe et le mode adaptatif sous trois angles à 700, 500 et 280 px CSS. Les six vues supplémentaires isolent les ombres sur l’eau en **Rasant** et **Croissant**.
+- [x] Sous Chromium 160 et SwiftShader, les vues à 700 et 280 px en adaptatif retrouvent les pixels des réglages fixes à 2 et 5 % respectivement, sous les trois angles en WebGL 2 forcé et en vue rasante en WebGPU. En pause à 500 px, les deux moteurs retrouvent l’image initiale après passage à 400 px par redimensionnement, puis après réinitialisation et retour en adaptatif. Reprise du mouvement vérifiée. Repli automatique à 390 × 810 en DPR 2 et mouvement réduit. Les 47 tests, le lint, le formatage, le contrôle Svelte et le build passent. Avertissement de taille à 892 ko pour First Light.
+- [ ] Avec Matthieu, confronter le résultat aux études D et E de D4. Revoir la silhouette, le mouvement au zoom dans les deux sens et les ombres sur l’eau à l’aube. Décider si le gain de lisibilité justifie la correction et quelles bornes retenir pour Nérée.
 
 **Bilan de complétion** — À renseigner après réalisation.
 

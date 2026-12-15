@@ -135,6 +135,10 @@ button:disabled,
   opacity: 0.55;
   cursor: default;
 }
+.diameter {
+  margin: 10px 0 6px;
+}
+.diameter,
 label {
   display: flex;
   justify-content: space-between;
@@ -175,6 +179,16 @@ input:last-child {
 input:disabled {
   opacity: 0.4;
   cursor: default;
+}
+.title {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+}
+.title a {
+  font-size: 14px;
+  color: #a4edf6;
+  text-underline-offset: 3px;
 }
 p {
   color: #9eb4c6;

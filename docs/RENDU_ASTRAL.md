@@ -118,6 +118,8 @@ Le 14 décembre 2026, Matthieu a validé l’eau puis le mouvement des nuages de
 | Accélération près de l’œil en mode différentiel | ×2,5 | **×4** |
 | Tour du mur de l’œil, calculé | 120 s | **90 s** |
 
+Depuis le 15 décembre, l’ouverture et la réinitialisation du laboratoire reprennent la colonne de droite. Le raccourci [Cyclone à l’aube](http://localhost:5173/ocean.html?still&dawn) montre la même scène après 480 s, en pause.
+
 **Équilibre du mouvement.** La première rotation rigide en 105 s donnait l’impression que le cyclone tournait trop vite par rapport au ciel. Rapprocher la vitesse en bord de spirale de la vitesse de dérive a fourni un premier repère à 200 % et 300 s. Les couples 100 % et 600 s ou 400 % et 150 s gardent ce même rapport. À l’essai, Matthieu a préféré accélérer la dérive et ralentir les bras, tout en accélérant le mur de l’œil. Avec ce réglage, le ciel fait le tour de Nérée en 500 s, les bras en 360 s et le mur en 360 ÷ 4 = 90 s. Matthieu trouve le mouvement naturel, le raccord avec les nuages voisins convaincant et le relais au centre très fluide.
 
 **Scène à retrouver.** En vue **Rasant**, conserver la dérive et regarder le cyclone sortir de la nuit. Les premières crêtes prennent une teinte orangée alors que l’eau en dessous reste sombre. C’est le moment que Matthieu a particulièrement aimé. Pour isoler le mouvement interne, décocher ensuite **Dérive**, laisser tourner et comparer **Rigide** et **Différentielle**. En pause, alterner **Nuages** et **Ombres** pour examiner leur projection sur l’eau.
@@ -156,7 +158,7 @@ Matthieu apprécie les pôles, les deux sens de circulation, les différences de
 
 **Plages à explorer.** Pour trouver les limites visuelles de chaque matière, faire varier séparément l’opacité, la couverture et les altitudes à caméra et vents figés. Reprendre ensuite le mouvement pour juger la séparation des couches. Sur la géante, les bancs de référence ont 75 % d’opacité maximale et environ 37 % de couverture dense. Le voile atteint 68 % d’opacité et environ 13 % de couverture dense.
 
-**Piste pour Auréon.** Matthieu remarque que les couches s’effacent au bord du disque, là où les sommets de Nérée se détachent sur le ciel. Essayer de prolonger les bancs au-delà du limbe en conservant les bandes fines, le voile et leurs vents distincts. Comparer les deux planètes et les plaques de glace d’Iska sous une même lumière. Évaluer séparément l’intérêt de la rotation différentielle pour le grand vortex d’Auréon.
+**Direction pour Auréon, 15 décembre 2026.** Matthieu prend Nérée et Iska comme repères pour la stylisation. Auréon lui paraît encore un peu trop réaliste. La cohérence d’ensemble reste à confirmer après le travail sur les crêtes. Matthieu remarque que les couches s’effacent au bord du disque, là où les sommets de Nérée se détachent sur le ciel. Essayer de prolonger les bancs au-delà du limbe en conservant les bandes fines, le voile et leurs vents distincts. Comparer les deux planètes et les plaques de glace d’Iska sous une même lumière. Évaluer séparément l’intérêt de la rotation différentielle pour le grand vortex d’Auréon.
 
 Dans les anneaux, faire varier la densité des particules, les lacunes et la transparence. Utiliser le même profil radial pour le disque et son ombre sur la géante. À l’opposé de l’étoile, la géante plonge une partie des anneaux dans l’ombre. Vérifier la continuité de ces effets en faisant passer la caméra de part et d’autre du plan.
 
@@ -211,9 +213,17 @@ Après First Light, les [instruments](https://github.com/legion-the-geth/space-e
 
 ## Dépenser le budget graphique là où le détail se voit
 
-**Relief à distance, essai proposé.** La [loupe procédurale](PROJECT.md#direction-artistique) fixe le caractère de chaque monde. Une correction visuelle supplémentaire pourrait maintenir la lisibilité des volumes quand le disque rétrécit. Sur Nérée, Matthieu préfère une épaisseur maximale de 2 % du rayon visuel en gros plan et de 5 % de loin. À 2 % de loin, les crêtes s’aplatissent. En gros plan, le relief modéré préserve l’impression d’immensité de l’océan.
+**Relief à distance, essai du 15 décembre 2026.** La [loupe procédurale](PROJECT.md#direction-artistique) fixe le caractère de chaque monde. Une correction visuelle supplémentaire pourrait maintenir la lisibilité des volumes quand le disque rétrécit. Sur Nérée, Matthieu préfère une épaisseur maximale de 2 % du rayon visuel en gros plan et de 5 % de loin. À 2 % de loin, les crêtes s’aplatissent. En gros plan, le relief modéré préserve l’impression d’immensité de l’océan.
 
-Comparer une épaisseur fixe à une transition continue pilotée par le diamètre apparent du globe à l’écran. Garder la même phase, la même lumière et la même couverture. Vérifier la silhouette et les ombres dans les deux sens du zoom. Les diamètres de début et de fin restent à déterminer. Si l’essai est concluant, examiner les couches d’Auréon, puis éventuellement les reliefs rocheux, avec des amplitudes propres à chaque matière. Conserver les dimensions physiques et les mesures de la fiche.
+Dans le [laboratoire à l’aube](http://localhost:5173/ocean.html?still&dawn), comparer les deux épaisseurs fixes au mode **Adaptatif**. Le calcul vise une épaisseur maximale projetée d’environ 7 px CSS au bord du globe, au-dessus de la base des nuages. Le relief de chaque colonne dépend ensuite de sa densité et de sa hauteur locale. Le profil de référence à l’ouverture reste à 2 % fixe.
+
+| Diamètre du disque d’eau | Épaisseur maximale en mode adaptatif |
+|---|---|
+| 700 px et plus | 2 % du rayon visuel |
+| 500 px | 2,8 % |
+| 280 px et moins | 5 % |
+
+Entre les bornes, l’épaisseur suit l’inverse du diamètre, avec un raccord progressif de 2 à 2,2 % et de 4,5 à 5 %. À phase fixe, regarder les crêtes orangées en **Rasant** puis le bord éclairé en **Croissant**. Alterner **Nuages** et **Ombres** pour juger la projection sur l’eau. Refaire le trajet à la molette dans les deux sens et vérifier que les bancs ne semblent pas gonfler. L’amplitude et les diamètres restent à valider avec Matthieu. Pour Auréon, évaluer le relief et la compensation de distance séparément, avec des amplitudes propres à ses deux couches.
 
 Ordres de grandeur proposés pour le diamètre apparent. Les seuils restent à mesurer et les transitions doivent préserver les motifs reconnaissables.
 

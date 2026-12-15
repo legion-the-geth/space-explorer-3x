@@ -8,6 +8,11 @@ Tous les changements notables de ce projet sont documentés dans ce fichier.
 
 - [#14](https://github.com/legion-the-geth/space-explorer-3x/issues/14) — Migration de la configuration ESLint 9, correction des erreurs TypeScript et test de reproductibilité des étoiles du prototype.
 
+### First Light — 15 décembre 2026
+
+- Le [laboratoire de Nérée](ocean.html) compare le relief fixe à 2 % ou 5 % et un relief adaptatif selon le diamètre du globe. Les raccourcis 700, 500 et 280 px conservent l’angle de vue. Le lien **Cyclone à l’aube** fige la sortie de nuit à 480 s pour examiner les sommets et les ombres sur l’eau.
+- L’ouverture et la réinitialisation reprennent le mouvement validé par Matthieu, avec 240 % de dérive, 360 s pour les bras et 90 s près de l’œil. Le relief de référence reste à 2 % fixe.
+
 ### First Light — 14 décembre 2026
 
 - Matthieu valide le [mouvement des nuages de Nérée](docs/RENDU_ASTRAL.md#nérée-en-mouvement). Son réglage de référence associe 240 % de dérive, un tour des bras en 360 s et une vitesse quadruplée près de l’œil, soit un tour en 90 s. Les réglages de démarrage du laboratoire restent inchangés.
