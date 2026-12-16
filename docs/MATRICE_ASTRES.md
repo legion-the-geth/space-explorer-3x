@@ -84,4 +84,14 @@ Sur `first-light-v1:ice`, les 388 plaques de B donnent 194 plaques à ×2 et 65 
 | Vitesse du plasma | 10 à 300 % | 100 % | 50 %. |
 | Rotation visuelle du corps | Arrêt ou un tour en 20 min | Active | À déterminer indépendamment du plasma. |
 
+**Étude parallèle Héméra, revue du 16 décembre 2026.** Le laboratoire de la branche locale `feat-003-star` à `c06651e` reste indépendant de FL-01 dans le dépôt principal. Les valeurs suivantes servent à reproduire l’essai. Aucune normale de génération n’en découle.
+
+| Paramètre | Plage d’essai | Ouverture | Retour et piste à éprouver |
+|---|---|---|---|
+| Rotation équatoriale et durée de référence des granules | 5 à 60 min et 4 à 30 s | 20 min et 11 s | Des cellules changent brusquement. Préserver la continuité de la convection de FL-01. |
+| Relief des granules | 0 à 150 % | 75 % | Comparer la lisibilité de la matière de loin et de près. |
+| Exposition et halo | 40 à 200 % et 0 à 200 % | 100 % chacun | La couronne polaire en sablier prend trop de place. Isoler l’effet du front d’éjection. |
+| Torsion de la grande protubérance | 1,6 à 2 tours à la génération | Selon la graine | Matthieu apprécie les fils entrelacés. Essayer une torsion plus souple sur les arches chaudes de FL-01. |
+| Éjection et sursaut local | Départs à 45 et 150 s puis toutes les 600 s | Événements au repos | Le front qui se détache et se dissipe est apprécié. Les boucles du sursaut se perdent devant le disque. La cadence sert à la démonstration. |
+
 **Hypothèse de fréquence.** Environ un système exploré sur 200 présenterait au moins une étoile de niveau C. Mesurer cette proportion sur les systèmes, y compris les systèmes multiples. Éviter d’appliquer 0,5 % séparément à chaque curseur. La graine doit permettre de retrouver la découverte quel que soit l’ordre des visites.
