@@ -61,7 +61,7 @@ Sur `first-light-v1:ice`, les 388 plaques de B donnent 194 plaques à ×2 et 65 
 
 ## Étoiles · intentions du 16 décembre 2026
 
-**Avant revue du laboratoire.** Le niveau B, stylisé et organique, est la cible artistique pour FL-01. Le niveau C reste une hypothèse de découverte exceptionnelle. Aucune borne issue d’un rendu stellaire n’est encore validée dans cette matrice.
+**Direction artistique.** Le niveau B, stylisé et organique, est la cible artistique pour FL-01. Le niveau C reste une hypothèse de découverte exceptionnelle. Aucune borne issue d’un rendu stellaire n’est encore validée dans cette matrice.
 
 | Paramètre à éprouver | Normale envisagée | Manifestation exceptionnelle possible |
 |---|---|---|
@@ -70,16 +70,18 @@ Sur `first-light-v1:ice`, les 388 plaques de B donnent 194 plaques à ×2 et 65 
 | Arches magnétiques | Quelques structures liées aux régions actives | Réseau de grandes arches au-dessus du limbe |
 | Palette | Trois ou quatre teintes liées au type spectral | Accent local compatible avec le spectre. Garder l’éclairage physique des planètes indépendant. |
 
-**Premier [laboratoire solaire](../soleil.html), en attente de revue.** Matthieu retient le concept B comme cible. Il souhaite notamment une petite fontaine de filaments en plus des arches. Les pourcentages ci-dessous sont des réglages visuels. Les valeurs d’ouverture et les limites des curseurs ne fixent aucune normale de génération.
+**[Première revue solaire](specs/2_IN_PROGRESS/feat-003-first-light.md#laboratoire-solaire--16-décembre-2026), 16 décembre 2026.** Sur le [laboratoire](../soleil.html) de `25ef46d`, Matthieu apprécie la convection, les spirales locales et les couches de la couronne. Les pourcentages décrivent des réglages visuels. Les valeurs d’ouverture et les préférences sur FL-01 laissent ouvertes les bornes et les normales de génération.
 
-| Paramètre | Plage d’essai | Ouverture |
-|---|---|---|
-| Finesse des granules | 55 à 185 % | 100 % |
-| Blancheur des cœurs | 0 à 100 % | 48 % |
-| Scintillement | 0 à 200 % | 100 % |
-| Intensité des taches | 0 à 100 % | 100 % |
-| Couronne, arches, fontaines | 0 à 200 % séparément | 100 % chacune |
-| Vitesse du plasma | 10 à 300 % | 100 % |
-| Rotation visuelle du corps | Arrêt ou un tour en 20 min | Active |
+| Paramètre | Plage d’essai | Ouverture de `25ef46d` | Préférence sur FL-01 et dépendances |
+|---|---|---|---|
+| Finesse des granules | 55 à 185 % | 100 % | 120 %. Réduire le rayon maximal des tourbillons quand la finesse augmente. |
+| Blancheur des cœurs | 0 à 100 % | 48 % | 90 %, jusqu’à 100 % apprécié. La forme des granules permet cette clarté. |
+| Scintillement | 0 à 200 % | 100 % | 20 % à comparer à 0 %, qui donne des granules plus nets. |
+| Intensité des taches | 0 à 100 % | 100 % | 100 % ou absence. Faire varier le nombre et la taille des taches. |
+| Couronne | 0 à 200 % | 100 % | 100 %. Plage appréciée de 70 à 150 %. |
+| Arches | 0 à 200 % | 100 % | 100 %. Brins courts plus épais, jaunes et lumineux, grandes boucles plus fines et rouges. |
+| Fontaines | 0 à 200 % | 100 % | 50 %. Garder une hauteur maximale inférieure à celle des arches. |
+| Vitesse du plasma | 10 à 300 % | 100 % | 50 %. |
+| Rotation visuelle du corps | Arrêt ou un tour en 20 min | Active | À déterminer indépendamment du plasma. |
 
 **Hypothèse de fréquence.** Environ un système exploré sur 200 présenterait au moins une étoile de niveau C. Mesurer cette proportion sur les systèmes, y compris les systèmes multiples. Éviter d’appliquer 0,5 % séparément à chaque curseur. La graine doit permettre de retrouver la découverte quel que soit l’ordre des visites.
