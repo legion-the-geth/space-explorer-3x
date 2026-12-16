@@ -6,7 +6,7 @@ complexity: high
 branch: feat-003-first-light
 depends-on: []
 created: 2026-12-13
-updated: 2026-12-15
+updated: 2026-12-16
 ---
 
 # feat-003 — First Light, observer le système d’arrivée
@@ -346,6 +346,12 @@ Sur le code de `f190fb2`, [Chromium hors écran](../../ETUDES_3D.md#capturer-hor
 Sur cette scène, Chromium appelle la boucle d’animation environ 48 fois plus souvent que sous SwiftShader (0,60/s). La lecture synchrone d’un pixel après la pause prend encore 641 puis 1 801 ms, sans erreur WebGL. La cause des interruptions reste à établir. Ces intervalles hors écran ne mesurent pas la présentation effective sur un moniteur.
 
 Le passage de l’eau seule aux nuages domine le coût. À 350 px, retirer les ombres économise 1,50 ms sur le dessin synchronisé. Le [fondu envisagé](../../RENDU_ASTRAL.md#dépenser-le-budget-graphique-là-où-le-détail-se-voit) reste une étude de lisibilité. La recette complète de phase 3 sur GPU cible reste ouverte.
+
+#### Laboratoire solaire — 16 décembre 2026
+
+- [x] Proposer une [étude indépendante de FL-01](../../ARCHITECTURE.md#laboratoire-solaire) à partir du concept B choisi par Matthieu. Réduire la taille et la blancheur des granules, distinguer la [fontaine de gauche](http://localhost:5173/soleil.html?vue=jet) de [l’arche](http://localhost:5173/soleil.html?vue=arc) et séparer la rotation du corps de l’activité du plasma.
+- [x] Sur Chromium 160 et l’Intel UHD 630 hors écran, vérifier le [globe en pause](http://localhost:5173/soleil.html?still), les deux cadrages, les extrêmes des réglages, la pause après animation, le masquage de l’interface et le retour au canevas initial identique après rotation de caméra et zoom en WebGPU et WebGL 2 forcé (fenêtre 1 440 × 810). Repli automatique sans API WebGPU, mouvement réduit et réinitialisation vérifiés à 390 × 810. Les 56 tests, le lint, le formatage, le contrôle Svelte et le build passent. Avertissement de taille à 902 ko pour First Light.
+- [ ] Revoir avec Matthieu la finesse et la couleur de la convection, la lenteur de la couronne et les deux formes de projection en mouvement. Les [valeurs de départ](../../MATRICE_ASTRES.md#étoiles--intentions-du-16-décembre-2026) restent expérimentales. L’intégration et la recette globale sont ouvertes.
 
 **Bilan de complétion** — À renseigner après réalisation.
 

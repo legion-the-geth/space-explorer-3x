@@ -10,6 +10,8 @@ Tous les changements notables de ce projet sont documentés dans ce fichier.
 
 ### First Light — 16 décembre 2026
 
+- [Laboratoire solaire](soleil.html) de développement avec granulation animée, taches, couronne, arches et fontaines de plasma. Trois cadrages permettent de séparer la rotation du corps de l’évolution de sa matière.
+
 - La [matrice de génération des astres](docs/MATRICE_ASTRES.md) rassemble les premiers résultats des laboratoires de glace, d’océan et de nuages. Chaque revue concluante l’enrichit pour préparer la génération des mondes.
 
 ### First Light — 15 décembre 2026

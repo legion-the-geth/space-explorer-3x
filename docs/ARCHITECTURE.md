@@ -56,6 +56,14 @@ Les rayons de la caméra, l’ombrage interne et les ombres sur l’eau utilisen
 
 Au zoom et au redimensionnement, le [laboratoire](../src/firstLight/lab/ocean.ts) applique la même épaisseur à l’échelle de l’enveloppe et à l’uniforme partagé par les nuages et leurs ombres. Seul l’affichage du curseur est arrondi. Le paramètre `dawn` avance les phases de l’eau et du ciel de 480 s à partir des réglages initiaux. La carte météo, la graine et les mesures de la simulation restent inchangées.
 
+### Laboratoire solaire
+
+Vite sert [soleil.html](../soleil.html) en développement. La [scène](../src/firstLight/lab/solar.ts) anime séparément la rotation du groupe stellaire et le temps du plasma. Les cadrages rapprochés retrouvent les filaments dans le repère du corps. Le bouton Globe revient à l’angle initial de la caméra sans rembobiner l’astre.
+
+Le [worker](../src/firstLight/lab/solar.worker.ts) génère un [volume périodique](../src/firstLight/lab/solarField.ts) de 128³ texels RGBA (8 Mio) à partir de la graine de surface. Les canaux rouge et vert décrivent la proximité des bords et des centres de cellules. Les deux autres portent des fluctuations indépendantes. La [photosphère](../src/firstLight/lab/solarMaterial.ts) déforme les coordonnées de lecture et combine deux échelles de cellules. Les détails fins s’atténuent selon la taille du pixel sur la sphère. Les taches sont placées à la main.
+
+La couronne se dessine sur les faces arrière d’une sphère plus grande. La distance minimale du rayon de vue au centre donne l’altitude apparente au-dessus du limbe. L’activité varie selon la direction et le temps. Le disque occulte cette enveloppe. Les [arches et fontaines](../src/firstLight/lab/solarPlasma.ts) suivent des courbes en 3D ancrées sous la surface, regroupées en deux maillages de rubans orientés vers la caméra. Leurs positions sont composées pour l’étude et la graine fait varier les brins. La lumière se déplace le long des brins, les fontaines s’évasent puis s’effacent pendant la retombée. Ces effets artistiques n’interviennent pas dans l’éclairage des planètes.
+
 ## Vue d'ensemble du prototype
 
 L'application suit une architecture en 3 couches séparées par domaine de responsabilité :

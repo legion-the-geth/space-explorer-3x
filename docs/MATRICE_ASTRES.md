@@ -70,4 +70,16 @@ Sur `first-light-v1:ice`, les 388 plaques de B donnent 194 plaques à ×2 et 65 
 | Arches magnétiques | Quelques structures liées aux régions actives | Réseau de grandes arches au-dessus du limbe |
 | Palette | Trois ou quatre teintes liées au type spectral | Accent local compatible avec le spectre. Garder l’éclairage physique des planètes indépendant. |
 
+**Premier [laboratoire solaire](../soleil.html), en attente de revue.** Matthieu retient le concept B comme cible. Il souhaite notamment une petite fontaine de filaments en plus des arches. Les pourcentages ci-dessous sont des réglages visuels. Les valeurs d’ouverture et les limites des curseurs ne fixent aucune normale de génération.
+
+| Paramètre | Plage d’essai | Ouverture |
+|---|---|---|
+| Finesse des granules | 55 à 185 % | 100 % |
+| Blancheur des cœurs | 0 à 100 % | 48 % |
+| Scintillement | 0 à 200 % | 100 % |
+| Intensité des taches | 0 à 100 % | 100 % |
+| Couronne, arches, fontaines | 0 à 200 % séparément | 100 % chacune |
+| Vitesse du plasma | 10 à 300 % | 100 % |
+| Rotation visuelle du corps | Arrêt ou un tour en 20 min | Active |
+
 **Hypothèse de fréquence.** Environ un système exploré sur 200 présenterait au moins une étoile de niveau C. Mesurer cette proportion sur les systèmes, y compris les systèmes multiples. Éviter d’appliquer 0,5 % séparément à chaque curseur. La graine doit permettre de retrouver la découverte quel que soit l’ordre des visites.

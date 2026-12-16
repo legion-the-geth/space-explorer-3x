@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Photosphère · First Light</title>
+    <link rel="stylesheet" href="/src/firstLight/lab/ocean.css" />
+    <style>
+      section {
+        background: #02060d;
+      }
+      header > *,
+      footer > * {
+        padding: 3px 6px;
+        border-radius: 4px;
+        background: #02060dc9;
+      }
+      aside {
+        font-size: 14px;
+      }
+      .setting {
+        justify-content: start;
+        margin-bottom: 12px;
+      }
+      main.clean {
+        display: block;
+      }
+      .clean section {
+        height: 100svh;
+      }
+      .clean :is(aside, header, footer) {
+        display: none;
+      }
+      #status[role='alert'] {
+        color: #ffd39e;
+      }
+      #diameter {
+        font-size: 12px;
+      }
+      @media (max-width: 500px) {
+        footer {
+          font-size: 11px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <section>
+        <canvas aria-label="Étoile de FL-01 en trois dimensions"></canvas>
+        <header>
+          <a href="/first-light.html">←　First Light</a
+          ><span id="status">Préparation du plasma…</span>
+        </header>
+        <footer>
+          <span>Glisser pour tourner · Molette pour zoomer</span><span>H · Interface</span>
+        </footer>
+      </section>
+      <aside>
+        <small>FL-01　/　Étoile solaire</small>
+        <div class="title">
+          <h1>Photosphère</h1>
+          <output id="diameter"></output>
+        </div>
+        <form>
+          <fieldset disabled>
+            <legend>Point de vue</legend>
+            <nav>
+              <button type="button" data-view="globe">Globe</button>
+              <button type="button" data-view="arc">Arche</button>
+              <button type="button" data-view="jet">Fontaine</button>
+            </nav>
+          </fieldset>
+          <fieldset disabled>
+            <legend>Convection</legend>
+            <label for="granules">Finesse<output for="granules"></output></label>
+            <input id="granules" type="range" min="55" max="185" value="100" />
+            <label for="ivory">Blancheur<output for="ivory"></output></label>
+            <input id="ivory" type="range" min="0" max="100" value="48" />
+            <label for="shimmer">Scintillement<output for="shimmer"></output></label>
+            <input id="shimmer" type="range" min="0" max="200" value="100" />
+            <label for="spots">Taches<output for="spots"></output></label>
+            <input id="spots" type="range" min="0" max="100" value="100" />
+          </fieldset>
+          <fieldset disabled>
+            <legend>Activité</legend>
+            <label for="glow">Couronne<output for="glow"></output></label>
+            <input id="glow" type="range" min="0" max="200" value="100" />
+            <label for="arches">Arches<output for="arches"></output></label>
+            <input id="arches" type="range" min="0" max="200" value="100" />
+            <label for="jets">Fontaines<output for="jets"></output></label>
+            <input id="jets" type="range" min="0" max="200" value="100" />
+            <label for="speed">Vitesse du plasma<output for="speed"></output></label>
+            <input id="speed" type="range" min="10" max="300" value="100" />
+          </fieldset>
+          <fieldset disabled>
+            <label class="setting"
+              ><input type="checkbox" id="rotation" checked />Rotation du corps · 20 min</label
+            >
+            <div>
+              <button type="button" id="motion">Pause</button>
+              <button type="reset">Réinitialiser</button>
+            </div>
+          </fieldset>
+        </form>
+      </aside>
+    </main>
+    <script type="module" src="/src/firstLight/lab/solar.ts"></script>
+  </body>
+</html>
