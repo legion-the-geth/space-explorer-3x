@@ -8,6 +8,10 @@ Tous les changements notables de ce projet sont documentés dans ce fichier.
 
 - [#14](https://github.com/legion-the-geth/space-explorer-3x/issues/14) — Migration de la configuration ESLint 9, correction des erreurs TypeScript et test de reproductibilité des étoiles du prototype.
 
+### First Light — 16 décembre 2026
+
+- La [matrice de génération des astres](docs/MATRICE_ASTRES.md) rassemble les premiers résultats des laboratoires de glace, d’océan et de nuages. Chaque revue concluante l’enrichit pour préparer la génération des mondes.
+
 ### First Light — 15 décembre 2026
 
 - Matthieu retient [Coton avec le limbe visible et la loupe adaptative](docs/RENDU_ASTRAL.md#géantes-gazeuses-et-anneaux) comme référence artistique d’Auréon. L’ouverture conserve le témoin historique.

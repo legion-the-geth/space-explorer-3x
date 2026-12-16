@@ -31,6 +31,8 @@
 
 ## 🔄 ROUTINE DE FIN DE TÂCHE
 
+Après chaque résultat concluant d’un laboratoire de rendu, mettre à jour la [matrice de génération des astres](docs/MATRICE_ASTRES.md) dans la même phase. Consigner les paramètres, unités, bornes, normales envisagées, manifestations exceptionnelles et dépendances par milieu. Distinguer les choix validés des hypothèses et relier la revue datée.
+
 **À CHAQUE FIN DE TÂCHE**, systématiquement proposer les options suivantes :
 
 ### Options disponibles

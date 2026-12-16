@@ -16,6 +16,10 @@ Le 15 décembre 2026, Matthieu a essayé ce relais avec Opus 5.5 en effort de ra
 
 Après le premier essai (`8c6401e`), réduire le voile à une pellicule transparente a révélé que le parcours pouvait épuiser ses 160 pas avant d’atteindre les bancs. La [spec](specs/2_IN_PROGRESS/feat-003-first-light.md#relief-dauréon--15-décembre-2026) donne le cas reproductible corrigé dans `97faca5`. Les altitudes choisies par Matthieu ont ensuite donné le comparateur Coton (`f190fb2`).
 
+## Consigner un résultat concluant
+
+À la fin de chaque revue concluante, reporter les paramètres utiles dans la [matrice de génération des astres](MATRICE_ASTRES.md). Dater et lier l’essai, préciser les unités et séparer les bornes du laboratoire, le profil retenu et les valeurs min / normale / max envisagées pour la génération. Décrire ce qui rend le phénomène exceptionnel, les paramètres liés et la population sur laquelle évaluer sa fréquence. Laisser les inconnues explicites. Une étude en relais rejoint la matrice lors de la revue commune.
+
 ## Comparer à conditions constantes
 
 - Conserver la graine, le temps, l’exposition, le point de vue, le diamètre du globe en pixels CSS, la taille du tampon et le DPR. Changer une seule variable. Pour une silhouette, examiner aussi le terminateur et une occultation.

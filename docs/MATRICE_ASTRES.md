@@ -1,0 +1,73 @@
+# Matrice de génération des astres
+
+Cette matrice recueille les résultats des [études 3D](ETUDES_3D.md) pour le futur simulateur. Le [rendu par couches](RENDU_ASTRAL.md) explique les matières. La [spec First Light](specs/2_IN_PROGRESS/feat-003-first-light.md) conserve les essais et les preuves. Les cinq corps de FL-01 restent définis à la main.
+
+## Lire et enrichir la matrice
+
+Après chaque résultat concluant, mettre à jour les lignes concernées et dater la revue. Une ligne peut regrouper des paramètres indissociables si leur ordre est explicite.
+
+| Famille et milieu | Paramètre et unité | Plage du laboratoire | Référence retenue | Génération min / normale / max | Phénomène rare, conditions et fréquence | Source et date |
+|---|---|---|---|---|---|---|
+| Modèle à copier | Nom et unité | Bornes ou choix accessibles | Valeur, graine ou profil validé | Trois valeurs ou choix usuels | Effet observable, paramètres liés, population concernée | Lien vers l’essai |
+
+- **Plage du laboratoire.** Un curseur peut atteindre des extrêmes volontairement peu plausibles. Préciser les limites effectivement éprouvées dans le compte rendu.
+- **Référence.** Valeur retenue pour un exemple, même exceptionnel. Indiquer séparément le témoin si l’ouverture du laboratoire le conserve.
+- **Génération.** La normale est la valeur la plus probable dans ce milieu. Les écarts deviennent moins fréquents vers les bornes. Pour des catégories, indiquer le choix usuel et les alternatives compatibles. Marquer toute hypothèse « proposée ». Un tiret signifie « à déterminer ». Aucune valeur manquante ne vaut zéro.
+- **Caractère exceptionnel.** Décrire ce qui change ensemble et ce qui doit rester stable. Donner l’unité de fréquence (par système, par astre éligible ou par région). Vérifier sur une population que la fréquence du phénomène complet correspond à la cible.
+
+Le milieu et la composition déterminent les phénomènes possibles. Tirer ensuite un caractère commun aux paramètres liés, puis varier chacun dans ses limites. Par exemple, un régime de petits cyclones rapides peut lier leur nombre, leur taille et leur vitesse. Une même intensité d’activité prend d’autres formes dans la glace. La distribution exacte reste à éprouver.
+
+Les corrections de zoom, les niveaux de détail et la qualité graphique relèvent de l’affichage. Conserver les valeurs du monde avant ces corrections. Les durées ci-dessous décrivent l’animation à l’écran, indépendamment de la période physique du corps.
+
+## Géantes gazeuses · Auréon
+
+Revue du 15 décembre 2026. [Profil Coton et témoin historique](RENDU_ASTRAL.md#géantes-gazeuses-et-anneaux) · [Profils et limites](../src/firstLight/cloudSettings.ts) · [Panneau](../src/firstLight/CloudPanel.svelte).
+
+| Paramètre | Plage du laboratoire | Coton retenu | Génération min / normale / max | Extrêmes et dépendances |
+|---|---|---|---|---|
+| Opacité maximale des bancs / du voile | 0 à 100 % chacun | 95 % / 50 % | — / — / — | Un voile opaque masque les bancs là où ils se recouvrent. |
+| Couverture dense des bancs / du voile | 0 à 100 % chacun | 30 % / 20 % | — / — / — | La couverture varie indépendamment de l’opacité. |
+| Base / sommet des bancs, en % du rayon visuel | 0 à 8 % sous contraintes | 0,3 / 1 % | — / — / — | Profil 2 poussé à 0,5 / 3 %. |
+| Base / sommet du voile, même unité | 0 à 8 % sous contraintes | 1,5 / 2 % | — / — / — | Profil 2 poussé à 3,5 / 6 %. |
+| Palette des bancs chauds / froids et du voile | Trois sélecteurs sRGB | `#F8D3AC` / `#4DACC4` / `#FFF2DE` | — | [Voile sombre](RENDU_ASTRAL.md#un-voile-sombre-sur-des-bancs-colorés) essayé avec des bancs colorés. |
+
+Ordonner base et sommet des bancs, puis base et sommet du voile, avec au moins 0,1 point de rayon entre chaque niveau. Les codes sRGB sont arrondis. Le profil 2 sert à explorer les grands reliefs. Le lien avec une faible gravité et les fréquences restent ouverts.
+
+## Mondes océaniques · Nérée
+
+Revues des 14 et 15 décembre 2026. [Eau et mouvement du cyclone](RENDU_ASTRAL.md#nérée-en-mouvement) · [Commandes du laboratoire](../ocean.html).
+
+| Paramètre | Plage du laboratoire | Référence retenue | Génération min / normale / max | Extrêmes et dépendances |
+|---|---|---|---|---|
+| Contraste des courants | 0 à 200 % | 15 % | — / — / — | Préserver le reflet sur les volutes. |
+| Intensité du reflet | 0 à 200 % | 50 % | — / — / — | Dépend aussi de l’angle de vue. |
+| Scintillement et finesse | 0 à 200 %, ×1, ×2 ou ×4 | 150 %, ×4 | — / — / — | La finesse doit préserver la forme globale du reflet. |
+| Couverture dense | 15 à 40 % | 20 % | — / — / — | Laisser des trouées pour lire les courants. |
+| Épaisseur maximale des nuages, en % du rayon visuel | 0,5 à 5 % | 2 % de près | 1 / — / 5 % proposés | La [correction à distance](RENDU_ASTRAL.md#dépenser-le-budget-graphique-là-où-le-détail-se-voit) de 2 à 5 % reste indépendante du tirage. |
+| Dérive du ciel | 100 à 400 % | 240 % | — / — / — | Comparer la vitesse des nuages à celle du bord des bras. |
+| Période des bras | 120 à 600 s | 360 s | — / — / — | Plusieurs petits cyclones rapides seraient un régime rare à étudier. |
+| Accélération près de l’œil | ×1 à ×4 | ×4 | — / — / — | La période du mur de l’œil se déduit des bras, soit 360 ÷ 4 = 90 s. |
+
+## Lunes glacées · Iska
+
+Revue du 14 décembre 2026. [Comparaison des glaces](specs/2_IN_PROGRESS/feat-003-first-light.md#laboratoire-des-glaces--14-décembre-2026) · [Choix du laboratoire](../src/firstLight/lab/main.ts).
+
+| Paramètre | Choix du laboratoire | Référence retenue | Génération usuelle | Extrêmes et dépendances |
+|---|---|---|---|---|
+| Structure de la croûte | A initiale, B polie, C fissurée, D mixte, E soulevée | E pour Iska | C proposée comme repère sobre, D pour les mélanges régionaux | Les grands soulèvements de E sont réservés aux lunes rares. Fréquence à déterminer parmi les lunes compatibles. |
+| Surface moyenne des plaques de E par rapport à B | ×2, ×6, ×8, ×12 | ×2 | — | ×6 validé visuellement. ×12 envisagé sur de très petits corps. Conserver les longues fractures. |
+
+Sur `first-light-v1:ice`, les 388 plaques de B donnent 194 plaques à ×2 et 65 à ×6 après arrondi. Le facteur agit sur la surface moyenne des plaques. Il ne mesure pas leur hauteur.
+
+## Étoiles · intentions du 16 décembre 2026
+
+**Avant revue du laboratoire.** Le niveau B, stylisé et organique, est la cible artistique pour FL-01. Le niveau C reste une hypothèse de découverte exceptionnelle. Aucune borne issue d’un rendu stellaire n’est encore validée dans cette matrice.
+
+| Paramètre à éprouver | Normale envisagée | Manifestation exceptionnelle possible |
+|---|---|---|
+| Activité du limbe et de la couronne | Respiration locale lente et désynchronisée | Projections imposantes ou couronne très asymétrique |
+| Granulation et tourbillons | Bouillonnement lisible, petites rotations discrètes, scintillement fin plus rapide | Activité concentrée dans certaines régions |
+| Arches magnétiques | Quelques structures liées aux régions actives | Réseau de grandes arches au-dessus du limbe |
+| Palette | Trois ou quatre teintes liées au type spectral | Accent local compatible avec le spectre. Garder l’éclairage physique des planètes indépendant. |
+
+**Hypothèse de fréquence.** Environ un système exploré sur 200 présenterait au moins une étoile de niveau C. Mesurer cette proportion sur les systèmes, y compris les systèmes multiples. Éviter d’appliquer 0,5 % séparément à chaque curseur. La graine doit permettre de retrouver la découverte quel que soit l’ordre des visites.

@@ -46,6 +46,8 @@ Les relations entre histoire et apparence restent des hypothèses à calibrer. P
 
 ### Bibliothèque de matières
 
+La [matrice de génération des astres](MATRICE_ASTRES.md) rassemble les réglages issus des laboratoires par milieu. Elle distingue les références artistiques des distributions envisagées pour le simulateur.
+
 | Famille | Variantes à explorer | Réutilisation possible |
 |---|---|---|
 | Minéraux | Basalte, silicates, métaux, régolithe | Rocheuse, lune nue, affleurements sous la glace |
