@@ -226,7 +226,11 @@ Dans First Light, la ceinture sert de repère visuel. Pour la [prospection ulté
 
 ## Observer une étoile
 
-La photosphère granulée et la couronne irrégulière donnent sa signature à l’étoile de First Light. À terme, faire évoluer la granulation, les taches stellaires et la rotation selon la latitude. Des arches de plasma et des éruptions localisées pourraient traduire une activité plus intense. Le joueur apprendrait à reconnaître un environnement agité avant de disposer d’une mesure du vent stellaire.
+La photosphère granulée et la couronne irrégulière donnent sa signature à Héméra, l’étoile de First Light. À terme, faire évoluer la granulation, les taches stellaires et la rotation selon la latitude. Des arches de plasma et des éruptions localisées pourraient traduire une activité plus intense. Le joueur apprendrait à reconnaître un environnement agité avant de disposer d’une mesure du vent stellaire.
+
+**Prochain essai sur Héméra.** Autour d’une même arche, entrelacer quelques brins en volume avec une torsion souple et irrégulière. Les boucles basses portent les fils les plus épais et lumineux, jaune chaud. Les plus hautes s’affinent et tirent vers le rouge. Garder la teinte propre à chaque fil et faire voyager la lumière le long de son cœur net, entouré d’un halo fin. Devant le disque, comparer l’émission seule à une légère absorption de la lumière du fond. Vérifier aussi les croisements de profil et en vue plongeante.
+
+**Pistes ultérieures.** Essayer des retombées de plasma le long des brins et une déformation locale de la granulation autour des taches. Réserver l’éjection coronale 3D à l’étude des [événements aléatoires](ROADMAP.md#horizon). Le front qui se détache dans l’étude parallèle est une référence de mouvement. Explorer comment l’arche se dénoue, comment une partie de la matière retombe et comment le front se dissipe dans l’espace sous plusieurs angles de vue.
 
 ## Éclairer et observer
 

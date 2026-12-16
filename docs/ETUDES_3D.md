@@ -27,6 +27,10 @@ Après le premier essai (`8c6401e`), réduire le voile à une pellicule transpar
 - Au bouton du milieu, zoomer et dézoomer sans interruption. Une bonne correction reste imperceptible pendant le trajet et se remarque quand on revient au témoin fixe. Juger aussi l’astre à côté de ses voisins.
 - Pendant la recherche artistique, préserver une version de référence ambitieuse. Une capture à froid inclut l’initialisation et la compilation. Mesurer séparément le coût d’un dessin synchronisé et les intervalles en animation. Garder les pauses longues dans le compte rendu.
 
+## Ranger les images locales
+
+Dans l’atelier de développement, regrouper les concepts et leurs prompts sous `concepts.local/<sujet>/`, les captures sous `captures.local/<astre>/<essai>/` et les diagnostics du navigateur sous `browser.local/diagnostics/`. Pour une comparaison entre ateliers, garder les témoins séparés et identifier le commit de référence. Laisser les comparateurs HTML à leurs adresses historiques et vérifier leurs liens après un déplacement. Donner des liens relatifs au dépôt avec l’extension du fichier pour la consultation dans Zed.
+
 ## Capturer hors écran sur Intel UHD 630
 
 Sur le poste de développement équipé du lanceur local, vérifier que Vite répond sur `127.0.0.1:5173`. Au besoin, lancer `npm run dev -- --host 127.0.0.1 --port 5173 --strictPort`. Les laboratoires sont servis en développement. Vérifier la présence de `/dev/dri/renderD128` et les droits en lecture et écriture depuis la session qui exécutera Chromium.
@@ -40,7 +44,7 @@ bash browser.local/uhd630 '/ocean.html?still&dawn' neree
 bash browser.local/uhd630 '/glaces.html' glaces
 ```
 
-Sans argument, le lanceur ouvre Auréon en pause, profil Coton adaptatif en vue reculée. Les PNG vont dans `captures.local/uhd630-<nom>.png`. Les répertoires `browser.local/` et `captures.local/` sont hors Git. Ces commandes supposent le matériel et l’outillage local, absents d’un clone neuf. Si le compte appartient déjà à `render` mais que la session précède l’ajout au groupe, ouvrir une nouvelle session ou utiliser `sg render -c 'bash browser.local/uhd630'`.
+Sans argument, le lanceur ouvre Auréon en pause, profil Coton adaptatif en vue reculée. Les PNG vont dans `captures.local/uhd630/uhd630-<nom>.png`. Les répertoires `browser.local/` et `captures.local/` sont hors Git. Ces commandes supposent le matériel et l’outillage local, absents d’un clone neuf. Si le compte appartient déjà à `render` mais que la session précède l’ajout au groupe, ouvrir une nouvelle session ou utiliser `sg render -c 'bash browser.local/uhd630'`.
 
 **Configuration vérifiée le 15 décembre 2026.** Playwright et Chromium 160.0.8195.19 en mode headless, i915 et Mesa 25.0.7. Le lanceur sélectionne le pilote avec `VK_DRIVER_FILES=/usr/share/vulkan/icd.d/intel_icd.json`. Il écarte l’argument par défaut `--enable-unsafe-swiftshader` et transmet à Chromium les options suivantes.
 

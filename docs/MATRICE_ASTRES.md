@@ -61,7 +61,7 @@ Sur `first-light-v1:ice`, les 388 plaques de B donnent 194 plaques à ×2 et 65 
 
 ## Étoiles · intentions du 16 décembre 2026
 
-**Direction artistique.** Le niveau B, stylisé et organique, est la cible artistique pour FL-01. Le niveau C reste une hypothèse de découverte exceptionnelle. Aucune borne issue d’un rendu stellaire n’est encore validée dans cette matrice.
+**Direction artistique.** Le niveau B, stylisé et organique, est la cible artistique pour Héméra, l’étoile de FL-01. Le niveau C reste une hypothèse de découverte exceptionnelle. Aucune borne issue d’un rendu stellaire n’est encore validée dans cette matrice.
 
 | Paramètre à éprouver | Normale envisagée | Manifestation exceptionnelle possible |
 |---|---|---|
@@ -84,7 +84,7 @@ Sur `first-light-v1:ice`, les 388 plaques de B donnent 194 plaques à ×2 et 65 
 | Vitesse du plasma | 10 à 300 % | 100 % | 50 %. |
 | Rotation visuelle du corps | Arrêt ou un tour en 20 min | Active | À déterminer indépendamment du plasma. |
 
-**Étude parallèle Héméra, revue du 16 décembre 2026.** Le laboratoire de la branche locale `feat-003-star` à `c06651e` reste indépendant de FL-01 dans le dépôt principal. Les valeurs suivantes servent à reproduire l’essai. Aucune normale de génération n’en découle.
+**Étude parallèle d’Opus sur Héméra, revue du 16 décembre 2026.** Le laboratoire de la branche locale `feat-003-star` à `c06651e` reste indépendant de FL-01 dans le dépôt principal. Les valeurs suivantes servent à reproduire l’essai. Aucune normale de génération n’en découle.
 
 | Paramètre | Plage d’essai | Ouverture | Retour et piste à éprouver |
 |---|---|---|---|

@@ -18,6 +18,8 @@ En décembre 2026, `dev` repart du prototype PixiJS de `main`. Les travaux de ja
 
 ## Horizon
 
+Lors de l’étude des événements aléatoires, envisager une [éjection coronale en 3D](RENDU_ASTRAL.md#observer-une-étoile) observable autour d’une étoile active. Sa fréquence et ses éventuelles conséquences restent à définir. Cette expérimentation dépasse le périmètre de First Light.
+
 Une [piste narrative](PROJECT.md#vie-et-traces-dintelligence) reste sans jalon fixé. Des vestiges répartis dans la galaxie pourraient donner lieu à une enquête sur une civilisation disparue et à des découvertes technologiques. La première démonstration reste centrée sur l’observation des astres.
 
 Une expédition complète, équilibrée, accessible et sauvegardable constitue le repère pour une première version stable. Les questions du retour et d’une éventuelle fin restent indépendantes de ce jalon. Le partage de coordonnées, la coopération et les extensions restent exploratoires.

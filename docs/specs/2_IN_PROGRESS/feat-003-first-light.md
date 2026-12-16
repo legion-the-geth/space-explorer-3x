@@ -6,7 +6,7 @@ complexity: high
 branch: feat-003-first-light
 depends-on: []
 created: 2026-12-13
-updated: 2026-12-16
+updated: 2026-12-17
 ---
 
 # feat-003 — First Light, observer le système d’arrivée
@@ -246,7 +246,7 @@ Matthieu apprécie l’aspect cotonneux de `2220ae7`. Les [réglages](../../../s
 - [x] **Auréon, 15 décembre 2026.** [Adapter le relief de Nérée à Auréon](../../RENDU_ASTRAL.md#géantes-gazeuses-et-anneaux) en gardant les bandes fines, les deux couches, leurs vents, les ombres et les occultations avec les anneaux. Matthieu confirme le gain de cohérence avec Iska et Nérée.
 - [x] Matthieu valide le [profil Coton avec loupe adaptative et limbe visible](#relief-dauréon--15-décembre-2026) comme référence artistique d’Auréon.
 - [ ] Choisir le cadrage et les réglages à l’ouverture de First Light. Le témoin historique reste en place.
-- [ ] Étudier les [anneaux d’Auréon et la ceinture de FL-01](../../RENDU_ASTRAL.md#anneaux-planétaires-et-ceintures-dastéroïdes) ensemble, avant ou après l’étoile. Comparer les densités, les lacunes, la poussière et les occultations aux deux échelles. La prospection reste hors périmètre.
+- [ ] Étudier les [anneaux d’Auréon et la ceinture de FL-01](../../RENDU_ASTRAL.md#anneaux-planétaires-et-ceintures-dastéroïdes) ensemble après la prochaine revue solaire. Construire un concept indépendant avant de découvrir la proposition parallèle d’Opus. Comparer les densités, les lacunes, la poussière et les occultations aux deux échelles. La prospection reste hors périmètre.
 
 Le choix du cadrage initial, la revue des cinq astres et la mesure sur GPU cible restent ouverts. La validation de ce premier ensemble permet de poursuivre la phase 2.
 
@@ -352,7 +352,9 @@ Le passage de l’eau seule aux nuages domine le coût. À 350 px, retirer les o
 - [x] Proposer une [étude indépendante de FL-01](../../ARCHITECTURE.md#laboratoire-solaire) à partir du concept B choisi par Matthieu. Réduire la taille et la blancheur des granules, distinguer la [fontaine de gauche](http://localhost:5173/soleil.html?vue=jet) de [l’arche](http://localhost:5173/soleil.html?vue=arc) et séparer la rotation du corps de l’activité du plasma.
 - [x] Sur Chromium 160 et l’Intel UHD 630 hors écran, vérifier le [globe en pause](http://localhost:5173/soleil.html?still), les deux cadrages, les extrêmes des réglages, la pause après animation, le masquage de l’interface et le retour au canevas initial identique après rotation de caméra et zoom en WebGPU et WebGL 2 forcé (fenêtre 1 440 × 810). Repli automatique sans API WebGPU, mouvement réduit et réinitialisation vérifiés à 390 × 810. Les 56 tests, le lint, le formatage, le contrôle Svelte et le build passent. Avertissement de taille à 902 ko pour First Light.
 - [x] Première revue en mouvement avec Matthieu sur `25ef46d`. Les [réglages préférés](../../MATRICE_ASTRES.md#étoiles--intentions-du-16-décembre-2026) préservent la convection avec une forte blancheur. Le limbe dense et la couronne diffuse lui plaisent. Certaines pointes semblent parfois redescendre vers le disque, effet à comparer avant toute modification.
-- [ ] Revoir la lisibilité des filaments au limbe et devant la photosphère à phase fixe, puis en mouvement. Chercher un cœur net, une teinte stable par brin et des intensités différenciées selon la hauteur. Garder les fontaines discrètes. L’intégration et la recette globale restent ouvertes.
+- [x] Après la [revue de l’étude parallèle](../../MATRICE_ASTRES.md#étoiles--intentions-du-16-décembre-2026), Matthieu retient **Héméra** comme nom de l’étoile de FL-01. La convection et la couronne du laboratoire principal restent la base de travail.
+- [ ] Conserver le témoin de `25ef46d` et essayer les réglages préférés de Matthieu. Lier la taille des tourbillons à celle des granules, régler le nombre et la taille des taches, comparer le scintillement à 0 et 20 % et limiter la hauteur des fontaines.
+- [ ] Essayer les [brins entrelacés de l’étude parallèle](../../RENDU_ASTRAL.md#observer-une-étoile) sur les arches du laboratoire principal. Revoir la lisibilité des filaments au limbe et devant la photosphère à phase fixe, puis en mouvement. Chercher un cœur net, une teinte stable par brin et des intensités différenciées selon la hauteur. Garder les fontaines discrètes. L’intégration et la recette globale restent ouvertes.
 
 **Bilan de complétion** — À renseigner après réalisation.
 

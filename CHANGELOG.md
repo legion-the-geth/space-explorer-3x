@@ -8,6 +8,10 @@ Tous les changements notables de ce projet sont documentés dans ce fichier.
 
 - [#14](https://github.com/legion-the-geth/space-explorer-3x/issues/14) — Migration de la configuration ESLint 9, correction des erreurs TypeScript et test de reproductibilité des étoiles du prototype.
 
+### First Light — 17 décembre 2026
+
+- **Héméra** est le nom retenu pour l’étoile de FL-01. La [revue des deux études solaires](docs/MATRICE_ASTRES.md#étoiles--intentions-du-16-décembre-2026) distingue les réglages préférés du laboratoire et les pistes à essayer sur les filaments.
+
 ### First Light — 16 décembre 2026
 
 - [Laboratoire solaire](soleil.html) de développement avec granulation animée, taches, couronne, arches et fontaines de plasma. Trois cadrages permettent de séparer la rotation du corps de l’évolution de sa matière.
