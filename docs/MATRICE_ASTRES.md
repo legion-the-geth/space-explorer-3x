@@ -94,4 +94,14 @@ Sur `first-light-v1:ice`, les 388 plaques de B donnent 194 plaques à ×2 et 65 
 | Torsion de la grande protubérance | 1,6 à 2 tours à la génération | Selon la graine | Matthieu apprécie les fils entrelacés. Essayer une torsion plus souple sur les arches chaudes de FL-01. |
 | Éjection et sursaut local | Départs à 45 et 150 s puis toutes les 600 s | Événements au repos | Le front qui se détache et se dissipe est apprécié. Les boucles du sursaut se perdent devant le disque. La cadence sert à la démonstration. |
 
+**[Comparateur du 17 décembre 2026](specs/2_IN_PROGRESS/feat-003-first-light.md#comparateur-dhéméra--17-décembre-2026).** Le profil Héméra de `e00fe2f` reprend les préférences du tableau avec une blancheur de 90 %, un scintillement de 20 % et les taches à 100 %. Le témoin reste à l’ouverture. Revue en mouvement avec Matthieu à venir.
+
+| Paramètre | Essai sur Héméra | Piste pour la génération |
+|---|---|---|
+| Scintillement | Raccourcis 0, 20 et 40 %, plage du laboratoire inchangée | Inclure 0 % parmi les valeurs normales. Matthieu propose des surfaces visuellement calmes à 0 % (par exemple O, B ou A), puis jusqu’à 20 à 40 % pour les plus actives. Hypothèse artistique à éprouver, lien avec la classe spectrale à instruire. |
+| Taches | 0 à 10 sur le globe, 6 à l’ouverture. Rayon de 25 à 200 %, 100 % à l’ouverture | Faire varier nombre, taille et intensité séparément. Distribution à déterminer. |
+| Tourbillons | À 120 % de finesse, rayon maximal ramené à 83 % du témoin | Taille liée à celle des granules, plafonnée au rayon du témoin pour les gros granules. |
+| Filaments | Jusqu’à 4 brins par faisceau, torsion de base de 0,58 à 1,04 tour avec variation locale. Absorption activée sur le profil | Boucles basses plus épaisses et jaunes, hautes plus fines et rouges. Aucun seuil de rareté retenu. |
+| Fontaines | 50 %. Hauteur limitée par la grande arche lorsqu’elle est visible et plafonnée au réglage de 100 % | Distinguer hauteur et luminosité. Normale à établir. |
+
 **Hypothèse de fréquence.** Environ un système exploré sur 200 présenterait au moins une étoile de niveau C. Mesurer cette proportion sur les systèmes, y compris les systèmes multiples. Éviter d’appliquer 0,5 % séparément à chaque curseur. La graine doit permettre de retrouver la découverte quel que soit l’ordre des visites.

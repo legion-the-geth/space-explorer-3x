@@ -10,6 +10,8 @@ Tous les changements notables de ce projet sont documentés dans ce fichier.
 
 ### First Light — 17 décembre 2026
 
+- [Comparateur d’Héméra](docs/specs/2_IN_PROGRESS/feat-003-first-light.md#comparateur-dhéméra--17-décembre-2026) dans le laboratoire solaire. Deux profils, réglages des taches et du scintillement, filaments entrelacés et vue de la grande arche devant le disque avec absorption facultative.
+
 - **Héméra** est le nom retenu pour l’étoile de FL-01. La [revue des deux études solaires](docs/MATRICE_ASTRES.md#étoiles--intentions-du-16-décembre-2026) distingue les réglages préférés du laboratoire et les pistes à essayer sur les filaments.
 
 ### First Light — 16 décembre 2026
