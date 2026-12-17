@@ -83,20 +83,28 @@ async function start() {
   controls.maxDistance = 40;
   controls.rotateSpeed = 0.32;
   controls.zoomSpeed = 0.52;
-  const clock = uniform(0);
-  const star = solarMaterial(bytes, clock);
-  const arches = plasma(seed, 'arches', clock);
-  const filaments = plasma(seed, 'threads', clock, arches.intensity);
-  const jets = plasma(seed, 'jets', clock, arches.intensity);
+  const projectionClock = uniform(0);
+  const convectionClock = uniform(0);
+  const star = solarMaterial(bytes, convectionClock);
+  const arches = plasma(seed, 'arches', projectionClock);
+  const filaments = plasma(seed, 'threads', projectionClock, arches.intensity);
+  const jets = plasma(seed, 'jets', projectionClock, arches.intensity);
   const sheets = solarSheets(
     seed,
     false,
     star.volume,
-    clock,
+    projectionClock,
     arches.intensity,
     filaments.absorption
   );
-  const sprays = solarSheets(seed, true, star.volume, clock, jets.intensity, filaments.absorption);
+  const sprays = solarSheets(
+    seed,
+    true,
+    star.volume,
+    projectionClock,
+    jets.intensity,
+    filaments.absorption
+  );
   const globe = new Mesh(new SphereGeometry(1, 256, 160), star.surface);
   const shell = new Mesh(new SphereGeometry(1.65, 128, 80), star.corona);
   const body = new Group();
@@ -114,6 +122,7 @@ async function start() {
     glow: star.glow,
     arches: arches.intensity,
     jets: jets.intensity,
+    convectionSpeed: uniform(1),
     speed: uniform(1),
   };
   const hemera: Partial<Record<keyof typeof settings, number>> = {
@@ -121,7 +130,8 @@ async function start() {
     ivory: 90,
     shimmer: 20,
     jets: 50,
-    speed: 50,
+    convectionSpeed: 110,
+    speed: 15,
   };
   const profiles = form.querySelectorAll<HTMLButtonElement>('[data-profile]');
   const shortcuts = form.querySelectorAll<HTMLButtonElement>('[data-shimmer]');
@@ -179,7 +189,9 @@ async function start() {
   function tick(now: number) {
     const dt = (now - previous) / 1000;
     previous = now;
-    clock.value += dt * settings.speed.value;
+    // Integrate each rate to preserve both phases when a slider moves.
+    convectionClock.value += dt * settings.convectionSpeed.value;
+    projectionClock.value += dt * settings.speed.value;
     if (rotation.checked) body.rotation.y += (dt * Math.PI) / 600;
     draw();
     if (!lost) frame = requestAnimationFrame(tick);
@@ -192,8 +204,8 @@ async function start() {
     cancelAnimationFrame(frame);
     timeline.hidden = playing && !reduced.matches;
     if (!timeline.hidden) {
-      phase.max = String(Math.max(60, Math.ceil(clock.value / 60) * 60));
-      phase.valueAsNumber = clock.value;
+      phase.max = String(Math.max(12, Math.ceil(projectionClock.value / 12) * 12));
+      phase.valueAsNumber = projectionClock.value;
       showPhase();
     }
     motion.disabled = reduced.matches;
@@ -294,7 +306,7 @@ async function start() {
   });
   form.addEventListener('input', (event) => {
     if (event.target === phase) {
-      clock.value = phase.valueAsNumber;
+      projectionClock.value = phase.valueAsNumber;
       showPhase();
       draw();
     } else adjust();
@@ -302,7 +314,8 @@ async function start() {
   form.addEventListener('reset', (event) => {
     event.preventDefault();
     rotation.checked = true;
-    clock.value = 0;
+    convectionClock.value = 0;
+    projectionClock.value = 0;
     body.rotation.y = 0;
     applyProfile(false);
     syncMotion();
@@ -353,7 +366,8 @@ async function start() {
   for (const field of form.querySelectorAll('fieldset')) field.disabled = false;
   const seconds = Number(params.get('t'));
   if (Number.isFinite(seconds) && seconds >= 0 && seconds <= 86400) {
-    clock.value = seconds;
+    convectionClock.value = seconds;
+    projectionClock.value = seconds;
     body.rotation.y = (seconds * Math.PI) / 600;
   }
   const variant = Array.from(activity).find(

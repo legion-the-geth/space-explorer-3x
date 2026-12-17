@@ -28,6 +28,10 @@ import { SeededRandom } from '../../game/generation/SeededRandom';
 import { volumeSize } from './solarField';
 import { arcades, jets } from './solarPlasma';
 
+// Shared timing for the whole region. Stagger layers inside the transitions,
+// keeping one full third of the active interval for the assembled arch.
+export const stage = 0.3;
+
 // Each region grows and drains on its own clock. Start with the study views active.
 export function sheetRegions(seed: string, fountain: boolean) {
   const random = new SeededRandom(seed + (fountain ? ':sprays' : ':sheets'));
@@ -35,15 +39,17 @@ export function sheetRegions(seed: string, fountain: boolean) {
     const angle = (degrees * Math.PI) / 180;
     const radial = new Vector3(Math.cos(angle), Math.sin(angle), depth).normalize();
     const along = new Vector3(-Math.sin(angle), Math.cos(angle), 0);
-    const period = fountain ? random.range(5, 11) : random.range(32, 54);
+    const period = fountain ? random.range(1.5, 3.3) : random.range(6.4, 10.8);
     const start = index === 0 ? 0.38 : random.random();
     const count = height > 0.13 ? 3 : 2;
+    const stagger = fountain ? 0.055 : 0.035;
     const layers = Array.from({ length: count }, (_, i) => ({
       level: i / (count - 1),
-      phase: start - i * (fountain ? 0.085 : 0.035),
+      onset: i * stagger,
+      end: stage * 3 - (count - 1 - i) * stagger,
       seed: random.range(0, 100),
     }));
-    return { radial, along, span, height, period, layers };
+    return { radial, along, span, height, period, start, layers };
   });
 }
 
@@ -56,7 +62,10 @@ export function sheetGeometry(seed: string, fountain: boolean) {
     indices: number[] = [];
   const steps = fountain ? 40 : 88;
   const folds = fountain ? 10 : 18;
-  for (const { radial, along, span, height, period, layers } of sheetRegions(seed, fountain)) {
+  for (const { radial, along, span, height, period, start, layers } of sheetRegions(
+    seed,
+    fountain
+  )) {
     for (const layer of layers) {
       for (let j = 0; j <= steps; j++) {
         for (let k = 0; k <= folds; k++) {
@@ -64,7 +73,7 @@ export function sheetGeometry(seed: string, fountain: boolean) {
           positions.push(radial.x, radial.y, radial.z);
           directions.push(along.x, along.y, along.z);
           shapes.push(span, height, layer.level, layer.seed);
-          cycles.push(period, layer.phase);
+          cycles.push(period, start, layer.onset, layer.end);
           coords.push(j / steps, (2 * k) / folds - 1);
           if (j < steps && k < folds) {
             const b = a + folds + 1;
@@ -80,7 +89,7 @@ export function sheetGeometry(seed: string, fountain: boolean) {
   geometry.setAttribute('position', new Float32BufferAttribute(positions, 3));
   geometry.setAttribute('sheetDirection', new Float32BufferAttribute(directions, 3));
   geometry.setAttribute('sheetShape', new Float32BufferAttribute(shapes, 4));
-  geometry.setAttribute('sheetCycle', new Float32BufferAttribute(cycles, 2));
+  geometry.setAttribute('sheetCycle', new Float32BufferAttribute(cycles, 4));
   geometry.setAttribute('uv', new Float32BufferAttribute(coords, 2));
   geometry.setIndex(indices);
   return geometry;
@@ -104,7 +113,7 @@ export function solarSheets(
   });
   material.forceSinglePass = true;
   const shape = attribute('sheetShape', 'vec4');
-  const cycle = attribute('sheetCycle', 'vec2');
+  const cycle = attribute('sheetCycle', 'vec4');
   const span = shape.x,
     height = shape.y,
     level = shape.z,
@@ -118,8 +127,8 @@ export function solarSheets(
   const angle = t.mul(Math.PI);
   const arch = angle.sin().max(0);
   const age = clock.div(cycle.x).add(cycle.y).fract();
-  const grow = smoothstep(0, fountain ? 0.29 : 0.33, age);
-  const drain = smoothstep(fountain ? 0.32 : 0.55, fountain ? 0.74 : 0.93, age);
+  const grow = smoothstep(cycle.z, stage, age);
+  const drain = smoothstep(stage * 2, cycle.w, age);
   const life = grow.mul(drain.oneMinus());
   // Narrow the footpoint spacing for low activity without flattening the whole arch.
   const scale = fountain ? intensity.min(1) : intensity;
@@ -179,13 +188,15 @@ export function solarSheets(
     .oneMinus()
     .mul(smoothstep(0.62, 1, side.abs()).oneMinus());
   const strands = wisps.y.mul(0.94).add(flow.y.mul(0.81)).add(lace.mul(0.62)).add(0.5);
-  const front = smoothstep(age.mul(2.8).sub(0.4), age.mul(2.8), t).oneMinus();
-  const tail = smoothstep(age.mul(2.6).sub(1.3), age.mul(2.6).sub(0.96), t);
+  // The head reaches the far foot at full height. Only then can the
+  // tail follow it back down, after the common hold.
+  const front = grow.mul(1.4);
+  const tail = drain.mul(1.4);
   const presence = fountain
-    ? front.mul(tail)
-    : smoothstep(0, 0.32, age)
-        .mul(smoothstep(0.56, 0.95, age).oneMinus())
-        .mul(smoothstep(0, 0.24, life.sub(arch.mul(0.45)).add(flow.y.mul(0.22))));
+    ? smoothstep(front.sub(0.4), front, t)
+        .oneMinus()
+        .mul(smoothstep(tail.sub(0.4), tail, t))
+    : life.mul(smoothstep(0, 0.24, life.sub(arch.mul(0.45)).add(flow.y.mul(0.22))));
   // Suppress sharp lines where a fold turns edge-on and its two sides overlap.
   const ray = positionWorld.sub(cameraPosition).normalize();
   const normal = positionWorld.dFdx().cross(positionWorld.dFdy());

@@ -2,7 +2,7 @@ import { expect, it } from 'vitest';
 import { Vector3 } from 'three/webgpu';
 import { granulation } from './solarField';
 import { strands } from './solarPlasma';
-import { sheetGeometry, sheetRegions } from './solarSheets';
+import { sheetGeometry, sheetRegions, stage } from './solarSheets';
 
 const seed = 'first-light-v1:star';
 
@@ -86,14 +86,18 @@ it.each([false, true])(
     for (const { radial, along, period, layers } of regions) {
       expect(radial.length()).toBeCloseTo(1);
       expect(radial.dot(along)).toBeCloseTo(0);
-      expect(period).toBeGreaterThanOrEqual(fountain ? 5 : 32);
-      expect(period).toBeLessThan(fountain ? 11 : 54);
+      expect(period).toBeGreaterThanOrEqual(fountain ? 1.5 : 6.4);
+      expect(period).toBeLessThan(fountain ? 3.3 : 10.8);
       expect([2, 3]).toContain(layers.length);
       expect(layers[0]?.level).toBe(0);
       expect(layers.at(-1)?.level).toBe(1);
-      const phases = layers.map((layer) => layer.phase);
-      expect(new Set(phases).size).toBe(layers.length);
-      expect(phases).toEqual([...phases].sort((a, b) => b - a));
+      const onsets = layers.map((layer) => layer.onset);
+      const ends = layers.map((layer) => layer.end);
+      expect(new Set(onsets).size).toBe(layers.length);
+      expect(Math.min(...onsets)).toBe(0);
+      expect(Math.max(...onsets)).toBeLessThan(stage);
+      expect(Math.min(...ends)).toBeGreaterThan(2 * stage);
+      expect(Math.max(...ends)).toBeCloseTo(3 * stage);
     }
   }
 );
@@ -123,3 +127,11 @@ it.each([false, true])(
     geometry.dispose();
   }
 );
+
+it('balances the reference arch at 15% with a short quiet interval', () => {
+  const [main] = sheetRegions(seed, false);
+  if (!main) throw new Error('Missing reference arch');
+  const duration = main.period / 0.15;
+  expect(duration * stage).toBeCloseTo(20.19, 1);
+  expect(duration * (1 - 3 * stage)).toBeCloseTo(6.73, 1);
+});

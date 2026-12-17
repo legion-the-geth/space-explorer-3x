@@ -60,7 +60,7 @@
       @media (min-width: 761px) and (max-height: 920px) {
         fieldset,
         h1 {
-          margin-bottom: 7px;
+          margin-bottom: 5px;
         }
         aside {
           padding: 10px clamp(14px, 1.65vw, 26px);
@@ -152,8 +152,8 @@
               <button type="reset">Réinitialiser</button>
             </div>
             <div id="timeline" hidden>
-              <label for="phase">Temps du plasma</label>
-              <input id="phase" type="range" min="0" max="60" step="0.1" value="0" />
+              <label for="phase">Temps des arcs et jets</label>
+              <input id="phase" type="range" min="0" max="12" step="0.1" value="0" />
               <output for="phase"></output>
             </div>
           </fieldset>
@@ -168,10 +168,16 @@
           </fieldset>
           <fieldset disabled>
             <legend>Convection</legend>
-            <label for="granules">Finesse<output for="granules"></output></label>
-            <input id="granules" type="range" min="55" max="185" value="100" />
-            <label for="ivory">Blancheur<output for="ivory"></output></label>
-            <input id="ivory" type="range" min="0" max="100" value="48" />
+            <div class="pair">
+              <span
+                ><label for="granules">Finesse<output for="granules"></output></label>
+                <input id="granules" type="range" min="55" max="185" value="100"
+              /></span>
+              <span
+                ><label for="ivory">Blancheur<output for="ivory"></output></label>
+                <input id="ivory" type="range" min="0" max="100" value="48"
+              /></span>
+            </div>
             <div class="shortcuts">
               <label for="shimmer">Scintillement</label>
               <button type="button" data-shimmer="0">0 %</button>
@@ -218,10 +224,21 @@
                 ><label for="jets">Fontaines<output for="jets"></output></label>
                 <input id="jets" type="range" min="0" max="200" value="100"
               /></span>
-              <span
-                ><label for="speed">Vitesse plasma<output for="speed"></output></label>
-                <input id="speed" type="range" min="10" max="300" value="100"
-              /></span>
+            </div>
+          </fieldset>
+          <fieldset disabled>
+            <legend>Vitesses</legend>
+            <div class="pair">
+              <span>
+                <label for="convectionSpeed"
+                  >Convection<output for="convectionSpeed"></output
+                ></label>
+                <input id="convectionSpeed" type="range" min="0" max="300" value="100" />
+              </span>
+              <span>
+                <label for="speed">Arcs et jets<output for="speed"></output></label>
+                <input id="speed" type="range" min="0" max="300" value="100" />
+              </span>
             </div>
           </fieldset>
           <fieldset disabled>
