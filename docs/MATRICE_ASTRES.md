@@ -104,7 +104,7 @@ Sur `first-light-v1:ice`, les 388 plaques de B donnent 194 plaques à ×2 et 65 
 | Filaments | Jusqu’à 4 brins par faisceau, torsion de base de 0,58 à 1,04 tour avec variation locale. Absorption activée sur le profil | Boucles basses plus épaisses et jaunes, hautes plus fines et rouges. Aucun seuil de rareté retenu. |
 | Fontaines | 50 %. Hauteur limitée par la grande arche lorsqu’elle est visible et plafonnée au réglage de 100 % | Distinguer hauteur et luminosité. Normale à établir. |
 
-**[Nappes du 18 décembre 2026](specs/2_IN_PROGRESS/feat-003-first-light.md#nappes-de-plasma--18-décembre-2026).** Surface de comparaison appréciée par Matthieu avec dix taches, intensité de 100 % et taille de 80 %. Autre piste, deux ou trois grandes taches. L’ouverture conserve le témoin. Les trois variantes d’activité attendent la revue commune.
+**[Nappes du 18 décembre 2026](specs/2_IN_PROGRESS/feat-003-first-light.md#nappes-de-plasma--18-décembre-2026).** Surface de comparaison appréciée par Matthieu avec dix taches, intensité de 100 % et taille de 80 %. Autre piste, deux ou trois grandes taches. L’ouverture conserve le témoin. Matthieu apprécie les nappes, surtout lors des transitions, ainsi que les fontaines. Les périodes ci-dessous décrivent le premier essai de `20f59d2`.
 
 | Paramètre | Essai | Dépendance ou limite |
 |---|---|---|
@@ -112,5 +112,13 @@ Sur `first-light-v1:ice`, les 388 plaques de B donnent 194 plaques à ×2 et 65 
 | Protubérances | 2 à 3 nappes par région, cycles de 32 à 54 s de plasma | Largeur croissante vers le sommet, déclin local et résorption. À 50 % de vitesse, doubler les durées à l’écran. |
 | Gerbes | Cycles de 5 à 11 s de plasma | Front et traîne décalés, périodes propres à chaque région. |
 | Activité exceptionnelle | Éjection de matière à étudier avec les événements aléatoires | Les cycles visuels du laboratoire ne fixent aucune fréquence physique ou ludique. |
+
+**[Rythme des nappes du 18 décembre](specs/2_IN_PROGRESS/feat-003-first-light.md#rythme-des-nappes--18-décembre-2026).** Les périodes de `b21c135` remplacent celles de la première étude. Les plages appréciées concernent le rendu visuel. Les valeurs de départ et les durées restent à revoir en mouvement.
+
+| Paramètre | Profil Héméra | Dépendances |
+|---|---|---|
+| Convection | 110 %, préférence de 100 à 120 % | Entraîne la couronne et la surface. Curseur de 0 à 300 %. |
+| Arcs et jets | 15 %, préférence de 10 à 20 % | Indépendant de la rotation et de la convection. Curseur de 0 à 300 %. |
+| Périodes locales | 6,4 à 10,8 s pour les nappes, 1,5 à 3,3 s pour les gerbes, en temps des projections | À 15 %, environ 43 à 72 s et 10 à 22 s à l’écran. Chaque région consacre 30 % à la montée, 30 % au maintien, 30 % à la disparition et 10 % au repos. |
 
 **Hypothèse de fréquence.** Environ un système exploré sur 200 présenterait au moins une étoile de niveau C. Mesurer cette proportion sur les systèmes, y compris les systèmes multiples. Éviter d’appliquer 0,5 % séparément à chaque curseur. La graine doit permettre de retrouver la découverte quel que soit l’ordre des visites.

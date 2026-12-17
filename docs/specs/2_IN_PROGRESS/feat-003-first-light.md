@@ -365,7 +365,13 @@ Le passage de l’eau seule aux nuages domine le coût. À 350 px, retirer les o
 
 - [x] Dans `20f59d2`, conserver les deux témoins et comparer [Calme](http://localhost:5173/soleil.html?plasma=calme&still), [Rasant](http://localhost:5173/soleil.html?plasma=rasant&still) et [Nappes](http://localhost:5173/soleil.html?plasma=nappes&still) à surface et phase identiques. Les [nappes et les fontaines](../../ARCHITECTURE.md#laboratoire-solaire) se renouvellent selon des cycles locaux. L’éjection coronale reste réservée aux événements aléatoires.
 - [x] Sur Chromium 160 et l’Intel UHD 630 hors écran, vérifier le sélecteur, les vues, le déphasage des gerbes, l’absorption, les extrêmes, le retour au temps initial et le lien direct sur l’arche. Contrôles en WebGPU et WebGL 2 forcé à 1 440 × 810 avec animation, pause, rotation de caméra, zoom et réinitialisation. La vue Arche du témoin WebGPU reste identique au pixel près. Repli automatique sans API WebGPU, mouvement réduit et curseur testés à 390 × 810. Les 63 tests, le lint, le formatage ciblé, le contrôle Svelte et le build passent. Avertissement de taille à 902 ko pour First Light.
-- [ ] Revoir ensemble la [grande arche](http://localhost:5173/soleil.html?plasma=nappes&vue=arc&still) à 8, 26 et 41 s de plasma, puis en mouvement. Juger les plis devant le disque, les fontaines et les pointes du limbe. Choisir le niveau d’activité et le scintillement de référence avant de passer au concept indépendant des anneaux. L’intégration et la recette de phase 3 restent ouvertes.
+- [x] Revue du 18 décembre. Matthieu apprécie les nappes, surtout leur apparition et leur disparition, et le nouveau rendu des fontaines. Il souhaite une convection à 100–120 % et des projections à 10–20 %, avec trois phases de durée comparable.
+
+#### Rythme des nappes — 18 décembre 2026
+
+- [x] Dans `b21c135`, séparer les vitesses de la convection et des projections. [Essayer la naissance de la grande arche](http://localhost:5173/soleil.html?plasma=nappes&vue=arc&t=6.3). Les [paramètres d’essai](../../MATRICE_ASTRES.md#étoiles--intentions-du-16-décembre-2026) donnent environ 20,2 s par phase et 6,7 s de repos à 15 %. Le témoin à l’ouverture garde ses deux vitesses à 100 %.
+- [x] Les 64 tests, le lint, le formatage ciblé, le contrôle Svelte et le build passent avec l’avertissement de taille à 902 ko. Sur Chromium 160 et l’Intel UHD 630, isoler successivement chaque horloge en WebGPU et WebGL 2 forcé, vérifier le changement de vitesse sans saut, le curseur à convection fixe, les extrêmes, la pause et la réinitialisation. Témoin WebGPU identique au pixel près sur la vue Arche. Repli automatique et mouvement réduit contrôlés à 390 × 810.
+- [ ] Revoir le rythme en mouvement avec Matthieu et choisir le niveau d’activité et le scintillement de référence avant le concept indépendant des anneaux. L’intégration et la recette de phase 3 restent ouvertes.
 
 **Bilan de complétion** — À renseigner après réalisation.
 

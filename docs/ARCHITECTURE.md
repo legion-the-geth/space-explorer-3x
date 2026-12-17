@@ -58,7 +58,7 @@ Au zoom et au redimensionnement, le [laboratoire](../src/firstLight/lab/ocean.ts
 
 ### Laboratoire solaire
 
-Vite sert [soleil.html](../soleil.html) en développement. La [scène](../src/firstLight/lab/solar.ts) anime séparément la rotation du groupe stellaire et le temps du plasma. Les cadrages rapprochés retrouvent les filaments dans le repère du corps. Le bouton Globe revient à l’angle initial de la caméra sans rembobiner l’astre.
+Vite sert [soleil.html](../soleil.html) en développement. La [scène](../src/firstLight/lab/solar.ts) anime séparément la rotation du groupe stellaire, la convection et les projections. Les cadrages rapprochés retrouvent les filaments dans le repère du corps. Le bouton Globe revient à l’angle initial de la caméra sans rembobiner l’astre.
 
 Le [worker](../src/firstLight/lab/solar.worker.ts) génère un [volume périodique](../src/firstLight/lab/solarField.ts) de 128³ texels RGBA (8 Mio) à partir de la graine de surface. Les canaux rouge et vert décrivent la proximité des bords et des centres de cellules. Les deux autres portent des fluctuations indépendantes. La [photosphère](../src/firstLight/lab/solarMaterial.ts) déforme les coordonnées de lecture et combine deux échelles de cellules. Les détails fins s’atténuent selon la taille du pixel sur la sphère. Dix positions de taches sont composées à la main sur les deux hémisphères. Le nombre active les premières positions dans un ordre stable, avec une échelle commune de rayon et une intensité indépendante. Au-delà de 100 % de finesse, le rayon maximal des tourbillons varie en raison inverse de la fréquence des granules.
 
@@ -70,7 +70,11 @@ Pour les deux variantes historiques, la hauteur des fontaines est plafonnée par
 
 **[Nappes de plasma](../src/firstLight/lab/solarSheets.ts).** Chaque région reprend les coordonnées des arches ou des fontaines du témoin. Deux ou trois nappes se déploient dans le repère du corps. Le shader courbe une grille le long de la trajectoire, resserre ses pieds et la plisse dans la profondeur. Cinq instances décalées dans l’épaisseur simulent la densité de chaque nappe. Trois lectures du volume de convection transportent les turbulences le long du flux et érodent ses bords. La contribution des plis vus de profil s’atténue pour limiter les arêtes lumineuses. La transparence des couches reste approximative.
 
-La graine fixe les périodes par région et les déphasages. Le sommet se vide pendant le déclin de l’arche. Pour une fontaine, le front et la traîne parcourent une trajectoire de montée puis de retombée. Les hauteurs des deux familles se règlent indépendamment. Le mode **Rasant** resserre aussi l’écartement des pieds. En pause, le curseur agit sur le temps visuel commun au plasma et à la convection, indépendamment de la rotation et de la simulation. Les nappes et les gerbes sont dessinées uniquement dans les variantes qui les utilisent.
+La graine fixe les périodes par région et les déphasages. Le sommet se vide pendant le déclin de l’arche. Pour une fontaine, le front et la traîne parcourent une trajectoire de montée puis de retombée. Les hauteurs des deux familles se règlent indépendamment. Le mode **Rasant** resserre aussi l’écartement des pieds. Les nappes et les gerbes sont dessinées uniquement dans les variantes qui les utilisent.
+
+**Horloges visuelles.** Deux accumulateurs intègrent le temps écoulé multiplié par chaque vitesse. La convection entraîne la photosphère et la couronne. Les projections entraînent les arches et les fontaines dans toutes les variantes. Modifier un taux conserve les deux phases. Le paramètre `t` initialise les deux horloges et la rotation. En pause, le curseur déplace seulement les projections. Aucune de ces opérations ne fait avancer la simulation.
+
+Dans une région, les nappes commencent et finissent en décalé. L’ensemble atteint sa pleine hauteur à 30 % du cycle et entame sa résorption à 60 %. À 90 %, la dernière nappe disparaît. Le dernier dixième sépare deux apparitions. Chaque région conserve sa propre période.
 
 ## Vue d'ensemble du prototype
 

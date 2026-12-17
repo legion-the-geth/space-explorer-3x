@@ -10,6 +10,7 @@ Tous les changements notables de ce projet sont documentés dans ce fichier.
 
 ### First Light — 18 décembre 2026
 
+- Héméra dispose de deux vitesses indépendantes pour la convection et les projections. Les nappes et les gerbes partagent leur activité en trois temps égaux de montée, maintien et résorption.
 - [Laboratoire d’Héméra](docs/specs/2_IN_PROGRESS/feat-003-first-light.md#nappes-de-plasma--18-décembre-2026) avec nappes de plasma, fontaines intermittentes et trois niveaux d’activité à comparer. En pause, un curseur parcourt le cycle du plasma à rotation fixe.
 
 ### First Light — 17 décembre 2026

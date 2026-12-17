@@ -41,7 +41,9 @@ Choisir **Lune** et tourner doucement autour de la frontière entre jour et nuit
 
 [Étude des nappes de plasma](http://localhost:5173/soleil.html?plasma=nappes&vue=arc&still) — Les boutons **Calme**, **Rasant** et **Nappes** permettent de comparer l’étoile sans projections, l’activité à 20 % et les nappes déployées. **Base** et **Fils** rappellent les deux techniques précédentes. Ces cinq boutons conservent la surface, la phase et la caméra. Dans une URL sans profil explicite, `plasma=nappes`, `plasma=rasant`, `plasma=calme`, `plasma=fils` et `plasma=base` partent des réglages d’Héméra avec dix taches à 80 % de taille.
 
-En pause, déplacer **Temps du plasma** de 0 à 60 s pour parcourir un cycle de la grande arche sans faire tourner le corps. Examiner le sommet à 8 s, la disparition vers 26 s et la remontée à 41 s. Comparer les vues **Arche**, **Disque** et **Fontaine**. Désactiver **Absorption devant le disque** pour isoler l’émission des fils ou des nappes.
+[Voir naître la grande arche](http://localhost:5173/soleil.html?plasma=nappes&vue=arc&t=6.3). Dans **Vitesses**, le profil Héméra règle **Convection** à 110 % pour la surface et la couronne et **Arcs et jets** à 15 % pour les projections. Mettre l’un des deux curseurs à zéro pour isoler l’autre mouvement. La rotation reste indépendante.
+
+En pause, déplacer **Temps des arcs et jets** de 0 à 12 s pour parcourir un cycle à surface et rotation fixes. Examiner le déclin vers 3,8 s, le repos à 5,5 s et la remontée vers 8,2 s. Les secondes du curseur sont celles des projections. À 15 %, une seconde du curseur correspond à environ 6,7 secondes à l’écran. Comparer les vues **Arche**, **Disque** et **Fontaine**. Désactiver **Absorption devant le disque** pour isoler l’émission des fils ou des nappes.
 
 On peut également ajouter `vue=jet`, `scintillement=0`, `fils=0`, `absorption=0`, `t=60` (phase initiale de 60 s) et `webgl` pour forcer WebGL 2. Glisser pour tourner, zoomer à la molette, masquer les commandes avec H et les retrouver avec H ou Échap. **Réinitialiser** ramène au globe témoin à zéro seconde et conserve la pause éventuelle.
 
