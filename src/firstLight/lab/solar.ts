@@ -18,6 +18,7 @@ import { firstLight, surfaceInputs } from '../../simulation/firstLight';
 import { globeDiameter } from '../relief';
 import { solarMaterial } from './solarMaterial';
 import { plasma } from './solarPlasma';
+import { solarSheets } from './solarSheets';
 
 function find<T extends Element>(selector: string) {
   const element = document.querySelector<T>(selector);
@@ -30,9 +31,12 @@ const params = new URLSearchParams(location.search);
 const status = find('#status');
 const canvas = find<HTMLCanvasElement>('canvas');
 const form = find<HTMLFormElement>('form');
+const timeline = find<HTMLElement>('#timeline');
+const phase = find<HTMLInputElement>('#phase');
+const time = find<HTMLOutputElement>('output[for="phase"]');
 const motion = find<HTMLButtonElement>('#motion');
 const rotation = find<HTMLInputElement>('#rotation');
-const threads = find<HTMLInputElement>('#threads');
+const activity = form.querySelectorAll<HTMLButtonElement>('[data-plasma]');
 const absorb = find<HTMLInputElement>('#absorb');
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');
 const worker = new Worker(new URL('./solar.worker.ts', import.meta.url), { type: 'module' });
@@ -84,10 +88,19 @@ async function start() {
   const arches = plasma(seed, 'arches', clock);
   const filaments = plasma(seed, 'threads', clock, arches.intensity);
   const jets = plasma(seed, 'jets', clock, arches.intensity);
+  const sheets = solarSheets(
+    seed,
+    false,
+    star.volume,
+    clock,
+    arches.intensity,
+    filaments.absorption
+  );
+  const sprays = solarSheets(seed, true, star.volume, clock, jets.intensity, filaments.absorption);
   const globe = new Mesh(new SphereGeometry(1, 256, 160), star.surface);
   const shell = new Mesh(new SphereGeometry(1.65, 128, 80), star.corona);
   const body = new Group();
-  body.add(globe, shell, arches.mesh, filaments.mesh, jets.mesh);
+  body.add(globe, shell, arches.mesh, filaments.mesh, jets.mesh, sheets, sprays);
   const stars = sky();
   scene.add(stars, body);
 
@@ -127,6 +140,7 @@ async function start() {
   });
   const diameter = find<HTMLOutputElement>('#diameter');
   const views = form.querySelectorAll<HTMLButtonElement>('[data-view]');
+  let plasmaMode = 'base';
   let playing = !params.has('still');
   let frame = 0;
   let previous = 0;
@@ -146,10 +160,13 @@ async function start() {
     star.eye.value.copy(camera.position).applyAxisAngle(body.up, -body.rotation.y);
     for (const layer of [arches, filaments, jets]) {
       layer.eye.value.copy(star.eye.value);
-      layer.mesh.visible = layer.intensity.value > 0;
     }
-    if (threads.checked) arches.mesh.visible = false;
-    else filaments.mesh.visible = false;
+    const curtains = plasmaMode === 'nappes';
+    arches.mesh.visible = plasmaMode === 'base' && arches.intensity.value > 0;
+    filaments.mesh.visible = plasmaMode === 'fils' && arches.intensity.value > 0;
+    jets.mesh.visible = !curtains && jets.intensity.value > 0;
+    sheets.visible = curtains && arches.intensity.value > 0;
+    sprays.visible = curtains && jets.intensity.value > 0;
     shell.visible = star.glow.value > 0;
     diameter.value = Math.round(globeDiameter(controls.getDistance(), focal)) + ' px';
     try {
@@ -167,8 +184,18 @@ async function start() {
     draw();
     if (!lost) frame = requestAnimationFrame(tick);
   }
+  function showPhase() {
+    phase.style.setProperty('--fill', (phase.valueAsNumber / Number(phase.max)) * 100 + '%');
+    time.value = phase.value + ' s';
+  }
   function syncMotion() {
     cancelAnimationFrame(frame);
+    timeline.hidden = playing && !reduced.matches;
+    if (!timeline.hidden) {
+      phase.max = String(Math.max(60, Math.ceil(clock.value / 60) * 60));
+      phase.valueAsNumber = clock.value;
+      showPhase();
+    }
     motion.disabled = reduced.matches;
     motion.textContent = reduced.matches ? 'Mouvement réduit' : playing ? 'Pause' : 'Animer';
     if (lost || !playing || document.hidden || reduced.matches) return;
@@ -211,7 +238,14 @@ async function start() {
       );
       output.value = input.value + (percent ? ' %' : '');
     }
-    absorb.disabled = !threads.checked;
+    const calm = !arches.intensity.value && !jets.intensity.value;
+    const low =
+      plasmaMode === 'nappes' && arches.intensity.value === 0.2 && jets.intensity.value === 0.2;
+    const selected = calm ? 'calme' : low ? 'rasant' : plasmaMode;
+    for (const button of activity)
+      button.setAttribute('aria-pressed', String(button.dataset.plasma === selected));
+    absorb.disabled =
+      plasmaMode === 'base' || calm || (plasmaMode === 'fils' && arches.intensity.value === 0);
     filaments.absorption.value = absorb.checked ? 1 : 0;
     for (const button of shortcuts)
       button.setAttribute(
@@ -223,17 +257,28 @@ async function start() {
       const matches = sliders.every(({ input, valueFor }) => input.value === valueFor(active));
       button.setAttribute(
         'aria-pressed',
-        String(matches && threads.checked === active && (!active || absorb.checked))
+        String(matches && plasmaMode === (active ? 'fils' : 'base') && (!active || absorb.checked))
       );
     }
     draw();
   }
   function applyProfile(active: boolean) {
     for (const { input, valueFor } of sliders) input.value = valueFor(active);
-    threads.checked = active;
+    plasmaMode = active ? 'fils' : 'base';
     absorb.checked = active;
     adjust();
   }
+  function choosePlasma(mode: string) {
+    const low = mode === 'rasant';
+    const calm = mode === 'calme';
+    plasmaMode = low || calm ? 'nappes' : mode;
+    find<HTMLInputElement>('#arches').value = calm ? '0' : low ? '20' : '100';
+    find<HTMLInputElement>('#jets').value = calm ? '0' : low ? '20' : '50';
+    absorb.checked = mode !== 'base';
+    adjust();
+  }
+  for (const button of activity)
+    button.addEventListener('click', () => choosePlasma(button.dataset.plasma ?? 'base'));
   for (const button of profiles)
     button.addEventListener('click', () => applyProfile(button.dataset.profile === 'hemera'));
   for (const button of shortcuts)
@@ -247,13 +292,20 @@ async function start() {
     for (const button of views) button.setAttribute('aria-pressed', 'false');
     draw();
   });
-  form.addEventListener('input', adjust);
+  form.addEventListener('input', (event) => {
+    if (event.target === phase) {
+      clock.value = phase.valueAsNumber;
+      showPhase();
+      draw();
+    } else adjust();
+  });
   form.addEventListener('reset', (event) => {
     event.preventDefault();
     rotation.checked = true;
     clock.value = 0;
     body.rotation.y = 0;
     applyProfile(false);
+    syncMotion();
     pointAt('globe');
   });
   motion.addEventListener('click', () => {
@@ -282,7 +334,16 @@ async function start() {
     controls.dispose();
     document.removeEventListener('visibilitychange', syncMotion);
     reduced.removeEventListener('change', syncMotion);
-    for (const object of [globe, shell, arches.mesh, filaments.mesh, jets.mesh, stars]) {
+    for (const object of [
+      globe,
+      shell,
+      arches.mesh,
+      filaments.mesh,
+      jets.mesh,
+      sheets,
+      sprays,
+      stars,
+    ]) {
       object.geometry.dispose();
       object.material.dispose();
     }
@@ -295,11 +356,19 @@ async function start() {
     clock.value = seconds;
     body.rotation.y = (seconds * Math.PI) / 600;
   }
-  applyProfile(params.get('profil') === 'hemera');
+  const variant = Array.from(activity).find(
+    (button) => button.dataset.plasma === params.get('plasma')
+  );
+  applyProfile(params.get('profil') === 'hemera' || (!!variant && !params.has('profil')));
+  if (variant && !params.has('profil')) {
+    find<HTMLInputElement>('#spotCount').value = '10';
+    find<HTMLInputElement>('#spotSize').value = '80';
+  }
   const shimmer = params.get('scintillement');
   if (shimmer && ['0', '20', '40'].includes(shimmer))
     find<HTMLInputElement>('#shimmer').value = shimmer;
-  if (params.get('fils') === '0') threads.checked = false;
+  if (params.get('fils') === '0') plasmaMode = 'base';
+  if (variant?.dataset.plasma) choosePlasma(variant.dataset.plasma);
   if (params.get('absorption') === '0') absorb.checked = false;
   adjust();
   pointAt(params.get('vue') ?? 'globe');

@@ -2,6 +2,7 @@ import { expect, it } from 'vitest';
 import { Vector3 } from 'three/webgpu';
 import { granulation } from './solarField';
 import { strands } from './solarPlasma';
+import { sheetGeometry, sheetRegions } from './solarSheets';
 
 const seed = 'first-light-v1:star';
 
@@ -74,3 +75,51 @@ it('reproduces the same threads and keeps jets below the main arcade throughout 
   expect(height(jets) * 1.09).toBeLessThan(height(threads) * 0.976);
   for (const geometry of [threads, replay, jets]) geometry.dispose();
 });
+
+it.each([false, true])(
+  'keeps neighbouring sheets on a staggered, reproducible cycle (spray %s)',
+  (fountain) => {
+    const regions = sheetRegions(seed, fountain);
+    expect(sheetRegions(seed, fountain)).toEqual(regions);
+    expect(sheetRegions('other', fountain)).not.toEqual(regions);
+    expect(new Set(regions.map((region) => region.period)).size).toBe(regions.length);
+    for (const { radial, along, period, layers } of regions) {
+      expect(radial.length()).toBeCloseTo(1);
+      expect(radial.dot(along)).toBeCloseTo(0);
+      expect(period).toBeGreaterThanOrEqual(fountain ? 5 : 32);
+      expect(period).toBeLessThan(fountain ? 11 : 54);
+      expect([2, 3]).toContain(layers.length);
+      expect(layers[0]?.level).toBe(0);
+      expect(layers.at(-1)?.level).toBe(1);
+      const phases = layers.map((layer) => layer.phase);
+      expect(new Set(phases).size).toBe(layers.length);
+      expect(phases).toEqual([...phases].sort((a, b) => b - a));
+    }
+  }
+);
+
+it.each([false, true])(
+  'keeps separate plasma sheets disconnected across their full width (spray %s)',
+  (fountain) => {
+    const geometry = sheetGeometry(seed, fountain);
+    const coords = geometry.getAttribute('uv');
+    const shapes = geometry.getAttribute('sheetShape');
+    const index = geometry.getIndex();
+    if (!index) throw new Error('Missing sheet indices');
+    const layers = sheetRegions(seed, fountain).flatMap((region) => region.layers);
+    let starts = 0,
+      ends = 0;
+    for (let i = 0; i < coords.count; i++) {
+      if (coords.getX(i) === 0 && coords.getY(i) === -1) starts++;
+      if (coords.getX(i) === 1 && coords.getY(i) === 1) ends++;
+    }
+    expect([starts, ends]).toEqual([layers.length, layers.length]);
+    let bridges = 0;
+    for (let i = 0; i < index.count; i += 3) {
+      const a = shapes.getW(index.getX(i));
+      if (a !== shapes.getW(index.getX(i + 1)) || a !== shapes.getW(index.getX(i + 2))) bridges++;
+    }
+    expect(bridges).toBe(0);
+    geometry.dispose();
+  }
+);

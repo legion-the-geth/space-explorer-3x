@@ -69,6 +69,33 @@
           margin-bottom: 3px;
         }
       }
+      .plasma {
+        margin-bottom: 8px;
+        flex-wrap: wrap;
+        gap: 4px;
+      }
+      .plasma button {
+        font-size: 13px;
+        padding: 6px 3px;
+      }
+      #timeline[hidden] {
+        display: none;
+      }
+      #timeline:not([hidden]) {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        margin-top: 6px;
+      }
+      #timeline input {
+        flex: 1;
+        min-width: 48px;
+        margin: 0;
+      }
+      #timeline output {
+        min-width: 6ch;
+        text-align: right;
+      }
       .setting {
         justify-content: start;
         margin-bottom: 6px;
@@ -124,6 +151,11 @@
               <button type="button" id="motion">Pause</button>
               <button type="reset">Réinitialiser</button>
             </div>
+            <div id="timeline" hidden>
+              <label for="phase">Temps du plasma</label>
+              <input id="phase" type="range" min="0" max="60" step="0.1" value="0" />
+              <output for="phase"></output>
+            </div>
           </fieldset>
           <fieldset disabled>
             <legend>Point de vue</legend>
@@ -166,6 +198,13 @@
           </fieldset>
           <fieldset disabled>
             <legend>Activité</legend>
+            <nav class="plasma" aria-label="Plasma">
+              <button type="button" data-plasma="base">Base</button>
+              <button type="button" data-plasma="fils">Fils</button>
+              <button type="button" data-plasma="calme">Calme</button>
+              <button type="button" data-plasma="rasant">Rasant</button>
+              <button type="button" data-plasma="nappes">Nappes</button>
+            </nav>
             <div class="pair activity">
               <span
                 ><label for="glow">Couronne<output for="glow"></output></label>
@@ -188,9 +227,6 @@
           <fieldset disabled>
             <label class="setting"
               ><input type="checkbox" id="rotation" checked />Rotation du corps · 20 min</label
-            >
-            <label class="setting"
-              ><input type="checkbox" id="threads" />Filaments entrelacés</label
             >
             <label class="setting"
               ><input type="checkbox" id="absorb" />Absorption devant le disque</label

@@ -26,7 +26,7 @@ import { SeededRandom } from '../../game/generation/SeededRandom';
 
 // Azimuth on the opening disk, depth, width and height in stellar radii, strand count.
 // Positive depth brings the footpoints onto the visible face at the opening.
-const arcades = [
+export const arcades = [
   [39, 0.22, 0.39, 0.24, 32],
   [215, 0.32, 0.16, 0.09, 12],
   [112, -0.05, 0.17, 0.08, 10],
@@ -34,7 +34,7 @@ const arcades = [
   [140, -0.72, 0.35, 0.19, 24],
   [328, -0.52, 0.26, 0.17, 18],
 ] as const;
-const jets = [
+export const jets = [
   [172, 0.11, 0.225, 0.156, 35],
   [64, 0.09, 0.105, 0.067, 15],
   [249, 0.18, 0.13, 0.08, 14],
