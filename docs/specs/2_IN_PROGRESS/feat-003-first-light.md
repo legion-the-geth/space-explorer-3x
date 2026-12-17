@@ -246,7 +246,7 @@ Matthieu apprécie l’aspect cotonneux de `2220ae7`. Les [réglages](../../../s
 - [x] **Auréon, 15 décembre 2026.** [Adapter le relief de Nérée à Auréon](../../RENDU_ASTRAL.md#géantes-gazeuses-et-anneaux) en gardant les bandes fines, les deux couches, leurs vents, les ombres et les occultations avec les anneaux. Matthieu confirme le gain de cohérence avec Iska et Nérée.
 - [x] Matthieu valide le [profil Coton avec loupe adaptative et limbe visible](#relief-dauréon--15-décembre-2026) comme référence artistique d’Auréon.
 - [ ] Choisir le cadrage et les réglages à l’ouverture de First Light. Le témoin historique reste en place.
-- [ ] Étudier les [anneaux d’Auréon et la ceinture de FL-01](../../RENDU_ASTRAL.md#anneaux-planétaires-et-ceintures-dastéroïdes) ensemble après la prochaine revue solaire. Construire un concept indépendant avant de découvrir la proposition parallèle d’Opus. Comparer les densités, les lacunes, la poussière et les occultations aux deux échelles. La prospection reste hors périmètre.
+- [ ] Étudier les [anneaux d’Auréon et la ceinture de FL-01](../../RENDU_ASTRAL.md#anneaux-planétaires-et-ceintures-dastéroïdes) ensemble à la prochaine séance, après la validation artistique d’Héméra. Construire un concept indépendant avant de découvrir la proposition parallèle d’Opus. Comparer les densités, les lacunes, la poussière et les occultations aux deux échelles. La prospection reste hors périmètre.
 
 Le choix du cadrage initial, la revue des cinq astres et la mesure sur GPU cible restent ouverts. La validation de ce premier ensemble permet de poursuivre la phase 2.
 
@@ -371,7 +371,8 @@ Le passage de l’eau seule aux nuages domine le coût. À 350 px, retirer les o
 
 - [x] Dans `b21c135`, séparer les vitesses de la convection et des projections. [Essayer la naissance de la grande arche](http://localhost:5173/soleil.html?plasma=nappes&vue=arc&t=6.3). Les [paramètres d’essai](../../MATRICE_ASTRES.md#étoiles--intentions-du-16-décembre-2026) donnent environ 20,2 s par phase et 6,7 s de repos à 15 %. Le témoin à l’ouverture garde ses deux vitesses à 100 %.
 - [x] Les 64 tests, le lint, le formatage ciblé, le contrôle Svelte et le build passent avec l’avertissement de taille à 902 ko. Sur Chromium 160 et l’Intel UHD 630, isoler successivement chaque horloge en WebGPU et WebGL 2 forcé, vérifier le changement de vitesse sans saut, le curseur à convection fixe, les extrêmes, la pause et la réinitialisation. Témoin WebGPU identique au pixel près sur la vue Arche. Repli automatique et mouvement réduit contrôlés à 390 × 810.
-- [ ] Revoir le rythme en mouvement avec Matthieu et choisir le niveau d’activité et le scintillement de référence avant le concept indépendant des anneaux. L’intégration et la recette de phase 3 restent ouvertes.
+- [x] **Validation artistique d’Héméra, 18 décembre 2026.** Après observation en mouvement, Matthieu retient les nappes et les fontaines avec **132 % de convection et 8 % pour les arcs et jets**. Le contraste entre la surface animée et la lente évolution des grandes formes donne à l’astre sa majesté. La [matrice](../../MATRICE_ASTRES.md#étoiles--intentions-du-16-décembre-2026) distingue ce choix des réglages de départ du laboratoire. Le scintillement reste réglable.
+- [ ] Intégrer Héméra à First Light et vérifier le rendu aux deux échelles lors de la recette de phase 3.
 
 **Bilan de complétion** — À renseigner après réalisation.
 

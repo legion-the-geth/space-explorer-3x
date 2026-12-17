@@ -61,7 +61,7 @@ Sur `first-light-v1:ice`, les 388 plaques de B donnent 194 plaques à ×2 et 65 
 
 ## Étoiles · intentions du 16 décembre 2026
 
-**Direction artistique.** Le niveau B, stylisé et organique, est la cible artistique pour Héméra, l’étoile de FL-01. Le niveau C reste une hypothèse de découverte exceptionnelle. Aucune borne issue d’un rendu stellaire n’est encore validée dans cette matrice.
+**Direction artistique.** Le niveau B, stylisé et organique, est validé pour Héméra, l’étoile de FL-01. Le niveau C reste une hypothèse de découverte exceptionnelle. Aucune borne issue d’un rendu stellaire n’est encore validée dans cette matrice.
 
 | Paramètre à éprouver | Normale envisagée | Manifestation exceptionnelle possible |
 |---|---|---|
@@ -113,12 +113,12 @@ Sur `first-light-v1:ice`, les 388 plaques de B donnent 194 plaques à ×2 et 65 
 | Gerbes | Cycles de 5 à 11 s de plasma | Front et traîne décalés, périodes propres à chaque région. |
 | Activité exceptionnelle | Éjection de matière à étudier avec les événements aléatoires | Les cycles visuels du laboratoire ne fixent aucune fréquence physique ou ludique. |
 
-**[Rythme des nappes du 18 décembre](specs/2_IN_PROGRESS/feat-003-first-light.md#rythme-des-nappes--18-décembre-2026).** Les périodes de `b21c135` remplacent celles de la première étude. Les plages appréciées concernent le rendu visuel. Les valeurs de départ et les durées restent à revoir en mouvement.
+**[Rythme des nappes du 18 décembre](specs/2_IN_PROGRESS/feat-003-first-light.md#rythme-des-nappes--18-décembre-2026).** Les périodes de `b21c135` remplacent celles de la première étude. Matthieu valide la référence artistique en mouvement avec les nappes et les fontaines. Les vitesses retenues pour FL-01 laissent ouvertes les distributions de génération.
 
-| Paramètre | Profil Héméra | Dépendances |
+| Paramètre | Laboratoire et référence artistique | Dépendances |
 |---|---|---|
-| Convection | 110 %, préférence de 100 à 120 % | Entraîne la couronne et la surface. Curseur de 0 à 300 %. |
-| Arcs et jets | 15 %, préférence de 10 à 20 % | Indépendant de la rotation et de la convection. Curseur de 0 à 300 %. |
-| Périodes locales | 6,4 à 10,8 s pour les nappes, 1,5 à 3,3 s pour les gerbes, en temps des projections | À 15 %, environ 43 à 72 s et 10 à 22 s à l’écran. Chaque région consacre 30 % à la montée, 30 % au maintien, 30 % à la disparition et 10 % au repos. |
+| Convection | 110 % au chargement du profil, **132 % validé** | Entraîne la couronne et la surface. Curseur de 0 à 300 %. |
+| Arcs et jets | 15 % au chargement du profil, **8 % validé** | Indépendant de la rotation et de la convection. Curseur de 0 à 300 %. |
+| Périodes locales | 6,4 à 10,8 s pour les nappes, 1,5 à 3,3 s pour les gerbes, en temps des projections | À 8 %, environ 80 à 135 s et 19 à 41 s à l’écran. Chaque région consacre 30 % à la montée, 30 % au maintien, 30 % à la disparition et 10 % au repos. |
 
 **Hypothèse de fréquence.** Environ un système exploré sur 200 présenterait au moins une étoile de niveau C. Mesurer cette proportion sur les systèmes, y compris les systèmes multiples. Éviter d’appliquer 0,5 % séparément à chaque curseur. La graine doit permettre de retrouver la découverte quel que soit l’ordre des visites.
