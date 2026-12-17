@@ -94,7 +94,7 @@ Sur `first-light-v1:ice`, les 388 plaques de B donnent 194 plaques à ×2 et 65 
 | Torsion de la grande protubérance | 1,6 à 2 tours à la génération | Selon la graine | Matthieu apprécie les fils entrelacés. Essayer une torsion plus souple sur les arches chaudes de FL-01. |
 | Éjection et sursaut local | Départs à 45 et 150 s puis toutes les 600 s | Événements au repos | Le front qui se détache et se dissipe est apprécié. Les boucles du sursaut se perdent devant le disque. La cadence sert à la démonstration. |
 
-**[Comparateur du 17 décembre 2026](specs/2_IN_PROGRESS/feat-003-first-light.md#comparateur-dhéméra--17-décembre-2026).** Le profil Héméra de `e00fe2f` reprend les préférences du tableau avec une blancheur de 90 %, un scintillement de 20 % et les taches à 100 %. Le témoin reste à l’ouverture. Revue en mouvement avec Matthieu à venir.
+**[Comparateur du 17 décembre 2026](specs/2_IN_PROGRESS/feat-003-first-light.md#comparateur-dhéméra--17-décembre-2026).** Le profil Héméra de `e00fe2f` reprend les préférences du tableau avec une blancheur de 90 %, un scintillement de 20 % et les taches à 100 %. Le témoin reste à l’ouverture. Le 17 décembre, Matthieu apprécie les réglages de surface et trouve les fils encore trop nets et persistants.
 
 | Paramètre | Essai sur Héméra | Piste pour la génération |
 |---|---|---|
@@ -103,5 +103,14 @@ Sur `first-light-v1:ice`, les 388 plaques de B donnent 194 plaques à ×2 et 65 
 | Tourbillons | À 120 % de finesse, rayon maximal ramené à 83 % du témoin | Taille liée à celle des granules, plafonnée au rayon du témoin pour les gros granules. |
 | Filaments | Jusqu’à 4 brins par faisceau, torsion de base de 0,58 à 1,04 tour avec variation locale. Absorption activée sur le profil | Boucles basses plus épaisses et jaunes, hautes plus fines et rouges. Aucun seuil de rareté retenu. |
 | Fontaines | 50 %. Hauteur limitée par la grande arche lorsqu’elle est visible et plafonnée au réglage de 100 % | Distinguer hauteur et luminosité. Normale à établir. |
+
+**[Nappes du 18 décembre 2026](specs/2_IN_PROGRESS/feat-003-first-light.md#nappes-de-plasma--18-décembre-2026).** Surface de comparaison appréciée par Matthieu avec dix taches, intensité de 100 % et taille de 80 %. Autre piste, deux ou trois grandes taches. L’ouverture conserve le témoin. Les trois variantes d’activité attendent la revue commune.
+
+| Paramètre | Essai | Dépendance ou limite |
+|---|---|---|
+| Arches et fontaines | Calme 0 et 0 %, Rasant 20 et 20 %, Nappes 100 et 50 % | L’écartement des pieds varie avec la racine carrée de l’échelle de hauteur. Au-delà de 100 % les fontaines gagnent seulement en luminosité. |
+| Protubérances | 2 à 3 nappes par région, cycles de 32 à 54 s de plasma | Largeur croissante vers le sommet, déclin local et résorption. À 50 % de vitesse, doubler les durées à l’écran. |
+| Gerbes | Cycles de 5 à 11 s de plasma | Front et traîne décalés, périodes propres à chaque région. |
+| Activité exceptionnelle | Éjection de matière à étudier avec les événements aléatoires | Les cycles visuels du laboratoire ne fixent aucune fréquence physique ou ludique. |
 
 **Hypothèse de fréquence.** Environ un système exploré sur 200 présenterait au moins une étoile de niveau C. Mesurer cette proportion sur les systèmes, y compris les systèmes multiples. Éviter d’appliquer 0,5 % séparément à chaque curseur. La graine doit permettre de retrouver la découverte quel que soit l’ordre des visites.

@@ -8,6 +8,10 @@ Tous les changements notables de ce projet sont documentés dans ce fichier.
 
 - [#14](https://github.com/legion-the-geth/space-explorer-3x/issues/14) — Migration de la configuration ESLint 9, correction des erreurs TypeScript et test de reproductibilité des étoiles du prototype.
 
+### First Light — 18 décembre 2026
+
+- [Laboratoire d’Héméra](docs/specs/2_IN_PROGRESS/feat-003-first-light.md#nappes-de-plasma--18-décembre-2026) avec nappes de plasma, fontaines intermittentes et trois niveaux d’activité à comparer. En pause, un curseur parcourt le cycle du plasma à rotation fixe.
+
 ### First Light — 17 décembre 2026
 
 - [Comparateur d’Héméra](docs/specs/2_IN_PROGRESS/feat-003-first-light.md#comparateur-dhéméra--17-décembre-2026) dans le laboratoire solaire. Deux profils, réglages des taches et du scintillement, filaments entrelacés et vue de la grande arche devant le disque avec absorption facultative.

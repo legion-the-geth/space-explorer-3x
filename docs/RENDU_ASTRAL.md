@@ -230,6 +230,8 @@ La photosphère granulée et la couronne irrégulière donnent sa signature à H
 
 **[Essai du 17 décembre sur Héméra](specs/2_IN_PROGRESS/feat-003-first-light.md#comparateur-dhéméra--17-décembre-2026).** Autour d’une même arche, entrelacer quelques brins en volume avec une torsion souple et irrégulière. Les boucles basses portent les fils les plus épais et lumineux, jaune chaud. Les plus hautes s’affinent et tirent vers le rouge. Garder la teinte propre à chaque fil et faire voyager la lumière le long de son cœur net, entouré d’un halo fin. Devant le disque, comparer l’émission seule à une légère absorption de la lumière du fond. Vérifier aussi les croisements de profil et en vue plongeante.
 
+**[Étude du 18 décembre](specs/2_IN_PROGRESS/feat-003-first-light.md#nappes-de-plasma--18-décembre-2026).** Les fils du 17 décembre restent reconnaissables quand la lumière circule. Pour juger la transformation de la matière, comparer maintenant deux ou trois nappes plissées dont le sommet se vide, une activité au ras du limbe et la couronne seule. Les petites gerbes de plasma montent et retombent selon leur propre rythme. La revue artistique reste ouverte.
+
 **Pistes ultérieures.** Essayer des retombées de plasma le long des brins et une déformation locale de la granulation autour des taches. Réserver l’éjection coronale 3D à l’étude des [événements aléatoires](ROADMAP.md#horizon). Le front qui se détache dans l’étude parallèle est une référence de mouvement. Explorer comment l’arche se dénoue, comment une partie de la matière retombe et comment le front se dissipe dans l’espace sous plusieurs angles de vue.
 
 ## Éclairer et observer
