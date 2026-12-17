@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Photosphère · First Light</title>
+    <title>Héméra · First Light</title>
     <link rel="stylesheet" href="/src/firstLight/lab/ocean.css" />
     <style>
       section {
@@ -17,10 +17,61 @@
       }
       aside {
         font-size: 14px;
+        padding-block: 16px;
+      }
+      h1,
+      fieldset {
+        margin-bottom: 12px;
+      }
+      legend {
+        margin-bottom: 5px;
+      }
+      input[type='range'] {
+        display: block;
+        margin: 0 0 6px;
+      }
+      button {
+        padding-block: 7px;
+      }
+      .shortcuts {
+        flex-wrap: wrap;
+        align-items: center;
+        margin-top: 4px;
+      }
+      .shortcuts button {
+        flex: 0 0 40px;
+        padding: 2px;
+        font-size: 12px;
+      }
+      .shortcuts output {
+        margin-left: auto;
+      }
+      .pair {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 16px;
+      }
+      .activity {
+        row-gap: 4px;
+      }
+      .pair label {
+        gap: 4px;
+      }
+      @media (min-width: 761px) and (max-height: 920px) {
+        fieldset,
+        h1 {
+          margin-bottom: 7px;
+        }
+        aside {
+          padding: 10px clamp(14px, 1.65vw, 26px);
+        }
+        legend {
+          margin-bottom: 3px;
+        }
       }
       .setting {
         justify-content: start;
-        margin-bottom: 12px;
+        margin-bottom: 6px;
       }
       main.clean {
         display: block;
@@ -59,15 +110,27 @@
       <aside>
         <small>FL-01　/　Étoile solaire</small>
         <div class="title">
-          <h1>Photosphère</h1>
+          <h1>Héméra</h1>
           <output id="diameter"></output>
         </div>
         <form>
           <fieldset disabled>
+            <legend>Profil</legend>
+            <nav aria-label="Profil">
+              <button type="button" data-profile="temoin">Témoin</button>
+              <button type="button" data-profile="hemera">Héméra</button>
+            </nav>
+            <div style="margin-top: 6px">
+              <button type="button" id="motion">Pause</button>
+              <button type="reset">Réinitialiser</button>
+            </div>
+          </fieldset>
+          <fieldset disabled>
             <legend>Point de vue</legend>
-            <nav>
+            <nav aria-label="Point de vue">
               <button type="button" data-view="globe">Globe</button>
               <button type="button" data-view="arc">Arche</button>
+              <button type="button" data-view="disque">Disque</button>
               <button type="button" data-view="jet">Fontaine</button>
             </nav>
           </fieldset>
@@ -77,30 +140,61 @@
             <input id="granules" type="range" min="55" max="185" value="100" />
             <label for="ivory">Blancheur<output for="ivory"></output></label>
             <input id="ivory" type="range" min="0" max="100" value="48" />
-            <label for="shimmer">Scintillement<output for="shimmer"></output></label>
+            <div class="shortcuts">
+              <label for="shimmer">Scintillement</label>
+              <button type="button" data-shimmer="0">0 %</button>
+              <button type="button" data-shimmer="20">20 %</button>
+              <button type="button" data-shimmer="40">40 %</button>
+              <output for="shimmer"></output>
+            </div>
             <input id="shimmer" type="range" min="0" max="200" value="100" />
-            <label for="spots">Taches<output for="spots"></output></label>
+          </fieldset>
+          <fieldset disabled>
+            <legend>Taches</legend>
+            <label for="spots">Intensité<output for="spots"></output></label>
             <input id="spots" type="range" min="0" max="100" value="100" />
+            <div class="pair">
+              <span
+                ><label for="spotCount">Nombre<output for="spotCount"></output></label>
+                <input id="spotCount" type="range" min="0" max="10" value="6"
+              /></span>
+              <span
+                ><label for="spotSize">Taille<output for="spotSize"></output></label>
+                <input id="spotSize" type="range" min="25" max="200" value="100"
+              /></span>
+            </div>
           </fieldset>
           <fieldset disabled>
             <legend>Activité</legend>
-            <label for="glow">Couronne<output for="glow"></output></label>
-            <input id="glow" type="range" min="0" max="200" value="100" />
-            <label for="arches">Arches<output for="arches"></output></label>
-            <input id="arches" type="range" min="0" max="200" value="100" />
-            <label for="jets">Fontaines<output for="jets"></output></label>
-            <input id="jets" type="range" min="0" max="200" value="100" />
-            <label for="speed">Vitesse du plasma<output for="speed"></output></label>
-            <input id="speed" type="range" min="10" max="300" value="100" />
+            <div class="pair activity">
+              <span
+                ><label for="glow">Couronne<output for="glow"></output></label>
+                <input id="glow" type="range" min="0" max="200" value="100"
+              /></span>
+              <span
+                ><label for="arches">Arches<output for="arches"></output></label>
+                <input id="arches" type="range" min="0" max="200" value="100"
+              /></span>
+              <span
+                ><label for="jets">Fontaines<output for="jets"></output></label>
+                <input id="jets" type="range" min="0" max="200" value="100"
+              /></span>
+              <span
+                ><label for="speed">Vitesse plasma<output for="speed"></output></label>
+                <input id="speed" type="range" min="10" max="300" value="100"
+              /></span>
+            </div>
           </fieldset>
           <fieldset disabled>
             <label class="setting"
               ><input type="checkbox" id="rotation" checked />Rotation du corps · 20 min</label
             >
-            <div>
-              <button type="button" id="motion">Pause</button>
-              <button type="reset">Réinitialiser</button>
-            </div>
+            <label class="setting"
+              ><input type="checkbox" id="threads" />Filaments entrelacés</label
+            >
+            <label class="setting"
+              ><input type="checkbox" id="absorb" />Absorption devant le disque</label
+            >
           </fieldset>
         </form>
       </aside>

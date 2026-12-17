@@ -32,6 +32,8 @@ const canvas = find<HTMLCanvasElement>('canvas');
 const form = find<HTMLFormElement>('form');
 const motion = find<HTMLButtonElement>('#motion');
 const rotation = find<HTMLInputElement>('#rotation');
+const threads = find<HTMLInputElement>('#threads');
+const absorb = find<HTMLInputElement>('#absorb');
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');
 const worker = new Worker(new URL('./solar.worker.ts', import.meta.url), { type: 'module' });
 
@@ -79,12 +81,13 @@ async function start() {
   controls.zoomSpeed = 0.52;
   const clock = uniform(0);
   const star = solarMaterial(bytes, clock);
-  const arches = plasma(seed, false, clock);
-  const jets = plasma(seed, true, clock);
+  const arches = plasma(seed, 'arches', clock);
+  const filaments = plasma(seed, 'threads', clock, arches.intensity);
+  const jets = plasma(seed, 'jets', clock, arches.intensity);
   const globe = new Mesh(new SphereGeometry(1, 256, 160), star.surface);
   const shell = new Mesh(new SphereGeometry(1.65, 128, 80), star.corona);
   const body = new Group();
-  body.add(globe, shell, arches.mesh, jets.mesh);
+  body.add(globe, shell, arches.mesh, filaments.mesh, jets.mesh);
   const stars = sky();
   scene.add(stars, body);
 
@@ -93,16 +96,35 @@ async function start() {
     ivory: star.ivory,
     shimmer: star.shimmer,
     spots: star.spots,
+    spotCount: star.spotCount,
+    spotSize: star.spotSize,
     glow: star.glow,
     arches: arches.intensity,
     jets: jets.intensity,
     speed: uniform(1),
   };
-  const sliders = Object.entries(settings).map(([id, node]) => ({
-    input: find<HTMLInputElement>('#' + id),
-    output: find<HTMLOutputElement>('output[for="' + id + '"]'),
-    node,
-  }));
+  const hemera: Partial<Record<keyof typeof settings, number>> = {
+    granules: 120,
+    ivory: 90,
+    shimmer: 20,
+    jets: 50,
+    speed: 50,
+  };
+  const profiles = form.querySelectorAll<HTMLButtonElement>('[data-profile]');
+  const shortcuts = form.querySelectorAll<HTMLButtonElement>('[data-shimmer]');
+  const sliders = Object.entries(settings).map(([id, node]) => {
+    const input = find<HTMLInputElement>('#' + id);
+    return {
+      input,
+      output: find<HTMLOutputElement>('output[for="' + id + '"]'),
+      node,
+      valueFor: (active: boolean) => {
+        const initial = input.defaultValue;
+        return active ? String(hemera[id as keyof typeof settings] ?? initial) : initial;
+      },
+      percent: id !== 'spotCount',
+    };
+  });
   const diameter = find<HTMLOutputElement>('#diameter');
   const views = form.querySelectorAll<HTMLButtonElement>('[data-view]');
   let playing = !params.has('still');
@@ -122,10 +144,12 @@ async function start() {
     if (lost || !focal) return;
     stars.position.copy(camera.position);
     star.eye.value.copy(camera.position).applyAxisAngle(body.up, -body.rotation.y);
-    for (const layer of [arches, jets]) {
+    for (const layer of [arches, filaments, jets]) {
       layer.eye.value.copy(star.eye.value);
       layer.mesh.visible = layer.intensity.value > 0;
     }
+    if (threads.checked) arches.mesh.visible = false;
+    else filaments.mesh.visible = false;
     shell.visible = star.glow.value > 0;
     diameter.value = Math.round(globeDiameter(controls.getDistance(), focal)) + ' px';
     try {
@@ -163,29 +187,60 @@ async function start() {
   }
   function pointAt(view: string) {
     const arc = view === 'arc',
-      jet = view === 'jet';
-    offset = arc ? 0.58 : jet ? -0.84 : 0;
-    vertical = arc ? -0.48 : jet ? -0.12 : 0;
-    camera.position.set(0, 0, arc ? 6.7 : jet ? 5.7 : 13.6);
-    if (arc || jet) camera.position.applyAxisAngle(body.up, body.rotation.y);
+      jet = view === 'jet',
+      disc = view === 'disque';
+    offset = arc ? 0.58 : jet ? -0.84 : disc ? 0.1 : 0;
+    vertical = arc ? -0.48 : jet ? -0.12 : disc ? -0.74 : 0;
+    camera.position.set(0, 0, arc ? 6.7 : jet ? 5.7 : disc ? 4.25 : 13.6);
+    if (disc) camera.position.applyAxisAngle(new Vector3(1, 0, 0), -0.25);
+    if (arc || jet || disc)
+      camera.position.applyAxisAngle(body.up, body.rotation.y + (disc ? 1.21 : 0));
     controls.update();
     for (const button of views)
       button.setAttribute('aria-pressed', String(button.dataset.view === view));
     resize();
   }
   function adjust() {
-    for (const { input, output, node } of sliders) {
-      node.value = input.valueAsNumber / 100;
+    for (const { input, output, node, percent } of sliders) {
+      node.value = input.valueAsNumber / (percent ? 100 : 1);
       input.style.setProperty(
         '--fill',
         (100 * (input.valueAsNumber - Number(input.min))) /
           (Number(input.max) - Number(input.min)) +
           '%'
       );
-      output.value = input.value + ' %';
+      output.value = input.value + (percent ? ' %' : '');
+    }
+    absorb.disabled = !threads.checked;
+    filaments.absorption.value = absorb.checked ? 1 : 0;
+    for (const button of shortcuts)
+      button.setAttribute(
+        'aria-pressed',
+        String(Number(button.dataset.shimmer) === settings.shimmer.value * 100)
+      );
+    for (const button of profiles) {
+      const active = button.dataset.profile === 'hemera';
+      const matches = sliders.every(({ input, valueFor }) => input.value === valueFor(active));
+      button.setAttribute(
+        'aria-pressed',
+        String(matches && threads.checked === active && (!active || absorb.checked))
+      );
     }
     draw();
   }
+  function applyProfile(active: boolean) {
+    for (const { input, valueFor } of sliders) input.value = valueFor(active);
+    threads.checked = active;
+    absorb.checked = active;
+    adjust();
+  }
+  for (const button of profiles)
+    button.addEventListener('click', () => applyProfile(button.dataset.profile === 'hemera'));
+  for (const button of shortcuts)
+    button.addEventListener('click', () => {
+      find<HTMLInputElement>('#shimmer').value = button.dataset.shimmer ?? '0';
+      adjust();
+    });
   for (const button of views)
     button.addEventListener('click', () => pointAt(button.dataset.view ?? 'globe'));
   controls.addEventListener('change', () => {
@@ -195,11 +250,10 @@ async function start() {
   form.addEventListener('input', adjust);
   form.addEventListener('reset', (event) => {
     event.preventDefault();
-    for (const { input } of sliders) input.value = input.defaultValue;
     rotation.checked = true;
     clock.value = 0;
     body.rotation.y = 0;
-    adjust();
+    applyProfile(false);
     pointAt('globe');
   });
   motion.addEventListener('click', () => {
@@ -228,7 +282,7 @@ async function start() {
     controls.dispose();
     document.removeEventListener('visibilitychange', syncMotion);
     reduced.removeEventListener('change', syncMotion);
-    for (const object of [globe, shell, arches.mesh, jets.mesh, stars]) {
+    for (const object of [globe, shell, arches.mesh, filaments.mesh, jets.mesh, stars]) {
       object.geometry.dispose();
       object.material.dispose();
     }
@@ -241,6 +295,12 @@ async function start() {
     clock.value = seconds;
     body.rotation.y = (seconds * Math.PI) / 600;
   }
+  applyProfile(params.get('profil') === 'hemera');
+  const shimmer = params.get('scintillement');
+  if (shimmer && ['0', '20', '40'].includes(shimmer))
+    find<HTMLInputElement>('#shimmer').value = shimmer;
+  if (params.get('fils') === '0') threads.checked = false;
+  if (params.get('absorption') === '0') absorb.checked = false;
   adjust();
   pointAt(params.get('vue') ?? 'globe');
   syncMotion();

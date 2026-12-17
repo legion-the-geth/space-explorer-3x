@@ -32,6 +32,8 @@ export function solarMaterial(bytes: Uint8Array, clock: Node<'float'>) {
   const ivory = uniform(0.48);
   const shimmer = uniform(1);
   const spots = uniform(1);
+  const spotCount = uniform(6);
+  const spotSize = uniform(1);
   const glow = uniform(1);
   const eye = uniform(new Vector3());
   const sample = (p: Node<'vec3'>) => texture3D(volume, p.div(volumeSize));
@@ -58,7 +60,7 @@ export function solarMaterial(bytes: Uint8Array, clock: Node<'float'>) {
   const local = tile.fract().sub(0.5);
   const seed = sample(tile.floor().add(0.5));
   const axis = vec3(seed.ba, seed.r).sub(0.5);
-  const swirl = smoothstep(0.03, 0.49, length(local))
+  const swirl = smoothstep(0.03, 0.49, length(local).mul(granules.max(1)))
     .oneMinus()
     .mul(seed.b.sub(0.5))
     .mul(time.add(seed.a.mul(6.28)).sin().mul(1.7).add(3));
@@ -86,21 +88,25 @@ export function solarMaterial(bytes: Uint8Array, clock: Node<'float'>) {
     .clamp();
 
   // Shared local spot groups, with a ragged umbra and radial penumbra.
-  const field = (x: number, y: number, z: number, size: number) => {
+  const field = (index: number, x: number, y: number, z: number, size: number) => {
     const delta = p.sub(vec3(x, y, z).normalize());
-    const distance = length(delta).div(size);
+    const distance = length(delta).div(spotSize.mul(size));
     const strands = noise(delta.normalize().mul(25).add(p.mul(13)));
     const radius = distance.add(strands.mul(0.23)).add(fineFlow.a.sub(0.5).mul(0.48));
     const core = smoothstep(0.39, 0.75, radius).oneMinus();
     const fringe = smoothstep(0.45, 1.7, radius).oneMinus().mul(strands.mul(0.62).add(0.48));
-    return core.mul(0.62).add(fringe);
+    return core.mul(0.62).add(fringe).mul(spotCount.sub(index).clamp());
   };
-  const mask = field(-0.46, -0.23, 0.86, 0.087)
-    .add(field(-0.34, -0.25, 0.91, 0.046))
-    .add(field(-0.39, -0.31, 0.9, 0.025))
-    .add(field(0.71, 0.43, 0.54, 0.091))
-    .add(field(0.77, 0.34, 0.54, 0.048))
-    .add(field(-0.5, 0.2, -0.84, 0.083))
+  const mask = field(0, -0.46, -0.23, 0.86, 0.087)
+    .add(field(1, -0.34, -0.25, 0.91, 0.046))
+    .add(field(2, -0.39, -0.31, 0.9, 0.025))
+    .add(field(3, 0.71, 0.43, 0.54, 0.091))
+    .add(field(4, 0.77, 0.34, 0.54, 0.048))
+    .add(field(5, -0.5, 0.2, -0.84, 0.083))
+    .add(field(6, 0.23, -0.57, 0.79, 0.052))
+    .add(field(7, 0.3, -0.53, 0.79, 0.029))
+    .add(field(8, -0.66, 0.37, 0.65, 0.068))
+    .add(field(9, 0.83, -0.18, -0.51, 0.075))
     .mul(spots)
     .clamp();
   const amber = vec3(0.83, 0.132, 0.018);
@@ -145,5 +151,17 @@ export function solarMaterial(bytes: Uint8Array, clock: Node<'float'>) {
     .add(vec3(1, 0.36, 0.26).mul(rays))
     .mul(glow)
     .mul(smoothstep(0.38, 0.58, altitude).oneMinus());
-  return { surface, corona, volume, eye, granules, ivory, shimmer, spots, glow };
+  return {
+    surface,
+    corona,
+    volume,
+    eye,
+    granules,
+    ivory,
+    shimmer,
+    spots,
+    spotCount,
+    spotSize,
+    glow,
+  };
 }

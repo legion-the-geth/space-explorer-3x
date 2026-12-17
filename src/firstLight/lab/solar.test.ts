@@ -16,8 +16,8 @@ it('reconstructs both convection and detail channels independently of visits', (
   }
 });
 
-it.each([true, false])('anchors the plasma paths below the surface (fountain %s)', (fountain) => {
-  const geometry = strands(seed, fountain);
+it.each(['arches', 'jets', 'threads'] as const)('anchors %s below the surface', (kind) => {
+  const geometry = strands(seed, kind);
   const position = geometry.getAttribute('position');
   const uv = geometry.getAttribute('uv');
   const point = new Vector3();
@@ -39,4 +39,38 @@ it.each([true, false])('anchors the plasma paths below the surface (fountain %s)
   expect(roots).toBe(crowns * 2);
   expect(geometry.index?.count).toBe(3 * (position.count - roots));
   geometry.dispose();
+});
+
+it('keeps the warmth per strand, with golden inner loops and red outer ones', () => {
+  const geometry = strands(seed, 'threads');
+  const uv = geometry.getAttribute('uv');
+  const heat = geometry.getAttribute('warmth');
+  const colors: number[] = [];
+  let constant = true;
+  for (let i = 0; i < heat.count; i++) {
+    if (uv.getX(i) === 0 && uv.getY(i) < 0) colors.push(heat.getX(i));
+    if (heat.getX(i) !== colors.at(-1)) constant = false;
+  }
+  expect(constant).toBe(true);
+  // First arcade has eight bundles of four strands, from low to high.
+  expect(Math.min(...colors.slice(0, 4))).toBeGreaterThan(0.7);
+  expect(Math.max(...colors.slice(28, 32))).toBeLessThan(0.3);
+  geometry.dispose();
+});
+
+it('reproduces the same threads and keeps jets below the main arcade throughout a pulse', () => {
+  const threads = strands(seed, 'threads');
+  const replay = strands(seed, 'threads');
+  const jets = strands(seed, 'jets');
+  expect(replay.getAttribute('position').array).toEqual(threads.getAttribute('position').array);
+  const height = (geometry: typeof threads) => {
+    const positions = geometry.getAttribute('position');
+    const point = new Vector3();
+    let maximum = 0;
+    for (let i = 0; i < positions.count; i += 2)
+      maximum = Math.max(maximum, point.fromBufferAttribute(positions, i).length() - 1);
+    return maximum;
+  };
+  expect(height(jets) * 1.09).toBeLessThan(height(threads) * 0.976);
+  for (const geometry of [threads, replay, jets]) geometry.dispose();
 });
